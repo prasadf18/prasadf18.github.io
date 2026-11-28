@@ -1,6 +1,7 @@
 ---
 title: "One Query, Four Ways: From 183 ms to 0.5 ms With the Right Index"
 date: 2026-11-11
+tags: ["postgres", "performance", "indexing", "benchmarks"]
 ---
 
 Most of the Postgres advice I had read said the same thing: add an index. It never said which kind of index, or how much difference the choice makes. So I took one query on a table of 3 million rows and tried it four ways on my own machine, writing down every number.

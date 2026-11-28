@@ -1,6 +1,7 @@
 ---
 title: "How Many Connections Does Postgres Actually Want?"
 date: 2026-11-11
+tags: ["postgres", "performance", "benchmarks"]
 ---
 
 Postgres starts with `max_connections = 100`, and a lot of people respond to slow apps by raising it. I wanted to see what happens to throughput as the number of clients grows, so I ran `pgbench` with 1, 4, 12, 32 and 64 clients and wrote down what came back.

@@ -1,5 +1,5 @@
 ---
-const { title = "Ace" } = Astro.props;
+const { title = "Ace", description, keywords = [] } = Astro.props;
 const pageTitle = title === "Home" ? "Ace" : `${title} | Ace`;
 ---
 
@@ -8,6 +8,10 @@ const pageTitle = title === "Home" ? "Ace" : `${title} | Ace`;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
+    {description && <meta name="description" content={description} />}
+    {keywords.length > 0 && <meta name="keywords" content={keywords.join(", ")} />}
+    {description && <meta property="og:title" content={pageTitle} />}
+    {description && <meta property="og:description" content={description} />}
 
     <!-- favicon -->
     <link rel="icon" href="/astro.png" />

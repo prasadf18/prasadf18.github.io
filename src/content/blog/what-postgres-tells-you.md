@@ -1,6 +1,7 @@
 ---
 title: "What Postgres Tells You About Itself"
 date: 2026-11-11
+tags: ["postgres", "observability"]
 ---
 
 Postgres keeps a lot of statistics about its own work. You can read them with plain SQL. While building pg-insights I ran it against a test server and a few of the numbers surprised me.

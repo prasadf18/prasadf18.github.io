@@ -1,6 +1,7 @@
 ---
 title: "Making a Data Dashboard Work Without Seeing the Charts"
 date: 2026-11-11
+tags: ["accessibility", "projects", "frontend"]
 ---
 
 A chart is a picture. Someone using a screen reader gets nothing from a picture of a line. I wanted pg-insights to work for them too, so I treated that as part of the build and not as something to fix later.

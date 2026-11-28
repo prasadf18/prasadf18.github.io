@@ -1,6 +1,7 @@
 ---
 title: "I Built a Small Dashboard for Postgres"
 date: 2026-11-11
+tags: ["postgres", "projects", "observability"]
 ---
 
 I want to get deeper on databases, and reading the docs only takes me so far. So I built something with Postgres: a small dashboard that shows how a database is doing. It is called pg-insights and the code is on GitHub at github.com/prasadf18/pg-insights.

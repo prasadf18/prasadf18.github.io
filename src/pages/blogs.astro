@@ -1,83 +1,212 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { getCollection } from "astro:content";
+import { slugOf, tagSlug, readingMinutes, excerptOf, formatDate } from "../lib/posts";
 
-const posts = await getCollection("blog");
+const posts = (await getCollection("blog")).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
 
-// latest first
-posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+// every tag, most used first, then alphabetical
+const counts = new Map<string, number>();
+for (const p of posts) for (const t of p.data.tags) counts.set(t, (counts.get(t) ?? 0) + 1);
+const tags = [...counts.entries()]
+  .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+  .map(([name, count]) => ({ name, slug: tagSlug(name), count }));
 
-const personal = posts.filter((p) => p.data.category === "personal");
-
-const sections = [
-  {
-    title: "personal blog",
-    note: "life, careers, money, trips, movies and anything else I feel like writing about",
-    items: personal,
-  },
-];
+const description =
+  "Notes on Postgres, backend systems and the things I build, plus personal posts about life, trips and work.";
 ---
 
-<Layout title="Blogs">
-  <h1>blogs</h1>
+<Layout title="Blogs" description={description} keywords={tags.map((t) => t.name)}>
+  <header class="blog-head">
+    <h1>blogs</h1>
+    <p class="note">{description}</p>
+  </header>
 
-  {sections.map((s) => (
-    <section>
-      <h2>{s.title}</h2>
-      <p class="note">{s.note}</p>
-      <ul>
-        {s.items.map((post) => (
-          <li>
-            <span class="post-date">{post.data.date.toISOString().slice(0, 10)}</span>
-            <a href={`/blog/${post.id.replace(".md", "")}/`}>{post.data.title}</a>
-          </li>
-        ))}
-      </ul>
-    </section>
-  ))}
+  <nav class="tags" aria-label="Filter posts by tag">
+    <a href="/blogs" class="tag" data-tag="all" aria-current="true">all <span>{posts.length}</span></a>
+    {tags.map((t) => (
+      <a href={`/blogs?tags=${t.slug}`} class="tag" data-tag={t.slug}>
+        {t.name} <span>{t.count}</span>
+      </a>
+    ))}
+  </nav>
 
-  <p><a href="/technical">technical notes</a></p>
+  <p class="status" aria-live="polite" hidden></p>
+
+  <ul class="posts">
+    {posts.map((post) => (
+      <li class="post" data-tags={post.data.tags.map(tagSlug).join(" ")}>
+        <h2><a href={`/blog/${slugOf(post)}/`}>{post.data.title}</a></h2>
+        <p class="excerpt">{excerptOf(post)}</p>
+        <p class="meta">
+          <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>
+          <span aria-hidden="true">·</span>
+          {readingMinutes(post)} min read
+          {post.data.tags.length > 0 && <span aria-hidden="true">·</span>}
+          {post.data.tags.map((t) => (
+            <a href={`/blogs?tags=${tagSlug(t)}`} class="mini-tag">#{t}</a>
+          ))}
+        </p>
+      </li>
+    ))}
+  </ul>
 </Layout>
 
+<script>
+  // Static site, so ?tags=x is applied in the browser. Without JS every post shows.
+  const apply = () => {
+    const wanted = (new URLSearchParams(location.search).get("tags") ?? "")
+      .split(",").map((s) => s.trim()).filter(Boolean);
+    const items = document.querySelectorAll<HTMLElement>(".post");
+    let shown = 0;
+    items.forEach((li) => {
+      const has = (li.dataset.tags ?? "").split(" ");
+      const ok = wanted.length === 0 || wanted.some((t) => has.includes(t));
+      li.hidden = !ok;
+      if (ok) shown++;
+    });
+    document.querySelectorAll<HTMLAnchorElement>(".tag").forEach((a) => {
+      const on = wanted.length === 0 ? a.dataset.tag === "all" : wanted.includes(a.dataset.tag ?? "");
+      if (on) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
+    });
+    const status = document.querySelector<HTMLElement>(".status")!;
+    if (wanted.length) {
+      status.hidden = false;
+      status.textContent = `${shown} post${shown === 1 ? "" : "s"} tagged ${wanted.join(", ")}`;
+    } else {
+      status.hidden = true;
+    }
+  };
+
+  // switch tags without a full reload
+  document.addEventListener("click", (e) => {
+    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>("a.tag, a.mini-tag");
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    history.pushState(null, "", a.href);
+    apply();
+    window.scrollTo({ top: 0 });
+  });
+  window.addEventListener("popstate", apply);
+  apply();
+</script>
+
 <style>
-section {
-  margin-bottom: 2.25rem;
+.blog-head {
+  margin-bottom: 1.5rem;
 }
 
-section h2 {
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  color: var(--muted);
-  margin: 0 0 0.2rem;
+.blog-head h1 {
+  font-size: 2rem;
+  margin-bottom: 0.4rem;
 }
 
 .note {
   color: var(--muted);
-  font-size: 0.92rem;
-  margin-bottom: 0.8rem;
+  font-size: 0.95rem;
+  margin: 0;
 }
 
-ul {
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 2rem;
+}
+
+.tag,
+.tag:link,
+.tag:visited {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  text-decoration: none;
+  color: var(--text);
+  background: var(--card);
+}
+
+.tag span {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.tag:hover {
+  border-color: var(--accent);
+}
+
+.tag[aria-current="true"] {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
+}
+
+.tag[aria-current="true"] span {
+  color: var(--bg);
+  opacity: 0.7;
+}
+
+.status {
+  color: var(--muted);
+  font-size: 0.88rem;
+  margin: -1rem 0 1rem;
+}
+
+.posts {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-li {
+.post {
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.post[hidden] {
+  display: none;
+}
+
+.post h2 {
+  font-size: 1.12rem;
+  line-height: 1.35;
+  margin: 0 0 0.35rem;
+}
+
+.post h2 a {
+  text-decoration: none;
+}
+
+.excerpt {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin: 0 0 0.45rem;
+}
+
+.meta {
   display: flex;
-  gap: 0.9rem;
-  margin-bottom: 0.45rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.83rem;
+  color: var(--muted);
+  margin: 0;
 }
 
-.post-date {
-  flex: 0 0 5.8rem;
+.mini-tag,
+.mini-tag:link,
+.mini-tag:visited {
+  color: var(--muted);
+  text-decoration: none;
 }
 
-@media (max-width: 480px) {
-  li {
-    flex-direction: column;
-    gap: 0;
-  }
+.mini-tag:hover {
+  color: var(--accent);
 }
 </style>

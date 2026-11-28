@@ -1,6 +1,7 @@
 ---
 title: "Journey to Himalayas"
 date: 2026-10-29
+tags: ["travel", "life"]
 category: "personal"
 ---
 

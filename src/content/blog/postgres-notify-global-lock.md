@@ -1,6 +1,7 @@
 ---
 title: "The One Lock Hiding Behind Postgres LISTEN/NOTIFY"
 date: 2026-11-20
+tags: ["postgres", "research", "backend"]
 ---
 
 I keep seeing two opposite claims about Postgres LISTEN/NOTIFY. One camp says it does not scale at all. The other says it scales fine if you use it right. Both sides have a blog post with numbers, so I read them side by side, read the docs, and tried to work out who is right. This is a research post. I did not run my own benchmarks here, so every number below comes from the sources I link at the end.

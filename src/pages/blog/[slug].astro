@@ -1,13 +1,14 @@
 ---
 import { getCollection, render } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
+import { slugOf, tagSlug, readingMinutes, excerptOf, formatDate } from "../../lib/posts";
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog");
 
   return posts.map((post) => ({
     params: {
-      slug: post.id.replace(".md", ""),
+      slug: slugOf(post),
     },
     props: {
       post,
@@ -20,12 +21,44 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 ---
 
-<Layout title={post.data.title}>
+<Layout title={post.data.title} description={excerptOf(post, 200)} keywords={post.data.tags}>
   <h1>{post.data.title}</h1>
 
-  <p>
-    {post.data.date.toISOString().slice(0, 10)}
+  <p class="post-meta">
+    <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>
+    <span aria-hidden="true">·</span>
+    {readingMinutes(post)} min read
+    {post.data.tags.map((t) => (
+      <a href={`/blogs?tags=${tagSlug(t)}`}>#{t}</a>
+    ))}
   </p>
 
   <Content />
+
+  <p class="back"><a href="/blogs">all blogs</a></p>
 </Layout>
+
+<style>
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.post-meta a,
+.post-meta a:link,
+.post-meta a:visited {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.post-meta a:hover {
+  color: var(--accent);
+}
+
+.back {
+  margin-top: 3rem;
+}
+</style>

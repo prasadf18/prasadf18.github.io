@@ -1,6 +1,7 @@
 ---
 title: "Why My Table Grew From 81 MB to 322 MB: Fillfactor and HOT Updates"
 date: 2026-11-11
+tags: ["postgres", "performance", "benchmarks"]
 ---
 
 I made a table with 1 million small rows, updated every row three times, and watched it grow to four times its starting size. Then I did the same thing with one setting changed and it grew less than three times, and the updates ran several times faster. This post is about that setting, `fillfactor`, and the thing it enables, called HOT updates.

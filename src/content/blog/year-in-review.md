@@ -1,6 +1,7 @@
 ---
 title: "A Year in Review: From Breadth to Depth"
 date: 2026-11-09
+tags: ["career", "life"]
 category: "personal"
 ---
 
