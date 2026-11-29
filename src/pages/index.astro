@@ -1,10 +1,11 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { getCollection } from "astro:content";
-import { slugOf, formatDate } from "../lib/posts";
 
-const posts = (await getCollection("blog")).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-const latestPosts = posts.slice(0, 5);
+const posts = await getCollection("blog");
+posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+// Home shows personal posts only. Technical notes live on /technical.
+const latestPosts = posts.filter((p) => p.data.category === "personal").slice(0, 5);
 
 // Used for the "been here since" counter.
 const born = "2003-03-18T00:00:00Z";
@@ -34,446 +35,150 @@ const years = [
     text: "Lived in Discord servers and buildspace, wanting to build but not able to yet. It changed my direction.",
   },
 ];
-
-// Things I've built, shown at the hangar stop.
-const builds = [
-  {
-    name: "ACE Labs",
-    href: "https://acelabs-hq.github.io/acelabs/",
-    note: "small apps I build on my own time, independent of my day job",
-  },
-  { name: "Known Worlds", href: "/space/", note: "a 3D atlas of every confirmed exoplanet" },
-  { name: "pg-insights", href: "https://github.com/prasadf18/pg-insights", note: "a small dashboard that shows how a Postgres database is doing" },
-];
-
-const stops = [
-  { id: "pad", label: "launch pad" },
-  { id: "hangar", label: "hangar" },
-  { id: "control", label: "mission control" },
-  { id: "radar", label: "radar" },
-];
 ---
 
-<Layout
-  title="Home"
-  description="Prasad's corner of the internet: a small 3D spaceport with my work, writing and the last few years."
->
-  <script is:inline>document.documentElement.classList.add("spaceport");</script>
+<Layout title="Home">
+  <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch theme">
+    <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+  </button>
+  <header class="hero">
+    <h1>hi, I'm Prasad.</h1>
+    <p class="big">I build cool stuff.</p>
+    <p class="since">
+      been here since <span id="age" data-born={born} title="and counting">{initialAge}</span> years.
+    </p>
+    <p>
+      I'm an engineer, mostly into backend, but still figuring out my identity in tech. I like databases, distributed systems and AI agents. I also like to travel, and I write when the mood strikes.
+    </p>
+    <p>
+      I like it when people use my code. My goal is to create impact and help all sentient beings.
+    </p>
+  </header>
 
-  <canvas id="scene" aria-hidden="true" data-titles={JSON.stringify(posts.slice(0, 6).map((p) => p.data.title))}></canvas>
-  <div class="loading" aria-hidden="true"><span>prepping the launch pad…</span></div>
+  <section>
+    <h2>my story</h2>
+    <p>
+      Read my origin story <a href="/origin-story">here</a>.
+    </p>
+  </section>
 
-  <div class="hud">
-    <header class="topbar">
-      <a class="brand" href="/">Ace</a>
-      <nav class="stops" aria-label="Tour stops">
-        {stops.map((s, i) => (
-          <button type="button" class="stop-btn" data-go={i} aria-pressed={i === 0 ? "true" : "false"}>
-            <span class="num">0{i + 1}</span><span class="lbl">{s.label}</span>
-          </button>
-        ))}
-      </nav>
-      <div class="top-actions">
-        <a href="/blogs" class="top-link">blogs</a>
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch theme">
-          <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-          <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
-        </button>
-      </div>
-    </header>
+  <section>
+    <h2>right now</h2>
+    <p>
+      Going from breadth to depth in databases, distributed systems and AI agents, and building small apps on my own time through <a href="https://acelabs-hq.github.io/acelabs/">ACE Labs</a>, independent of my day job.
+    </p>
+  </section>
 
-    <aside class="card" aria-live="polite">
-      <section class="panel" data-stop="0">
-        <p class="kicker">01 · launch pad</p>
-        <h1>hi, I'm Prasad.</h1>
-        <p class="big">I build cool stuff.</p>
-        <p class="since">
-          been here since <span id="age" data-born={born} title="and counting">{initialAge}</span> years.
-        </p>
-        <p>
-          I'm an engineer, mostly into backend, but still figuring out my identity in tech. I like databases, distributed systems and AI agents. I also like to travel, and I write when the mood strikes.
-        </p>
-        <p>
-          I like it when people use my code. My goal is to create impact and help all sentient beings.
-        </p>
-        <p>Read my origin story <a href="/origin-story">here</a>.</p>
-        <div class="actions">
-          <button type="button" class="btn primary" id="launch-btn">launch the rocket</button>
-          <button type="button" class="btn" data-go="1">next stop: hangar →</button>
-        </div>
-      </section>
+  <section>
+    <h2>the last few years</h2>
+    <ol class="timeline">
+      {years.map((y) => (
+        <li>
+          <span class="year">{y.year}</span>
+          <div>
+            <p set:html={y.text} />
+            {y.card && (
+              <a class="linkcard" href={y.card.href} target="_blank" rel="noopener">
+                <span class="linkcard-title">{y.card.title}</span>
+                <span class="linkcard-note">{y.card.note}</span>
+              </a>
+            )}
+            {y.image && (
+              <a class="thumb" href={y.image} target="_blank" rel="noopener" title="Open full photo">
+                <img src={y.image} alt={y.imageAlt} loading="lazy" />
+                <span>{y.caption}</span>
+              </a>
+            )}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
 
-      <section class="panel" data-stop="1">
-        <p class="kicker">02 · hangar</p>
-        <h2>what I'm building</h2>
-        <p>
-          Going from breadth to depth in databases, distributed systems and AI agents, and building small apps on my own time through ACE Labs, independent of my day job.
-        </p>
-        <ul class="builds">
-          {builds.map((b) => (
-            <li>
-              <a href={b.href}>{b.name}</a>
-              <span>{b.note}</span>
-            </li>
-          ))}
-        </ul>
-        <div class="actions">
-          <button type="button" class="btn" data-go="2">next stop: mission control →</button>
-        </div>
-      </section>
+  <section>
+    <h2>blog</h2>
+    <ul class="posts">
+      {latestPosts.map((post) => (
+        <li>
+          <span class="post-date">{post.data.date.toISOString().slice(0, 10)}</span>
+          <a href={`/blog/${post.id.replace(".md", "")}/`}>{post.data.title}</a>
+        </li>
+      ))}
+    </ul>
+    <p><a href="/blogs">all posts</a> · <a href="/technical">technical notes</a></p>
+  </section>
 
-      <section class="panel" data-stop="2">
-        <p class="kicker">03 · mission control</p>
-        <h2>latest writing</h2>
-        <ul class="posts">
-          {latestPosts.map((post) => (
-            <li>
-              <a href={`/blog/${slugOf(post)}/`}>{post.data.title}</a>
-              <span class="post-date">{formatDate(post.data.date)}</span>
-            </li>
-          ))}
-        </ul>
-        <p><a href="/blogs">all blogs</a> · <a href="/technical">technical notes</a></p>
-        <div class="actions">
-          <button type="button" class="btn" data-go="3">next stop: radar →</button>
-        </div>
-      </section>
+  <section>
+    <h2>collection</h2>
+    <p>
+      The <a href="/collection">anime, manga and other things</a> I keep around.
+    </p>
+  </section>
 
-      <section class="panel" data-stop="3">
-        <p class="kicker">04 · radar</p>
-        <h2>the last few years</h2>
-        <ol class="timeline">
-          {years.map((y) => (
-            <li>
-              <span class="year">{y.year}</span>
-              <p set:html={y.text} />
-            </li>
-          ))}
-        </ol>
-        <p>The <a href="/collection">anime, manga and other things</a> I keep around.</p>
-        <p class="say-hi">
-          say hi: <a href="https://x.com/rev_proxy">twitter</a> · <a href="mailto:pfirame18@gmail.com">email</a>
-        </p>
-        <div class="actions">
-          <button type="button" class="btn" data-go="0">back to the launch pad ↺</button>
-        </div>
-      </section>
-
-      <footer class="card-foot">
-        <span class="where">stop <b id="stop-num">1</b> of 4</span>
-        <span class="foot-btns">
-          <button type="button" class="icon-btn" id="prev-btn" aria-label="Previous stop">←</button>
-          <button type="button" class="icon-btn" id="next-btn" aria-label="Next stop">→</button>
-          <button type="button" class="btn small" id="fly-btn">fly around</button>
-        </span>
-      </footer>
-    </aside>
-
-    <div class="fly-bar" hidden>
-      <span>drag to look around, pinch or scroll to zoom</span>
-      <button type="button" class="btn small" id="unfly-btn">back to the tour</button>
-    </div>
-  </div>
+  <section>
+    <h2>say hi</h2>
+    <p>
+      <a href="https://x.com/rev_proxy">twitter</a>
+      ·
+      <a href="mailto:pfirame18@gmail.com">email</a>
+    </p>
+  </section>
 </Layout>
 
 <script>
-  import { createSpaceport } from "../scripts/spaceport.js";
-
-  const root = document.documentElement;
-  const canvas = document.getElementById("scene") as HTMLCanvasElement;
-  const panels = [...document.querySelectorAll<HTMLElement>(".panel")];
-  const stopBtns = [...document.querySelectorAll<HTMLButtonElement>(".stop-btn")];
-  const stopNum = document.getElementById("stop-num")!;
-  const launchBtn = document.getElementById("launch-btn") as HTMLButtonElement;
-  const flyBar = document.querySelector<HTMLElement>(".fly-bar")!;
-  const card = document.querySelector<HTMLElement>(".card")!;
-  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const isSmall = () => window.innerWidth < 760;
-
-  // ---- theme toggle ----
   const toggle = document.getElementById("theme-toggle");
   const label = () => {
-    const dark = root.dataset.theme === "dark";
+    const dark = document.documentElement.dataset.theme === "dark";
     toggle?.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
   };
   label();
   toggle?.addEventListener("click", () => {
-    const next = root.dataset.theme === "dark" ? "light" : "dark";
-    root.dataset.theme = next;
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
     try { localStorage.setItem("theme", next); } catch (e) {}
     label();
-    port?.setTheme(next);
   });
 
-  // ---- age counter ----
-  const age = document.getElementById("age");
-  if (age?.dataset.born) {
-    const born = new Date(age.dataset.born).getTime();
+  const el = document.getElementById("age");
+  if (el?.dataset.born) {
+    const born = new Date(el.dataset.born).getTime();
     const YEAR_MS = 365.2425 * 24 * 60 * 60 * 1000;
-    const tick = () => (age.textContent = ((Date.now() - born) / YEAR_MS).toFixed(9));
+    const tick = () => {
+      el.textContent = ((Date.now() - born) / YEAR_MS).toFixed(9);
+    };
     tick();
     setInterval(tick, 50);
-  }
-
-  // ---- the 3D scene ----
-  let port: ReturnType<typeof createSpaceport> | null = null;
-  try {
-    port = createSpaceport(canvas, {
-      theme: root.dataset.theme,
-      reduceMotion,
-      small: isSmall() || (navigator.hardwareConcurrency ?? 8) <= 4,
-      titles: JSON.parse(canvas.dataset.titles ?? "[]"),
-    });
-  } catch (err) {
-    console.warn("3D scene unavailable, showing the plain page", err);
-    root.classList.add("no-webgl");
-  }
-
-  const updateShift = () => {
-    if (!port) return;
-    // on wide screens the card sits on the left, so shift the view right
-    port.setViewShift(isSmall() || root.classList.contains("flying") ? 0 : Math.min(card.offsetWidth, 460) / 2);
-  };
-
-  // ---- tour ----
-  let stop = 0;
-  const show = (i: number) => {
-    stop = (i + panels.length) % panels.length;
-    panels.forEach((p, n) => (p.hidden = n !== stop));
-    stopBtns.forEach((b, n) => b.setAttribute("aria-pressed", String(n === stop)));
-    stopNum.textContent = String(stop + 1);
-    card.scrollTop = 0;
-    root.classList.add("tour");
-    if (root.classList.contains("flying")) setFly(false);
-    port?.goTo(stop);
-  };
-  document.addEventListener("click", (e) => {
-    const t = (e.target as HTMLElement).closest<HTMLElement>("[data-go]");
-    if (t) show(Number(t.dataset.go));
-  });
-  document.getElementById("prev-btn")?.addEventListener("click", () => show(stop - 1));
-  document.getElementById("next-btn")?.addEventListener("click", () => show(stop + 1));
-
-  // ---- free flight ----
-  const setFly = (on: boolean) => {
-    root.classList.toggle("flying", on);
-    flyBar.hidden = !on;
-    updateShift();
-    port?.setFlying(on);
-  };
-  document.getElementById("fly-btn")?.addEventListener("click", () => setFly(true));
-  document.getElementById("unfly-btn")?.addEventListener("click", () => show(stop));
-
-  document.addEventListener("keydown", (e) => {
-    if (e.target instanceof HTMLElement && e.target.closest("input, textarea")) return;
-    if (e.key === "Escape" && root.classList.contains("flying")) show(stop);
-    else if (e.key === "ArrowRight" && !root.classList.contains("flying")) show(stop + 1);
-    else if (e.key === "ArrowLeft" && !root.classList.contains("flying")) show(stop - 1);
-  });
-
-  // ---- launch ----
-  if (port) {
-    port.launchState.onChange = (state: string) => {
-      launchBtn.disabled = state === "launching";
-      launchBtn.textContent = state === "launching" ? "liftoff…" : "launch again";
-    };
-    launchBtn.addEventListener("click", () => {
-      if (stop !== 0) show(0);
-      port!.startLaunch();
-    });
-  }
-
-  // ---- start, pause when hidden ----
-  show(0);
-  if (port) {
-    updateShift();
-    window.addEventListener("resize", () => {
-      port!.resize();
-      updateShift();
-    });
-    document.addEventListener("visibilitychange", () => (document.hidden ? port!.stop() : port!.start()));
-    port.start();
-    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add("scene-ready")));
   }
 </script>
 
 <style>
-/* ---------- without JS: a normal stacked page ---------- */
-#scene,
-.loading,
-.topbar,
-.card-foot,
-.actions,
-.fly-bar {
-  display: none;
-}
-
-.panel {
-  margin-bottom: 2.5rem;
-}
-
-/* ---------- with JS: the spaceport ---------- */
-:global(html.spaceport),
-:global(html.spaceport body) {
-  height: 100%;
-  overflow: hidden;
-}
-
-:global(html.spaceport .container) {
-  max-width: none;
-  padding: 0;
-}
-
-:global(html.spaceport) #scene {
-  display: block;
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  height: 100dvh;
-  opacity: 0;
-  transition: opacity 0.9s ease;
-  touch-action: none;
-}
-
-:global(html.spaceport.scene-ready) #scene {
-  opacity: 1;
-}
-
-:global(html.spaceport) .loading {
-  display: grid;
-  place-items: center;
-  position: fixed;
-  inset: 0;
-  color: var(--muted);
-  font-size: 0.9rem;
-  background: radial-gradient(ellipse at 50% 80%, #f3a27355, transparent 60%), var(--bg);
-  transition: opacity 0.6s ease, visibility 0.6s;
-}
-
-:global(html.spaceport.scene-ready) .loading,
-:global(html.spaceport.no-webgl) .loading {
-  opacity: 0;
-  visibility: hidden;
-}
-
-:global(html.spaceport.no-webgl) body {
-  background: linear-gradient(180deg, #34406e 0%, #f3a273 100%);
-}
-
-:global(html.spaceport[data-theme="dark"].no-webgl) body {
-  background: linear-gradient(180deg, #03050c 0%, #1b2640 100%);
-}
-
-:global(html.spaceport.no-webgl) #scene,
-:global(html.spaceport.no-webgl) #launch-btn,
-:global(html.spaceport.no-webgl) #fly-btn {
-  display: none;
-}
-
-:global(html.spaceport) .hud {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  display: flex;
-  flex-direction: column;
-  padding: 1rem;
-  gap: 1rem;
-}
-
-:global(html.spaceport) .hud > * {
-  pointer-events: auto;
-}
-
-/* top bar */
-:global(html.spaceport) .topbar {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.45rem 0.55rem 0.45rem 1rem;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--card) 82%, transparent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-
-.brand,
-.brand:link,
-.brand:visited {
-  font-weight: 600;
-  font-size: 1.05rem;
-  text-decoration: none;
-  margin-right: auto;
-}
-
-.stops {
-  display: flex;
-  gap: 0.3rem;
-}
-
-.stop-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.3rem 0.65rem;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: transparent;
-  color: var(--text);
-  font: inherit;
-  font-size: 0.8rem;
-  cursor: pointer;
-  transition: background 0.15s ease, border-color 0.15s ease;
-}
-
-.stop-btn .num {
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-}
-
-.stop-btn:hover {
-  border-color: #e0703a;
-}
-
-.stop-btn[aria-pressed="true"] {
-  background: #e0703a;
-  border-color: #e0703a;
-  color: #fff;
-}
-
-.stop-btn[aria-pressed="true"] .num {
-  color: #fff;
-  opacity: 0.8;
-}
-
-.top-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin-left: auto;
-}
-
-.top-link {
-  font-size: 0.85rem;
-}
-
 .theme-toggle {
+  position: fixed;
+  top: 1.1rem;
+  right: 1.1rem;
+  z-index: 10;
   display: grid;
   place-items: center;
-  width: 2.1rem;
-  height: 2.1rem;
+  width: 2.4rem;
+  height: 2.4rem;
   padding: 0;
   border: 1px solid var(--line);
   border-radius: 50%;
   background: var(--bg);
   color: var(--text);
   cursor: pointer;
-  transition: transform 0.2s ease;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.2s ease;
 }
 
 .theme-toggle:hover {
+  background: var(--hover);
   transform: rotate(-12deg);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .theme-toggle .icon-sun,
@@ -485,78 +190,10 @@ const stops = [
   display: block;
 }
 
-button:focus-visible,
-a:focus-visible {
-  outline: 2px solid #e0703a;
-  outline-offset: 2px;
-}
-
-/* the card */
-:global(html.spaceport) .card {
-  display: flex;
-  flex-direction: column;
-  width: min(440px, 100%);
-  max-height: calc(100dvh - 6.5rem);
-  margin-top: auto;
-  margin-bottom: auto;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: color-mix(in srgb, var(--card) 88%, transparent);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
-  overflow: auto;
-  transition: opacity 0.3s ease, transform 0.3s ease;
-}
-
-:global(html.spaceport) .panel {
-  margin: 0;
-  padding: 1.4rem 1.5rem 0.5rem;
-  animation: rise 0.45s ease both;
-}
-
-.panel[hidden],
-:global(html.spaceport:not(.tour)) .panel:not([data-stop="0"]) {
-  display: none;
-}
-
-@keyframes rise {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: none; }
-}
-
-.kicker {
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #e0703a;
-  margin-bottom: 0.5rem;
-}
-
-.panel h1 {
-  font-size: 2rem;
-  margin-bottom: 0.2rem;
-}
-
-.panel h2 {
-  font-size: 1.35rem;
-  margin: 0 0 0.75rem;
-}
-
-.panel p {
-  font-size: 0.95rem;
-}
-
-.big {
-  font-size: 1.25rem !important;
-  font-weight: 500;
-  margin-bottom: 0.6rem;
-}
-
 .since {
   color: var(--muted);
-  font-size: 0.9rem !important;
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
 }
 
 #age {
@@ -564,191 +201,120 @@ a:focus-visible {
   color: var(--text);
 }
 
-:global(html.spaceport) .actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 1.1rem 0 0.8rem;
+.hero {
+  margin-bottom: 2.5rem;
 }
 
-.btn {
-  padding: 0.5rem 0.9rem;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--bg);
-  color: var(--text);
-  font: inherit;
-  font-size: 0.85rem;
-  cursor: pointer;
-  transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+.hero h1 {
+  font-size: 2.2rem;
+  margin-bottom: 0.25rem;
 }
 
-.btn:hover {
-  border-color: #e0703a;
+.big {
+  font-size: 1.4rem;
+  font-weight: 500;
+  margin-bottom: 1rem;
 }
 
-.btn:active {
-  transform: translateY(1px);
+section {
+  margin-bottom: 2.25rem;
 }
 
-.btn.primary {
-  background: #e0703a;
-  border-color: #e0703a;
-  color: #fff;
-  font-weight: 600;
-}
-
-.btn.primary:hover {
-  background: #cc5f2b;
-}
-
-.btn:disabled {
-  opacity: 0.7;
-  cursor: progress;
-}
-
-.btn.small {
-  padding: 0.3rem 0.7rem;
+section h2 {
   font-size: 0.8rem;
-}
-
-.builds,
-.posts,
-.timeline {
-  list-style: none;
-  margin: 0 0 1rem;
-  padding: 0;
-}
-
-.builds li,
-.posts li {
-  display: flex;
-  flex-direction: column;
-  padding: 0.55rem 0;
-  border-top: 1px solid var(--line);
-}
-
-.builds span,
-.posts .post-date {
+  font-weight: 600;
+  text-transform: lowercase;
+  letter-spacing: 0.06em;
   color: var(--muted);
-  font-size: 0.85rem;
+  margin: 0 0 0.6rem;
+}
+
+.timeline,
+.posts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
 .timeline li {
   display: grid;
-  grid-template-columns: 3.2rem 1fr;
-  gap: 0.4rem;
-  margin-bottom: 0.6rem;
+  grid-template-columns: 4rem 1fr;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
 }
 
 .timeline .year {
   font-weight: 600;
-  font-size: 0.9rem;
 }
 
 .timeline p {
-  margin: 0;
-  font-size: 0.9rem !important;
+  margin: 0 0 0.5rem;
 }
 
-.say-hi {
-  color: var(--muted);
-}
-
-:global(html.spaceport) .card-foot {
+.timeline .linkcard {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  position: sticky;
-  bottom: 0;
-  margin-top: auto;
-  padding: 0.6rem 0.8rem 0.6rem 1.5rem;
-  border-top: 1px solid var(--line);
-  background: color-mix(in srgb, var(--card) 94%, transparent);
-  font-size: 0.8rem;
-  color: var(--muted);
-}
-
-.foot-btns {
-  display: flex;
-  gap: 0.35rem;
-  align-items: center;
-}
-
-.icon-btn {
-  width: 1.9rem;
-  height: 1.9rem;
+  flex-direction: column;
+  gap: 0.1rem;
+  max-width: 24rem;
+  margin: 0.25rem 0 0.5rem;
+  padding: 0.55rem 0.8rem;
   border: 1px solid var(--line);
-  border-radius: 7px;
-  background: var(--bg);
-  color: var(--text);
-  cursor: pointer;
-  font: inherit;
+  border-left: 3px solid #0a66c2;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: background 0.15s ease;
 }
 
-.icon-btn:hover {
-  border-color: #e0703a;
+.timeline .linkcard:hover {
+  background: var(--hover);
 }
 
-/* free flight */
-:global(html.spaceport.flying) .card {
-  opacity: 0;
-  transform: translateX(-24px);
-  pointer-events: none;
-  visibility: hidden;
+.linkcard-title {
+  font-size: 0.88rem;
+  font-weight: 500;
 }
 
-:global(html.spaceport) .fly-bar:not([hidden]) {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  align-self: center;
-  margin-top: auto;
-  padding: 0.45rem 0.5rem 0.45rem 1rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--card) 88%, transparent);
-  backdrop-filter: blur(12px);
+.linkcard-note {
   font-size: 0.82rem;
   color: var(--muted);
 }
 
-/* phones: stop labels collapse, the card becomes a bottom sheet */
-@media (max-width: 760px) {
-  :global(html.spaceport) .hud {
-    padding: 0.6rem;
-    gap: 0.6rem;
-  }
-  .stop-btn .lbl,
-  .top-link {
-    display: none;
-  }
-  .stop-btn {
-    padding: 0.3rem 0.5rem;
-  }
-  :global(html.spaceport) .topbar {
-    padding-left: 0.8rem;
-  }
-  :global(html.spaceport) .card {
-    width: 100%;
-    max-height: 52dvh;
-    margin-top: auto;
-    margin-bottom: 0;
-  }
-  :global(html.spaceport) .panel {
-    padding: 1rem 1.1rem 0.25rem;
-  }
-  .panel h1 {
-    font-size: 1.6rem;
-  }
-  :global(html.spaceport) .card-foot {
-    padding-left: 1.1rem;
-  }
+.timeline .thumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.25rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-decoration: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  :global(html.spaceport) .panel {
-    animation: none;
+.timeline .thumb img {
+  width: 96px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+}
+
+.posts li {
+  display: flex;
+  gap: 0.9rem;
+  margin-bottom: 0.45rem;
+}
+
+.posts .post-date {
+  flex: 0 0 5.8rem;
+}
+
+@media (max-width: 480px) {
+  .timeline li {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .posts li {
+    flex-direction: column;
+    gap: 0;
   }
 }
 </style>
