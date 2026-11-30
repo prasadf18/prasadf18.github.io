@@ -7,6 +7,9 @@ posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 // Home shows personal posts only. Technical notes live on /technical.
 const latestPosts = posts.filter((p) => p.data.category === "personal").slice(0, 5);
 
+// Home is trimmed down for now. Set to true to bring back the intro and all sections.
+const showDetails = false;
+
 // Used for the "been here since" counter.
 const born = "2003-03-18T00:00:00Z";
 const YEAR_MS = 365.2425 * 24 * 60 * 60 * 1000;
@@ -48,14 +51,21 @@ const years = [
     <p class="since">
       been here since <span id="age" data-born={born} title="and counting">{initialAge}</span> years.
     </p>
-    <p>
-      I'm an engineer, mostly into backend, but still figuring out my identity in tech. I like databases, distributed systems and AI agents. I also like to travel, and I write when the mood strikes.
-    </p>
-    <p>
-      I like it when people use my code. My goal is to create impact and help all sentient beings.
-    </p>
+    <p>figuring out.</p>
+    {showDetails && (
+      <Fragment>
+        <p>
+          I'm an engineer, mostly into backend, but still figuring out my identity in tech. I like databases, distributed systems and AI agents. I also like to travel, and I write when the mood strikes.
+        </p>
+        <p>
+          I like it when people use my code. My goal is to create impact and help all sentient beings.
+        </p>
+      </Fragment>
+    )}
   </header>
 
+  {showDetails && (
+  <Fragment>
   <section>
     <h2>my story</h2>
     <p>
@@ -124,6 +134,8 @@ const years = [
       <a href="mailto:pfirame18@gmail.com">email</a>
     </p>
   </section>
+  </Fragment>
+  )}
 </Layout>
 
 <script>
