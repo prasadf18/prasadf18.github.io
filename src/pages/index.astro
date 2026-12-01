@@ -226,19 +226,14 @@ const years = [
   font-weight: 600;
   letter-spacing: 0.04em;
   line-height: 1.5;
-  background: linear-gradient(100deg, var(--muted) 0%, var(--muted) 35%, #f5a623 48%, #ff6b3d 52%, var(--muted) 65%, var(--muted) 100%);
-  background-size: 250% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: mantra-in 1.6s ease-out both, mantra-shine 6s ease-in-out 1.6s infinite;
+  color: var(--text);
+  animation: mantra-in 1.6s ease-out both;
   cursor: default;
-  transition: filter 0.3s ease, letter-spacing 0.4s ease;
+  transition: letter-spacing 0.4s ease;
 }
 
 .mantra:hover {
   letter-spacing: 0.12em;
-  filter: drop-shadow(0 0 10px rgba(255, 140, 50, 0.45));
 }
 
 @keyframes mantra-in {
@@ -246,15 +241,9 @@ const years = [
   to { opacity: 1; transform: none; filter: none; }
 }
 
-@keyframes mantra-shine {
-  0% { background-position: 100% 0; }
-  50%, 100% { background-position: 0% 0; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .mantra {
     animation: none;
-    background-position: 50% 0;
   }
 }
 
