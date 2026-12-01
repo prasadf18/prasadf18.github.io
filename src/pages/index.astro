@@ -52,7 +52,10 @@ const years = [
       been here since <span id="age" data-born={born} title="and counting">{initialAge}</span> years.
     </p>
     <p>figuring out.</p>
-    <p class="mantra" lang="sa" title="tat tvam asi">तत्त्वमसि</p>
+    <div class="mantra-wrap" tabindex="0">
+      <p class="mantra" lang="sa">तत्त्वमसि</p>
+      <p class="mantra-meaning">tat tvam asi · you are that</p>
+    </div>
     {showDetails && (
       <Fragment>
         <p>
@@ -232,8 +235,30 @@ const years = [
   transition: letter-spacing 0.4s ease;
 }
 
-.mantra:hover {
+.mantra-wrap {
+  display: inline-block;
+  outline: none;
+}
+
+.mantra-wrap:hover .mantra,
+.mantra-wrap:focus .mantra {
   letter-spacing: 0.12em;
+}
+
+.mantra-meaning {
+  margin: 0.1rem 0 0;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--muted);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.mantra-wrap:hover .mantra-meaning,
+.mantra-wrap:focus .mantra-meaning {
+  opacity: 1;
+  transform: none;
 }
 
 @keyframes mantra-in {
