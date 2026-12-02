@@ -73,6 +73,31 @@ const years = [
       <div class="bh-frame">
         <canvas id="bh-canvas"></canvas>
         <p class="bh-hint">keep scrolling ↓</p>
+
+        <ol class="bh-years" aria-label="the last few years">
+          {[...years].reverse().map((y, i) => (
+            <li class="bh-year" data-slot={i}>
+              <span class="bh-year-num">{y.year}</span>
+              <p set:html={y.text} />
+            </li>
+          ))}
+        </ol>
+
+        <div class="bh-mantra" data-show="0.45,0.77">
+          <p class="bh-mantra-sa" lang="sa">तत्त्वमसि</p>
+          <p class="bh-mantra-en">you are that</p>
+        </div>
+        <p class="bh-drag" data-show="0.5,0.77">drag to orbit · keep scrolling to fall in</p>
+
+        <div class="bh-end" data-show="0.95,1.5">
+          <p class="bh-end-title">you fell in.</p>
+          <nav class="bh-links">
+            <a href="/blogs">blog</a>
+            <a href="/technical">technical notes</a>
+            <a href="/origin-story">origin story</a>
+            <a href="/collection">collection</a>
+          </nav>
+        </div>
       </div>
     </div>
   </section>
@@ -188,7 +213,7 @@ const years = [
 
 .bh {
   position: relative;
-  height: 460vh;
+  height: 720vh;
   width: 100vw;
   margin: 0 0 3rem calc(50% - 50vw);
 }
@@ -234,6 +259,150 @@ const years = [
 
 .bh.bh-off {
   display: none;
+}
+
+#bh-canvas {
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+#bh-canvas:active {
+  cursor: grabbing;
+}
+
+.bh-years,
+.bh-mantra,
+.bh-drag,
+.bh-end {
+  position: absolute;
+  margin: 0;
+  color: #fff;
+  pointer-events: none;
+  text-shadow: 0 0 18px rgba(0, 0, 0, 0.9), 0 0 4px rgba(0, 0, 0, 0.8);
+}
+
+.bh-mantra,
+.bh-drag,
+.bh-end {
+  opacity: 0;
+}
+
+.bh-years {
+  inset: 0;
+  list-style: none;
+  padding: 0;
+}
+
+.bh-year {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(34rem, 86vw);
+  text-align: center;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  will-change: transform, opacity, filter;
+}
+
+.bh-year::before {
+  content: "";
+  position: absolute;
+  inset: -40% -20%;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0));
+}
+
+.bh-year-num {
+  display: block;
+  font-size: clamp(3rem, 9vw, 6.5rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.bh-year p {
+  margin: 0.8rem 0 0;
+  font-size: clamp(0.95rem, 2vw, 1.15rem);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.bh-year :global(a) {
+  color: inherit;
+  text-decoration: none;
+}
+
+.bh-mantra {
+  left: 0;
+  right: 0;
+  top: 9%;
+  text-align: center;
+}
+
+.bh-mantra-sa {
+  margin: 0;
+  color: #fff;
+  font-family: "Noto Serif Devanagari", "Tiro Devanagari Sanskrit", "Kohinoor Devanagari", "Nirmala UI", "Mangal", serif;
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+}
+
+.bh-mantra-en {
+  margin: 0;
+  font-size: 1rem;
+  font-style: italic;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.bh-drag {
+  left: 0;
+  right: 0;
+  bottom: 1.6rem;
+  text-align: center;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.bh-end {
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  background: #000;
+}
+
+.bh-end-title {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.bh-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem 1.6rem;
+}
+
+.bh-links a,
+.bh-links a:link,
+.bh-links a:visited {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration-color: rgba(255, 255, 255, 0.3);
+}
+
+.bh-links a:hover,
+.bh-links a:focus-visible {
+  color: #fff;
+  text-decoration-color: #fff;
 }
 
 .theme-toggle {

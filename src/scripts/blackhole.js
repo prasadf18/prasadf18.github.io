@@ -11,6 +11,11 @@ const section = document.getElementById("bh");
 const canvas = document.getElementById("bh-canvas");
 const frameEl = section?.querySelector(".bh-frame");
 const hintEl = section?.querySelector(".bh-hint");
+const yearEls = section ? [...section.querySelectorAll(".bh-year")] : [];
+const showEls = section ? [...section.querySelectorAll("[data-show]")].map((el) => {
+  const [a, b] = el.dataset.show.split(",").map(Number);
+  return { el, a, b };
+}) : [];
 
 if (section && canvas) {
   try {
@@ -366,6 +371,31 @@ void main(){
   let speed = 0.6;
   let prog = 0;
   let frameAvg = 16;
+
+  // drag to orbit, with a little inertia
+  let orbitYaw = 0, orbitPitch = 0, goalYaw = 0, goalPitch = 0;
+  let hoverX = 0, hoverY = 0;
+  let dragging = false, dragX = 0, dragY = 0;
+  canvas.addEventListener("pointerdown", (e) => {
+    dragging = true;
+    dragX = e.clientX;
+    dragY = e.clientY;
+    canvas.setPointerCapture?.(e.pointerId);
+  });
+  canvas.addEventListener("pointermove", (e) => {
+    const r = canvas.getBoundingClientRect();
+    hoverX = (e.clientX - r.left) / r.width - 0.5;
+    hoverY = (e.clientY - r.top) / r.height - 0.5;
+    if (!dragging) return;
+    goalYaw -= (e.clientX - dragX) * 0.006;
+    goalPitch = Math.min(1.1, Math.max(-1.1, goalPitch + (e.clientY - dragY) * 0.005));
+    dragX = e.clientX;
+    dragY = e.clientY;
+  });
+  const endDrag = () => { dragging = false; };
+  canvas.addEventListener("pointerup", endDrag);
+  canvas.addEventListener("pointercancel", endDrag);
+  canvas.addEventListener("pointerleave", () => { hoverX = 0; hoverY = 0; });
   let lastTune = 0;
 
   function readScroll() {
@@ -419,20 +449,51 @@ void main(){
     prog += (target - prog) * Math.min(1, dt * 6);
     const p = prog;
 
-    const warp = smooth(0.03, 0.17, p) * (1 - smooth(0.32, 0.41, p));
+    // timeline: pop up, warp with the years, flash, arrive, orbit, fall in
+    const warp = smooth(0.02, 0.08, p) * (1 - smooth(0.26, 0.32, p));
     const targetSpeed = 0.6 + warp * 40;
     speed += (targetSpeed - speed) * Math.min(1, dt * 3);
     travel += speed * dt * (reduceMotion ? 0.3 : 1);
 
-    const reveal = smooth(0.36, 0.5, p);
-    const streakGain = (1 - smooth(0.4, 0.55, p)) * (1.4 + speed * 0.05);
-    const flash = Math.exp(-(((p - 0.405) / 0.022) ** 2)) * 1.3;
-    const approach = smooth(0.42, 1, p);
-    const dist = 34 - 21 * approach;
-    const pitch = 0.3 - 0.22 * approach;
-    const yaw = 0.35 + approach * 0.9 + time * 0.012;
+    const reveal = smooth(0.29, 0.38, p);
+    const streakGain = (1 - smooth(0.31, 0.42, p)) * (1.1 + speed * 0.025);
+    const flash = Math.exp(-(((p - 0.305) / 0.016) ** 2)) * 1.3;
+    const approach = smooth(0.33, 0.75, p);
+    const fall = smooth(0.78, 0.95, p);
+    const fallEase = fall * fall * (0.4 + 0.6 * fall);
 
-    if (hintEl) hintEl.style.opacity = String(1 - smooth(0.02, 0.08, p));
+    // the orbit drifts back to the scripted view as you fall
+    const k = Math.min(1, dt * 5);
+    orbitYaw += (goalYaw - orbitYaw) * k;
+    orbitPitch += (goalPitch - orbitPitch) * k;
+    const userAmt = 1 - fall;
+    const dist = (34 - 23 * approach) * (1 - fallEase) + 1.45 * fallEase;
+    const basePitch = 0.3 - 0.22 * approach;
+    const pitch = Math.min(1.35, Math.max(-1.35, basePitch + (orbitPitch + hoverY * 0.06) * userAmt)) * (1 - fall) + 0.1 * fall;
+    const yaw = 0.35 + approach * 0.9 + time * 0.012 + (orbitYaw + hoverX * 0.1) * userAmt;
+
+    if (hintEl) hintEl.style.opacity = String(1 - smooth(0.01, 0.04, p));
+
+    // years fly past during the warp, one at a time
+    const y0 = 0.04, y1 = 0.27;
+    const slot = (y1 - y0) / Math.max(1, yearEls.length);
+    yearEls.forEach((el, i) => {
+      const t = (p - (y0 + i * slot)) / slot;
+      if (t <= 0 || t >= 1) {
+        el.style.opacity = "0";
+        return;
+      }
+      const vis = smooth(0, 0.25, t) * (1 - smooth(0.7, 1, t));
+      el.style.opacity = vis.toFixed(3);
+      el.style.transform = `translate(-50%, -50%) scale(${(0.7 + 0.6 * t).toFixed(4)})`;
+      el.style.filter = `blur(${((1 - vis) * 6).toFixed(2)}px)`;
+    });
+
+    for (const { el, a, b } of showEls) {
+      const vis = smooth(a, a + 0.04, p) * (1 - smooth(b - 0.03, b, p));
+      el.style.opacity = vis.toFixed(3);
+      el.style.pointerEvents = vis > 0.6 && el.classList.contains("bh-end") ? "auto" : "none";
+    }
 
     // 1. black hole into the HDR scene
     pass(bhProg, scene);
