@@ -38,7 +38,8 @@ import Layout from "../layouts/Layout.astro";
         action="https://formsubmit.co/pfirame18@gmail.com"
         method="POST"
       >
-        <input type="hidden" name="_subject" value="Vault password request" />
+        <input type="hidden" name="_subject" id="dm-subject" value="Vault password request" />
+        <input type="hidden" name="request_id" id="dm-id" value="" />
         <input type="hidden" name="_template" value="table" />
         <input type="hidden" name="_next" id="dm-next" value="" />
         <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
@@ -58,7 +59,7 @@ import Layout from "../layouts/Layout.astro";
         <p class="dm-alt">or DM me on <a href="https://x.com/rev_proxy" target="_blank" rel="noopener">twitter</a></p>
       </form>
     </details>
-    <p id="sent" class="sent" hidden>Sent. I'll get back to you by email.</p>
+    <p id="sent" class="sent" hidden>Sent<span id="sent-id"></span>. I'll get back to you by email.</p>
   </div>
 
   <div id="opened" class="opened" hidden>
@@ -217,9 +218,24 @@ import Layout from "../layouts/Layout.astro";
     }
   })();
 
-  // DM form comes back here after sending
+  // DM form: every request gets a short ID in the email subject, and the
+  // visitor sees the same ID when the form brings them back here
+  const ID_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const newId = () =>
+    Array.from(crypto.getRandomValues(new Uint8Array(4)), (n) => ID_CHARS[n % ID_CHARS.length]).join("");
+  $("dm-form").addEventListener("submit", () => {
+    const id = newId();
+    ($("dm-id") as HTMLInputElement).value = `#${id}`;
+    ($("dm-subject") as HTMLInputElement).value = `Vault password request #${id}`;
+    ($("dm-next") as HTMLInputElement).value = `${location.origin}/vault/?sent=1&id=${id}`;
+  });
   ($("dm-next") as HTMLInputElement).value = `${location.origin}/vault/?sent=1`;
-  if (new URLSearchParams(location.search).has("sent")) $("sent").hidden = false;
+  const params = new URLSearchParams(location.search);
+  if (params.has("sent")) {
+    const id = (params.get("id") || "").replace(/[^A-Z0-9]/g, "").slice(0, 8);
+    if (id) $("sent-id").textContent = `, your request ID is #${id}`;
+    $("sent").hidden = false;
+  }
 </script>
 
 <style>
