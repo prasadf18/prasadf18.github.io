@@ -2,18 +2,22 @@
 import Layout from "../layouts/Layout.astro";
 
 // Each version stays available. Add new ones to the top of this list.
+// `view` opens in the browser; `downloads` are extra file formats.
 const versions = [
   {
     name: "ATS one-pager",
-    note: "Word file, single column, grouped by project. Best for job portals that parse resumes.",
-    file: "/Prasad_Firame_Resume_ATS.docx",
-    format: "DOCX",
+    note: "Single column, grouped by project. Best for job portals that parse resumes.",
+    view: "/Prasad_Firame_Resume_ATS.pdf",
+    downloads: [
+      { label: "PDF", file: "/Prasad_Firame_Resume_ATS.pdf" },
+      { label: "Word", file: "/Prasad_Firame_Resume_ATS.docx" },
+    ],
   },
   {
     name: "Original",
-    note: "The full two-page PDF version.",
-    file: "/resume.pdf",
-    format: "PDF",
+    note: "The full two-page version.",
+    view: "/resume.pdf",
+    downloads: [{ label: "PDF", file: "/resume.pdf" }],
   },
 ];
 ---
@@ -26,11 +30,15 @@ const versions = [
     <ul class="versions">
       {versions.map((v) => (
         <li>
-          <a href={v.file} download={v.format === "DOCX" ? "" : undefined}>
+          <a class="v-open" href={v.view} target="_blank" rel="noopener">
             <span class="v-name">{v.name}</span>
-            <span class="v-format">{v.format}</span>
+            <span class="v-view">open ↗</span>
           </a>
           <p>{v.note}</p>
+          <div class="v-dl">
+            download:
+            {v.downloads.map((d) => <a href={d.file} download>{d.label}</a>)}
+          </div>
         </li>
       ))}
     </ul>
@@ -40,8 +48,11 @@ const versions = [
 <style>
   .versions { list-style: none; padding: 0; margin: 2rem 0; display: grid; gap: 1rem; }
   .versions li { border: 1px solid color-mix(in srgb, currentColor 18%, transparent); border-radius: 10px; padding: 1rem 1.2rem; }
-  .versions a { display: flex; justify-content: space-between; align-items: center; gap: 1rem; text-decoration: none; }
+  .v-open { display: flex; justify-content: space-between; align-items: center; gap: 1rem; text-decoration: none; }
   .v-name { font-weight: 600; }
-  .v-format { font-size: 0.75rem; letter-spacing: 0.08em; padding: 0.15rem 0.5rem; border-radius: 999px; border: 1px solid currentColor; opacity: 0.7; }
-  .versions p { margin: 0.4rem 0 0; opacity: 0.75; font-size: 0.92rem; }
+  .v-view { font-size: 0.85rem; opacity: 0.7; }
+  .v-open:hover .v-view { opacity: 1; }
+  .versions p { margin: 0.4rem 0 0.6rem; opacity: 0.75; font-size: 0.92rem; }
+  .v-dl { font-size: 0.85rem; opacity: 0.8; display: flex; gap: 0.6rem; align-items: center; }
+  .v-dl a { font-size: 0.75rem; letter-spacing: 0.06em; padding: 0.1rem 0.55rem; border-radius: 999px; border: 1px solid currentColor; text-decoration: none; }
 </style>
