@@ -7,5 +7,7 @@ export default defineConfig({
   redirects: {
     '/origin-story': '/vault/#origin-story',
     '/collection': '/vault/#collection',
+    // technical notes are part of the blog now
+    '/technical': '/blogs',
   },
 });

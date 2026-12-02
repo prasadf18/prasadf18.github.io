@@ -20,7 +20,11 @@ const description =
 
 <Layout title="Blogs" description={description} keywords={tags.map((t) => t.name)}>
   <header class="blog-head">
-    <h1>blogs</h1>
+    <p class="eyebrow">blog</p>
+    <div class="name-wrap" tabindex="0">
+      <h1 class="name" lang="mr">विचार</h1>
+      <p class="name-meaning">vichār · thoughts</p>
+    </div>
     <p class="note">{description}</p>
   </header>
 
@@ -99,9 +103,63 @@ const description =
   margin-bottom: 1.5rem;
 }
 
-.blog-head h1 {
-  font-size: 2rem;
-  margin-bottom: 0.4rem;
+.eyebrow {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: lowercase;
+  color: var(--muted);
+}
+
+.name-wrap {
+  display: inline-block;
+  outline: none;
+  margin-bottom: 0.6rem;
+}
+
+.name {
+  margin: 0;
+  font-family: "Noto Serif Devanagari", "Tiro Devanagari Sanskrit", "Kohinoor Devanagari", "Nirmala UI", "Mangal", serif;
+  font-size: 2.6rem;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0.04em;
+  cursor: default;
+  animation: name-in 1.4s ease-out both;
+  transition: letter-spacing 0.4s ease;
+}
+
+.name-wrap:hover .name,
+.name-wrap:focus .name {
+  letter-spacing: 0.12em;
+}
+
+.name-meaning {
+  margin: 0;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--muted);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.name-wrap:hover .name-meaning,
+.name-wrap:focus .name-meaning {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes name-in {
+  from { opacity: 0; transform: translateY(6px); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .name {
+    animation: none;
+  }
 }
 
 .note {

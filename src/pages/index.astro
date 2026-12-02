@@ -4,7 +4,7 @@ import { getCollection } from "astro:content";
 
 const posts = await getCollection("blog");
 posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-// Home shows personal posts only. Technical notes live on /technical.
+// Home shows personal posts only. Every post, technical ones too, is on /blogs.
 const latestPosts = posts.filter((p) => p.data.category === "personal").slice(0, 5);
 
 // Home is trimmed down for now. Set to true to bring back the intro and all sections.
@@ -84,8 +84,7 @@ const years = [
         <div class="bh-end" data-show="0.95,1.5">
           <p class="bh-end-title">you fell in.</p>
           <nav class="bh-links">
-            <a href="/blogs">blog</a>
-            <a href="/technical">technical notes</a>
+            <a href="/blogs" class="bh-blog-link"><span lang="mr">विचार</span> blog</a>
             <a href="/vault/">the vault 🔒</a>
           </nav>
         </div>
@@ -145,7 +144,7 @@ const years = [
         </li>
       ))}
     </ul>
-    <p><a href="/blogs">all posts</a> · <a href="/technical">technical notes</a></p>
+    <p><a href="/blogs">all posts</a></p>
   </section>
 
   <section>
@@ -342,6 +341,12 @@ const years = [
 .bh-links a:visited {
   color: rgba(255, 255, 255, 0.85);
   text-decoration-color: rgba(255, 255, 255, 0.3);
+}
+
+.bh-blog-link span {
+  margin-right: 0.35rem;
+  font-family: "Noto Serif Devanagari", "Tiro Devanagari Sanskrit", "Kohinoor Devanagari", "Nirmala UI", "Mangal", serif;
+  font-weight: 600;
 }
 
 .bh-links a:hover,
