@@ -68,6 +68,15 @@ const years = [
     )}
   </header>
 
+  <section class="bh" id="bh" aria-label="A ray traced black hole that appears as you scroll">
+    <div class="bh-sticky">
+      <div class="bh-frame">
+        <canvas id="bh-canvas"></canvas>
+        <p class="bh-hint">keep scrolling ↓</p>
+      </div>
+    </div>
+  </section>
+
   {showDetails && (
   <Fragment>
   <section>
@@ -143,6 +152,10 @@ const years = [
 </Layout>
 
 <script>
+  import "../scripts/blackhole.js";
+</script>
+
+<script>
   const toggle = document.getElementById("theme-toggle");
   const label = () => {
     const dark = document.documentElement.dataset.theme === "dark";
@@ -169,6 +182,60 @@ const years = [
 </script>
 
 <style>
+:global(body) {
+  overflow-x: clip;
+}
+
+.bh {
+  position: relative;
+  height: 460vh;
+  width: 100vw;
+  margin: 0 0 3rem calc(50% - 50vw);
+}
+
+.bh-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.bh-frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #000;
+  transform-origin: 50% 60%;
+  transform: scale(0.8);
+  border-radius: 28px;
+  opacity: 0.25;
+  will-change: transform, border-radius, opacity;
+}
+
+#bh-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.bh-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1.6rem;
+  margin: 0;
+  text-align: center;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.7);
+  pointer-events: none;
+}
+
+.bh.bh-off {
+  display: none;
+}
+
 .theme-toggle {
   position: fixed;
   top: 1.1rem;
