@@ -1,0 +1,485 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Vault">
+  <a class="back" href="/">← home</a>
+
+  <div id="locker" class="locker">
+    <div class="door-wrap" aria-hidden="true">
+      <div class="door" id="door">
+        <div class="bolts">
+          {Array.from({ length: 12 }, (_, i) => <span style={`--i:${i}`} />)}
+        </div>
+        <div class="dial" id="dial">
+          <span class="spoke" style="--a:0deg" />
+          <span class="spoke" style="--a:60deg" />
+          <span class="spoke" style="--a:120deg" />
+          <span class="hub" />
+        </div>
+      </div>
+    </div>
+
+    <h1>the vault</h1>
+    <p class="sub">My origin story and collection are locked in here.</p>
+
+    <form id="unlock" class="unlock" autocomplete="off">
+      <label class="sr" for="pw">password</label>
+      <input id="pw" type="password" placeholder="password" required />
+      <button type="submit" id="unlock-btn">unlock</button>
+    </form>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <details class="dm" id="dm">
+      <summary>Don't have the password? DM me for it.</summary>
+      <form
+        class="dm-form"
+        id="dm-form"
+        action="https://formsubmit.co/pfirame18@gmail.com"
+        method="POST"
+      >
+        <input type="hidden" name="_subject" value="Vault password request" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="_next" id="dm-next" value="" />
+        <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <label>
+          name
+          <input name="name" required maxlength="80" />
+        </label>
+        <label>
+          your email, so I can reply
+          <input name="email" type="email" required maxlength="120" />
+        </label>
+        <label>
+          message
+          <textarea name="message" rows="3" maxlength="1000" placeholder="hey, who are you and why do you want in?"></textarea>
+        </label>
+        <button type="submit">send DM</button>
+        <p class="dm-alt">or DM me on <a href="https://x.com/rev_proxy" target="_blank" rel="noopener">twitter</a></p>
+      </form>
+    </details>
+    <p id="sent" class="sent" hidden>Sent. I'll get back to you by email.</p>
+  </div>
+
+  <div id="opened" class="opened" hidden>
+    <nav class="tabs" id="tabs" aria-label="vault"></nav>
+    <article id="vault-content" class="vault-content"></article>
+    <button type="button" id="relock" class="relock">lock the vault</button>
+  </div>
+</Layout>
+
+<script>
+  const $ = (id: string) => document.getElementById(id)!;
+  const locker = $("locker");
+  const opened = $("opened");
+  const door = $("door");
+  const dial = $("dial");
+  const form = $("unlock") as HTMLFormElement;
+  const pw = $("pw") as HTMLInputElement;
+  const btn = $("unlock-btn") as HTMLButtonElement;
+  const status = $("status");
+  const tabs = $("tabs");
+  const content = $("vault-content");
+
+  type Item = { id: string; title: string; html: string };
+  type Sealed = { iterations: number; salt: string; iv: string; data: string };
+
+  const KEY_STORE = "vault-key";
+  const b64 = (s: string) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  const toB64 = (buf: ArrayBuffer) => btoa(String.fromCharCode(...new Uint8Array(buf)));
+
+  let sealed: Sealed | null = null;
+  async function getSealed() {
+    if (!sealed) sealed = await (await fetch("/vault/vault.json", { cache: "no-store" })).json();
+    return sealed!;
+  }
+
+  async function decryptWith(key: CryptoKey) {
+    const v = await getSealed();
+    const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(v.iv) }, key, b64(v.data));
+    return (JSON.parse(new TextDecoder().decode(plain)) as { items: Item[] }).items;
+  }
+
+  async function keyFromPassword(password: string) {
+    const v = await getSealed();
+    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveKey"]);
+    return crypto.subtle.deriveKey(
+      { name: "PBKDF2", hash: "SHA-256", salt: b64(v.salt), iterations: v.iterations },
+      base,
+      { name: "AES-GCM", length: 256 },
+      true,
+      ["decrypt"],
+    );
+  }
+
+  // the dial turns as you type
+  let turn = 0;
+  pw.addEventListener("input", () => {
+    turn += 37;
+    dial.style.transform = `rotate(${turn}deg)`;
+  });
+
+  function show(items: Item[], animate: boolean) {
+    const render = (id: string) => {
+      const item = items.find((i) => i.id === id) ?? items[0];
+      content.innerHTML = item.html;
+      tabs.querySelectorAll("button").forEach((b) => b.setAttribute("aria-current", String(b.dataset.id === item.id)));
+      history.replaceState(null, "", `#${item.id}`);
+      wireExtras();
+    };
+    tabs.innerHTML = "";
+    for (const item of items) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = item.title;
+      b.dataset.id = item.id;
+      b.addEventListener("click", () => render(item.id));
+      tabs.append(b);
+    }
+    const reveal = () => {
+      locker.hidden = true;
+      opened.hidden = false;
+      render(location.hash.slice(1));
+    };
+    if (!animate) return reveal();
+    turn += 540;
+    dial.style.transform = `rotate(${turn}deg)`;
+    setTimeout(() => door.classList.add("open"), 650);
+    setTimeout(reveal, 1500);
+  }
+
+  // things the old pages did with scripts: the tweet embed and the music widget
+  function wireExtras() {
+    if (content.querySelector(".twitter-tweet")) {
+      const w = window as any;
+      if (w.twttr?.widgets) w.twttr.widgets.load(content);
+      else if (!document.getElementById("twitter-wjs")) {
+        const s = document.createElement("script");
+        s.id = "twitter-wjs";
+        s.async = true;
+        s.src = "https://platform.twitter.com/widgets.js";
+        document.body.append(s);
+      }
+    }
+    const widget = content.querySelector<HTMLElement>(".naruto-widget");
+    const audio = content.querySelector<HTMLAudioElement>("#bgMusic");
+    if (widget && audio) {
+      audio.volume = 0.6;
+      widget.addEventListener("click", () => (audio.paused ? audio.play().catch(() => {}) : audio.pause()));
+    }
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!pw.value) return;
+    btn.disabled = true;
+    status.textContent = "turning the dial…";
+    try {
+      const key = await keyFromPassword(pw.value);
+      const items = await decryptWith(key);
+      try {
+        sessionStorage.setItem(KEY_STORE, toB64(await crypto.subtle.exportKey("raw", key)));
+      } catch {}
+      status.textContent = "";
+      show(items, true);
+    } catch {
+      status.textContent = "wrong password.";
+      locker.classList.remove("shake");
+      void locker.offsetWidth;
+      locker.classList.add("shake");
+      pw.select();
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  $("relock").addEventListener("click", () => {
+    try {
+      sessionStorage.removeItem(KEY_STORE);
+    } catch {}
+    content.innerHTML = "";
+    history.replaceState(null, "", location.pathname);
+    location.reload();
+  });
+
+  // already unlocked in this tab
+  (async () => {
+    let saved: string | null = null;
+    try {
+      saved = sessionStorage.getItem(KEY_STORE);
+    } catch {}
+    if (!saved) return;
+    try {
+      const key = await crypto.subtle.importKey("raw", b64(saved), "AES-GCM", false, ["decrypt"]);
+      show(await decryptWith(key), false);
+    } catch {
+      sessionStorage.removeItem(KEY_STORE);
+    }
+  })();
+
+  // DM form comes back here after sending
+  ($("dm-next") as HTMLInputElement).value = `${location.origin}/vault/?sent=1`;
+  if (new URLSearchParams(location.search).has("sent")) $("sent").hidden = false;
+</script>
+
+<style>
+.back {
+  display: inline-block;
+  margin-bottom: 2rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.locker {
+  text-align: center;
+}
+
+.locker h1 {
+  margin: 1.6rem 0 0.2rem;
+  font-size: 1.8rem;
+}
+
+.sub {
+  color: var(--muted);
+  margin: 0 0 1.4rem;
+}
+
+.shake {
+  animation: shake 0.45s ease;
+}
+
+@keyframes shake {
+  20% { transform: translateX(-10px); }
+  40% { transform: translateX(9px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(4px); }
+}
+
+/* the vault door */
+.door-wrap {
+  perspective: 900px;
+  display: grid;
+  place-items: center;
+}
+
+.door {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.35), transparent 45%),
+    conic-gradient(from 20deg, #6b6f76, #c7cbd1, #7b8088, #e3e6ea, #70757d, #b9bdc3, #6b6f76);
+  box-shadow:
+    0 0 0 10px #3a3d42,
+    0 0 0 12px #5b5f66,
+    0 18px 40px rgba(0, 0, 0, 0.35),
+    inset 0 0 0 14px rgba(0, 0, 0, 0.18),
+    inset 0 0 30px rgba(0, 0, 0, 0.35);
+  transform-origin: 0% 50%;
+  transition: transform 0.85s cubic-bezier(0.5, 0, 0.3, 1), opacity 0.85s ease;
+}
+
+.door.open {
+  transform: rotateY(-105deg);
+  opacity: 0.2;
+}
+
+.bolts span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin: -6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f2f3f5, #6d7178);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  transform: rotate(calc(var(--i) * 30deg)) translateY(-84px);
+}
+
+.dial {
+  position: absolute;
+  inset: 50px;
+  border-radius: 50%;
+  transition: transform 0.5s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.dial .spoke {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 92px;
+  height: 10px;
+  margin: -5px 0 0 -46px;
+  border-radius: 5px;
+  background: linear-gradient(#e9ebee, #7a7f87);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+  transform: rotate(var(--a));
+}
+
+.dial .hub {
+  position: absolute;
+  inset: 30px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fafbfc, #8a8f97 60%, #50545a);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+/* password */
+.unlock {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  max-width: 22rem;
+  margin: 0 auto;
+}
+
+.unlock input,
+.dm-form input,
+.dm-form textarea {
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+}
+
+.unlock input {
+  flex: 1;
+  min-width: 0;
+}
+
+.unlock input:focus,
+.dm-form input:focus,
+.dm-form textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 8px;
+  border: 1px solid var(--text);
+  background: var(--text);
+  color: var(--bg);
+  padding: 0.5rem 1rem;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.status {
+  min-height: 1.5rem;
+  margin: 0.6rem 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* DM */
+.dm {
+  max-width: 24rem;
+  margin: 1.6rem auto 0;
+  text-align: left;
+}
+
+.dm summary {
+  cursor: pointer;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.dm-form {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.dm-form label {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.dm-form textarea {
+  resize: vertical;
+}
+
+.honey {
+  display: none;
+}
+
+.dm-alt {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.sent {
+  margin-top: 1rem;
+  color: var(--accent);
+}
+
+/* opened */
+.tabs {
+  display: flex;
+  gap: 0.4rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.tabs :global(button) {
+  background: transparent;
+  color: var(--muted);
+  border-color: var(--line);
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+}
+
+.tabs :global(button[aria-current="true"]) {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
+
+.opened {
+  animation: rise 0.6s ease both;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+.relock {
+  margin-top: 3rem;
+  background: transparent;
+  color: var(--muted);
+  border-color: var(--line);
+  font-size: 0.85rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .door,
+  .dial,
+  .opened {
+    transition: none;
+    animation: none;
+  }
+}
+</style>
