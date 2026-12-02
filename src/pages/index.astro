@@ -68,15 +68,6 @@ const years = [
     )}
   </header>
 
-  <section class="bh ship" id="ship" aria-label="A ray marched gunship you can orbit as you scroll">
-    <div class="bh-sticky">
-      <div class="bh-frame">
-        <canvas id="ship-canvas"></canvas>
-        <p class="bh-hint">scroll to fly · drag to look around</p>
-      </div>
-    </div>
-  </section>
-
   <section class="bh" id="bh" aria-label="A ray traced black hole that appears as you scroll">
     <div class="bh-sticky">
       <div class="bh-frame">
@@ -186,7 +177,6 @@ const years = [
 </Layout>
 
 <script>
-  import "../scripts/ship.js";
   import "../scripts/blackhole.js";
 </script>
 
@@ -248,12 +238,6 @@ const years = [
   will-change: transform, border-radius, opacity;
 }
 
-.bh.ship {
-  height: 420vh;
-  margin-bottom: 0;
-}
-
-#ship-canvas,
 #bh-canvas {
   display: block;
   width: 100%;
@@ -277,13 +261,11 @@ const years = [
   display: none;
 }
 
-#ship-canvas,
 #bh-canvas {
   cursor: grab;
   touch-action: pan-y;
 }
 
-#ship-canvas:active,
 #bh-canvas:active {
   cursor: grabbing;
 }
