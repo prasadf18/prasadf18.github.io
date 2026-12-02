@@ -11,7 +11,6 @@ const section = document.getElementById("bh");
 const canvas = document.getElementById("bh-canvas");
 const frameEl = section?.querySelector(".bh-frame");
 const hintEl = section?.querySelector(".bh-hint");
-const yearEls = section ? [...section.querySelectorAll(".bh-year")] : [];
 const showEls = section ? [...section.querySelectorAll("[data-show]")].map((el) => {
   const [a, b] = el.dataset.show.split(",").map(Number);
   return { el, a, b };
@@ -473,21 +472,6 @@ void main(){
     const yaw = 0.35 + approach * 0.9 + time * 0.012 + (orbitYaw + hoverX * 0.1) * userAmt;
 
     if (hintEl) hintEl.style.opacity = String(1 - smooth(0.01, 0.04, p));
-
-    // years fly past during the warp, one at a time
-    const y0 = 0.04, y1 = 0.27;
-    const slot = (y1 - y0) / Math.max(1, yearEls.length);
-    yearEls.forEach((el, i) => {
-      const t = (p - (y0 + i * slot)) / slot;
-      if (t <= 0 || t >= 1) {
-        el.style.opacity = "0";
-        return;
-      }
-      const vis = smooth(0, 0.25, t) * (1 - smooth(0.7, 1, t));
-      el.style.opacity = vis.toFixed(3);
-      el.style.transform = `translate(-50%, -50%) scale(${(0.7 + 0.6 * t).toFixed(4)})`;
-      el.style.filter = `blur(${((1 - vis) * 6).toFixed(2)}px)`;
-    });
 
     for (const { el, a, b } of showEls) {
       const vis = smooth(a, a + 0.04, p) * (1 - smooth(b - 0.03, b, p));

@@ -74,14 +74,6 @@ const years = [
         <canvas id="bh-canvas"></canvas>
         <p class="bh-hint">keep scrolling ↓</p>
 
-        <ol class="bh-years" aria-label="the last few years">
-          {[...years].reverse().map((y, i) => (
-            <li class="bh-year" data-slot={i}>
-              <span class="bh-year-num">{y.year}</span>
-              <p set:html={y.text} />
-            </li>
-          ))}
-        </ol>
 
         <div class="bh-mantra" data-show="0.45,0.77">
           <p class="bh-mantra-sa" lang="sa">तत्त्वमसि</p>
@@ -269,7 +261,6 @@ const years = [
   cursor: grabbing;
 }
 
-.bh-years,
 .bh-mantra,
 .bh-drag,
 .bh-end {
@@ -284,51 +275,6 @@ const years = [
 .bh-drag,
 .bh-end {
   opacity: 0;
-}
-
-.bh-years {
-  inset: 0;
-  list-style: none;
-  padding: 0;
-}
-
-.bh-year {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: min(34rem, 86vw);
-  text-align: center;
-  opacity: 0;
-  transform: translate(-50%, -50%);
-  will-change: transform, opacity, filter;
-}
-
-.bh-year::before {
-  content: "";
-  position: absolute;
-  inset: -40% -20%;
-  z-index: -1;
-  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0));
-}
-
-.bh-year-num {
-  display: block;
-  font-size: clamp(3rem, 9vw, 6.5rem);
-  font-weight: 600;
-  letter-spacing: -0.04em;
-  line-height: 1;
-}
-
-.bh-year p {
-  margin: 0.8rem 0 0;
-  font-size: clamp(0.95rem, 2vw, 1.15rem);
-  line-height: 1.55;
-  color: rgba(255, 255, 255, 0.85);
-}
-
-.bh-year :global(a) {
-  color: inherit;
-  text-decoration: none;
 }
 
 .bh-mantra {
