@@ -1,0 +1,47 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+// Each version stays available. Add new ones to the top of this list.
+const versions = [
+  {
+    name: "ATS one-pager",
+    note: "Word file, single column, grouped by project. Best for job portals that parse resumes.",
+    file: "/Prasad_Firame_Resume_ATS.docx",
+    format: "DOCX",
+  },
+  {
+    name: "Original",
+    note: "The full two-page PDF version.",
+    file: "/resume.pdf",
+    format: "PDF",
+  },
+];
+---
+
+<Layout title="Resume">
+  <div id="main-content">
+    <h1>resume</h1>
+    <p class="post-date">pick the version that fits</p>
+
+    <ul class="versions">
+      {versions.map((v) => (
+        <li>
+          <a href={v.file} download={v.format === "DOCX" ? "" : undefined}>
+            <span class="v-name">{v.name}</span>
+            <span class="v-format">{v.format}</span>
+          </a>
+          <p>{v.note}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Layout>
+
+<style>
+  .versions { list-style: none; padding: 0; margin: 2rem 0; display: grid; gap: 1rem; }
+  .versions li { border: 1px solid color-mix(in srgb, currentColor 18%, transparent); border-radius: 10px; padding: 1rem 1.2rem; }
+  .versions a { display: flex; justify-content: space-between; align-items: center; gap: 1rem; text-decoration: none; }
+  .v-name { font-weight: 600; }
+  .v-format { font-size: 0.75rem; letter-spacing: 0.08em; padding: 0.15rem 0.5rem; border-radius: 999px; border: 1px solid currentColor; opacity: 0.7; }
+  .versions p { margin: 0.4rem 0 0; opacity: 0.75; font-size: 0.92rem; }
+</style>
