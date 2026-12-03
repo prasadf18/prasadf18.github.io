@@ -1,0 +1,84 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+// newest last; add a row here whenever a domain joins (or retires)
+const domains = [
+  {
+    name: "firame.in",
+    url: "https://firame.in",
+    note: "my first domain. This is where I wrote when I was starting out. I kept the old site exactly as it was, as a memory.",
+    since: "April 2026",
+    status: "archived",
+  },
+];
+---
+
+<Layout title="Domains" description="Domains I own, and the old homes of my writing.">
+  <h1>domains</h1>
+  <p class="post-date">places I have lived on the internet</p>
+
+  <ul class="domain-list">
+    {domains.map((d, i) => (
+      <li class="domain-card">
+        <span class="domain-index">{String(i + 1).padStart(2, "0")}</span>
+        <div>
+          <a class="domain-name" href={d.url} rel="noopener">{d.name}</a>
+          <span class="domain-status">{d.status}</span>
+          <p>{d.note}</p>
+          <span class="domain-since">since {d.since}</span>
+        </div>
+      </li>
+    ))}
+  </ul>
+
+  <p class="end-meta"><a href="/">back home</a></p>
+</Layout>
+
+<style>
+.domain-list {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.domain-card {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+}
+
+.domain-index {
+  color: var(--muted);
+  font-size: 0.85rem;
+  padding-top: 0.2rem;
+}
+
+.domain-name {
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.domain-status {
+  margin-left: 0.6rem;
+  padding: 0.05rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.domain-card p {
+  margin: 0.4rem 0 0.3rem;
+  color: var(--muted);
+}
+
+.domain-since {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+</style>
