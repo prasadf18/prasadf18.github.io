@@ -15,7 +15,7 @@ const tags = [...counts.entries()]
   .map(([name, count]) => ({ name, slug: tagSlug(name), count }));
 
 const description =
-  "Notes on Postgres, backend systems and the things I build, plus personal posts about life, trips and work.";
+  "Notes on Postgres, backend systems and the things I build. Personal posts are in the vault.";
 ---
 
 <Layout title="Blogs" description={description} keywords={tags.map((t) => t.name)}>
