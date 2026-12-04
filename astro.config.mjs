@@ -1,8 +1,13 @@
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   site: 'https://prasadf18.github.io',
   base: '/',
+  integrations: [
+    // the vault is private, so keep it out of the sitemap
+    sitemap({ filter: (page) => !page.includes('/vault') }),
+  ],
   // these pages now live in the vault
   redirects: {
     '/origin-story': '/vault/#origin-story',

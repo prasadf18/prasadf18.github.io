@@ -40,7 +40,19 @@ const years = [
 ];
 ---
 
-<Layout title="Home">
+<Layout title="Home" description="Prasad Firame, a backend and AI engineer in Pune. Notes on Postgres and AI agents, plus Known Worlds, a space explorer.">
+  <script
+    type="application/ld+json"
+    set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Person",
+      name: "Prasad Firame",
+      url: "https://prasadf18.github.io",
+      jobTitle: "Backend and AI Engineer",
+      address: { "@type": "PostalAddress", addressLocality: "Pune", addressCountry: "IN" },
+      sameAs: ["https://github.com/prasadf18", "https://www.linkedin.com/in/prasad-firame-636a9a227"],
+    })}
+  />
   <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch theme">
     <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
     <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>

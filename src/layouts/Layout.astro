@@ -1,6 +1,13 @@
 ---
-const { title = "Ace", description, keywords = [] } = Astro.props;
+const {
+  title = "Ace",
+  description = "Prasad Firame, a backend and AI engineer. Blog, work and projects.",
+  keywords = [],
+  noindex = false,
+  type = "website",
+} = Astro.props;
 const pageTitle = title === "Home" ? "Ace" : `${title} | Ace`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
 
 <html lang="en">
@@ -8,10 +15,23 @@ const pageTitle = title === "Home" ? "Ace" : `${title} | Ace`;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
-    {description && <meta name="description" content={description} />}
+    <meta name="description" content={description} />
     {keywords.length > 0 && <meta name="keywords" content={keywords.join(", ")} />}
-    {description && <meta property="og:title" content={pageTitle} />}
-    {description && <meta property="og:description" content={description} />}
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <!-- social previews -->
+    <meta property="og:site_name" content="Ace" />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+
+    <!-- feed -->
+    <link rel="alternate" type="application/rss+xml" title="Prasad Firame" href="/rss.xml" />
 
     <!-- favicon -->
     <link rel="icon" href="/astro.png" />

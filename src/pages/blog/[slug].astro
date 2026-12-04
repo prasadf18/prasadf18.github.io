@@ -21,7 +21,7 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 ---
 
-<Layout title={post.data.title} description={excerptOf(post, 200)} keywords={post.data.tags}>
+<Layout title={post.data.title} description={excerptOf(post, 200)} keywords={post.data.tags} type="article">
   <h1>{post.data.title}</h1>
 
   <p class="post-meta">
