@@ -1,0 +1,101 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+// Newest first. Add new roles at the top.
+const roles = [
+  {
+    title: "Associate Software Engineer",
+    company: "CoReCo Technologies, Pune",
+    when: "Nov 2024 – now",
+    points: [
+      "Own backend architecture for BettrLabs, an AI-driven product development platform: auth, dataset processing, AI workflows, experiment orchestration and real-time systems.",
+      "Built multi-step RAG pipelines that generate insights for 100+ products a day, and ETL pipelines processing 50k+ product records a day.",
+      "Built the multi-tenant AI backend for Nexus, serving 500+ tenants with RBAC/ABAC authorization.",
+      "Architected low-latency streaming voice agents handling 1k+ conversations a week.",
+      "Built serverless reporting on AWS that generates 500+ reports a month.",
+      "Lead 2 engineers to ship MVP features, run technical interviews and mentor interns.",
+    ],
+  },
+  {
+    title: "Software Engineer Intern",
+    company: "CoReCo Technologies, Pune",
+    when: "Jul 2024 – Oct 2024",
+    points: [
+      "Built a context-aware LLM chatbot backend for customer support.",
+      "Built backend APIs and real-time modules for an enterprise parking automation platform.",
+    ],
+  },
+];
+---
+
+<Layout title="Work" description="Where I've worked and what I built.">
+  <div id="main-content">
+    <h1>work</h1>
+    <p class="post-date">the short version. the full one is on my <a href="/resume">resume</a> and <a href="https://www.linkedin.com/in/prasad-firame-636a9a227" target="_blank" rel="noopener">linkedin</a>.</p>
+
+    <ol class="roles">
+      {roles.map((r) => (
+        <li>
+          <div class="role-head">
+            <h2>{r.title}</h2>
+            <span class="when">{r.when}</span>
+          </div>
+          <p class="company">{r.company}</p>
+          <ul>
+            {r.points.map((p) => <li>{p}</li>)}
+          </ul>
+        </li>
+      ))}
+    </ol>
+
+    <p class="end-meta"><a href="/">← home</a></p>
+  </div>
+</Layout>
+
+<style>
+#main-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.roles {
+  list-style: none;
+  padding: 0;
+  margin: 2rem 0 0;
+  display: grid;
+  gap: 2rem;
+}
+
+.role-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.role-head h2 {
+  margin: 0;
+}
+
+.when {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.company {
+  color: var(--muted);
+  margin: 0.15rem 0 0.6rem;
+  font-size: 0.95rem;
+}
+
+.roles ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.roles ul li {
+  font-size: 0.95rem;
+  margin-bottom: 0.35rem;
+}
+</style>
