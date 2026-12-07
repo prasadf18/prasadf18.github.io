@@ -10,28 +10,13 @@ const versions = [
     view: "/Prasad_Firame_Resume_Backend.pdf",
     downloads: [{ label: "PDF", file: "/Prasad_Firame_Resume_Backend.pdf" }],
   },
-  {
-    name: "ATS one-pager",
-    note: "Single column, grouped by project. Best for job portals that parse resumes.",
-    view: "/Prasad_Firame_Resume_ATS.pdf",
-    downloads: [
-      { label: "PDF", file: "/Prasad_Firame_Resume_ATS.pdf" },
-      { label: "Word", file: "/Prasad_Firame_Resume_ATS.docx" },
-    ],
-  },
-  {
-    name: "Original",
-    note: "The full two-page version.",
-    view: "/resume.pdf",
-    downloads: [{ label: "PDF", file: "/resume.pdf" }],
-  },
 ];
 ---
 
 <Layout title="Resume">
   <div id="main-content">
     <h1>resume</h1>
-    <p class="post-date">pick the version that fits</p>
+    <p class="post-date">latest version</p>
 
     <ul class="versions">
       {versions.map((v) => (
