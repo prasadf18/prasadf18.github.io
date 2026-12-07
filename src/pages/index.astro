@@ -58,18 +58,39 @@ const years = [
     <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
   </button>
   <header class="hero">
-    <h1>hi, I'm Prasad.</h1>
-    <p class="big">building cool stuff.</p>
-    <p class="since">
-      been here since <span id="age" data-born={born} title="and counting">{initialAge}</span> years.
+    <h1>Prasad Firame</h1>
+    <p class="big">Backend and AI engineer · Pune, India</p>
+    <p class="lede">
+      I build low-latency Python and Go backends for AI products: voice agents, LLM pipelines and multi-tenant APIs.
+      Currently going deeper on databases, distributed systems and model-serving infrastructure.
     </p>
-    <p>figuring out.</p>
-    <p>Built <a href="/space/">Known Worlds</a>. Exploring it whenever I get bored.</p>
-    <p>
-      Backend and AI engineer. Into databases, distributed systems and AI agents.
-    </p>
-    <p>
-      Anime and manga fan, murim most of all. Love trekking and traveling.
+    <nav class="hero-links" aria-label="Links">
+      <a href="https://github.com/prasadf18" rel="me">GitHub</a>
+      <a href="https://www.linkedin.com/in/prasad-firame-636a9a227" rel="me">LinkedIn</a>
+      <a href="/resume">Resume</a>
+      <a href="/blogs">Writing</a>
+      <a href="mailto:pfirame18@gmail.com">Email</a>
+    </nav>
+
+    <h2 class="hero-sub">selected work</h2>
+    <ul class="work-list">
+      <li>
+        <a href="https://github.com/prasadf18/inference-gateway-lab">inference-gateway-lab</a>
+        <span>FastAPI and gRPC gateway with per-key rate limiting and Prometheus metrics, load-tested with 1M requests on a laptop against a simulated model.</span>
+      </li>
+      <li>
+        <a href="https://github.com/prasadf18/proxygo">proxygo</a>
+        <span>HTTP reverse proxy with a TTL cache in Go, written over raw TCP without <code>net/http/httputil</code>.</span>
+      </li>
+      <li>
+        <a href="/space/">Known Worlds</a>
+        <span>An interactive space explorer I build on in my spare time.</span>
+      </li>
+    </ul>
+
+    <p class="aside">
+      Outside work: anime and manga (murim most of all), trekking and travel.
+      Been here <span id="age" data-born={born} title="and counting">{initialAge}</span> years.
     </p>
 
     <div class="mantra-wrap" tabindex="0">
@@ -486,9 +507,55 @@ const years = [
 }
 
 .big {
-  font-size: 1.4rem;
+  font-size: 1.15rem;
   font-weight: 500;
-  margin-bottom: 1rem;
+  color: var(--muted);
+  margin-bottom: 1.1rem;
+}
+
+.lede {
+  max-width: 38rem;
+  line-height: 1.65;
+}
+
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  margin: 1rem 0 1.8rem;
+}
+
+.hero-sub {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin: 0 0 0.6rem;
+}
+
+.work-list {
+  list-style: none;
+  margin: 0 0 1.6rem;
+  padding: 0;
+  max-width: 38rem;
+}
+
+.work-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  margin-bottom: 0.9rem;
+}
+
+.work-list li span {
+  color: var(--muted);
+  font-size: 0.93rem;
+  line-height: 1.5;
+}
+
+.aside {
+  color: var(--muted);
+  font-size: 0.93rem;
 }
 
 section {
