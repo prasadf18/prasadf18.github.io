@@ -1,49 +1,51 @@
 ---
 import Layout from "../layouts/Layout.astro";
 
-// Each version stays available. Add new ones to the top of this list.
-// `view` opens in the browser; `downloads` are extra file formats.
-const versions = [
-  {
-    name: "Backend engineer",
-    note: "Backend, AI and model-serving focus: voice agents, multi-tenant auth, gateway load test. One page.",
-    view: "/Prasad_Firame_Resume_Backend.pdf",
-    downloads: [{ label: "PDF", file: "/Prasad_Firame_Resume_Backend.pdf" }],
-  },
-];
+// The resume PDF lives in /public. Replace that file to update this page.
+const pdf = "/Prasad_Firame_Resume_Backend.pdf";
 ---
 
-<Layout title="Resume">
+<Layout title="Resume" description="Resume of Prasad Firame, a backend and AI engineer in Pune.">
   <div id="main-content">
     <h1>resume</h1>
-    <p class="post-date">latest version</p>
+    <p class="post-date">
+      <a href={pdf} download>download PDF</a>
+      ·
+      <a href={pdf} target="_blank" rel="noopener">open in a new tab</a>
+    </p>
 
-    <ul class="versions">
-      {versions.map((v) => (
-        <li>
-          <a class="v-open" href={v.view} target="_blank" rel="noopener">
-            <span class="v-name">{v.name}</span>
-            <span class="v-view">open ↗</span>
-          </a>
-          <p>{v.note}</p>
-          <div class="v-dl">
-            download:
-            {v.downloads.map((d) => <a href={d.file} download>{d.label}</a>)}
-          </div>
-        </li>
-      ))}
-    </ul>
+    <div class="pdf-wrap">
+      <iframe src={`${pdf}#view=FitH`} title="Prasad Firame, resume" loading="lazy"></iframe>
+      <p class="fallback">
+        Can't see the resume above? <a href={pdf} download>Download the PDF</a> instead.
+      </p>
+    </div>
   </div>
 </Layout>
 
 <style>
-  .versions { list-style: none; padding: 0; margin: 2rem 0; display: grid; gap: 1rem; }
-  .versions li { border: 1px solid color-mix(in srgb, currentColor 18%, transparent); border-radius: 10px; padding: 1rem 1.2rem; }
-  .v-open { display: flex; justify-content: space-between; align-items: center; gap: 1rem; text-decoration: none; }
-  .v-name { font-weight: 600; }
-  .v-view { font-size: 0.85rem; opacity: 0.7; }
-  .v-open:hover .v-view { opacity: 1; }
-  .versions p { margin: 0.4rem 0 0.6rem; opacity: 0.75; font-size: 0.92rem; }
-  .v-dl { font-size: 0.85rem; opacity: 0.8; display: flex; gap: 0.6rem; align-items: center; }
-  .v-dl a { font-size: 0.75rem; letter-spacing: 0.06em; padding: 0.1rem 0.55rem; border-radius: 999px; border: 1px solid currentColor; text-decoration: none; }
+  /* The page column is narrow, so let the PDF viewer break out to a readable width. */
+  .pdf-wrap {
+    position: relative;
+    left: 50%;
+    width: min(900px, calc(100vw - 2rem));
+    transform: translateX(-50%);
+    margin-top: 1.5rem;
+  }
+
+  .pdf-wrap iframe {
+    display: block;
+    width: 100%;
+    height: min(1100px, 85vh);
+    border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+    border-radius: 8px;
+    background: #fff;
+  }
+
+  .fallback {
+    margin: 0.75rem 0 0;
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-align: center;
+  }
 </style>
