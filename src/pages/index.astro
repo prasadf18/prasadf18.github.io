@@ -11,6 +11,9 @@ const latestPosts = posts.filter((p) => p.data.category === "technical").slice(0
 // Home is trimmed down for now. Set to true to bring back the intro and all sections.
 const showDetails = false;
 
+// The two intro paragraphs under the name are hidden for now. Set to true to bring them back.
+const showIntro = false;
+
 // Used for the "been here since" counter.
 const born = "2003-03-18T00:00:00Z";
 const YEAR_MS = 365.2425 * 24 * 60 * 60 * 1000;
@@ -75,11 +78,15 @@ const years = [
     </div>
     <p class="big">Backend and AI engineer · Pune, India</p>
     <p class="aka">also known as <span class="aka-name">Ace</span></p>
-    <p class="lede">
-      I build low-latency Python and Go backends for AI products: voice agents, LLM pipelines and multi-tenant systems.
-      Currently going deeper on databases, distributed systems and model-serving infrastructure.
-    </p>
-    <p class="lede">I like it when people actually use my code.</p>
+    {showIntro && (
+      <Fragment>
+        <p class="lede">
+          I build low-latency Python and Go backends for AI products: voice agents, LLM pipelines and multi-tenant systems.
+          Currently going deeper on databases, distributed systems and model-serving infrastructure.
+        </p>
+        <p class="lede">I like it when people actually use my code.</p>
+      </Fragment>
+    )}
     <nav class="hero-links" aria-label="Links">
       <a href="https://github.com/prasadf18" rel="me">GitHub</a>
       <a href="https://www.linkedin.com/in/prasad-firame-636a9a227" rel="me">LinkedIn</a>
