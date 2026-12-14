@@ -1,6 +1,5 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import Companion from "../components/Companion.astro";
 import { getCollection } from "astro:content";
 
 const posts = await getCollection("blog");
@@ -94,7 +93,6 @@ const years = [
       </li>
     </ul>
 
-    <Companion />
 
     <p class="aside">
       Outside work: anime and manga (murim most of all), trekking and travel.
