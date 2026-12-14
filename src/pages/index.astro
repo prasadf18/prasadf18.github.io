@@ -76,7 +76,9 @@ const years = [
       <h1>Prasad Firame</h1>
       <span class="seal" aria-hidden="true" lang="zh">武</span>
     </div>
-    <p class="big">Backend and AI engineer · Pune, India</p>
+    <p class="big">
+      <span class="bp-pre">Backend and AI</span>{" "}<span class="bp-core">engineer</span><span class="bp-post"> · Pune, India</span>
+    </p>
     <p class="aka">also known as <span class="aka-name">Ace</span></p>
     {showIntro && (
       <Fragment>
@@ -526,7 +528,7 @@ const years = [
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ink-bg, .vert, .seal, .hero h1,
+  .ink-bg, .vert, .seal, .hero h1, .bp-pre, .bp-core, .bp-post,
   .title-row:hover ~ .aka .aka-name,
   .title-row:focus-within ~ .aka .aka-name {
     animation: none;
@@ -815,6 +817,41 @@ const years = [
 .hero h1 {
   font-size: 2.2rem;
   margin-bottom: 0.25rem;
+}
+
+/* "engineer" appears first, then "Backend and AI" slides in from the left, then the location */
+.bp-pre,
+.bp-core,
+.bp-post {
+  display: inline-block;
+}
+
+.bp-core {
+  animation: bp-fade 0.8s 0.4s ease-out both;
+}
+
+.bp-pre {
+  animation: bp-slide-right 0.9s 1.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.bp-post {
+  white-space: pre;
+  animation: bp-slide-left 0.8s 2.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes bp-fade {
+  from { opacity: 0; filter: blur(4px); }
+  to { opacity: 1; filter: none; }
+}
+
+@keyframes bp-slide-right {
+  from { opacity: 0; transform: translateX(-2.2rem); filter: blur(3px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+@keyframes bp-slide-left {
+  from { opacity: 0; transform: translateX(1.2rem); filter: blur(3px); }
+  to { opacity: 1; transform: none; filter: none; }
 }
 
 .big {
