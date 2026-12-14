@@ -1,7 +1,7 @@
 ---
-// Modern site chrome for the home page: top bar, full-screen menu, Ctrl/Cmd+K command
-// palette, cursor glow, scroll progress and a live Pune clock.
-// Edit this list to change the menu and the palette's "Go to" entries.
+// Modern site chrome for the home page: top bar, full-screen menu, cursor glow,
+// scroll progress and a live Pune clock.
+// Edit this list to change the menu entries.
 const links = [
   { href: "/", label: "Home", note: "where it starts" },
   { href: "/blogs", label: "Writing", note: "notes on Postgres and agents" },
@@ -9,7 +9,6 @@ const links = [
   { href: "/tools", label: "Tools", note: "gear and software" },
   { href: "/murim/", label: "Murim", note: "the path" },
   { href: "/domains", label: "Domains", note: "places I have lived online" },
-  { href: "/resume", label: "Resume", note: "one page" },
 ];
 ---
 
@@ -20,7 +19,6 @@ const links = [
   <a class="tb-logo" href="/" aria-label="Home">ace</a>
   <span class="tb-clock" id="tb-clock" title="Local time in Pune"></span>
   <span class="tb-spacer"></span>
-  <button class="tb-btn tb-cmd" id="cmd-btn" type="button" aria-label="Open command palette"><kbd>Ctrl K</kbd></button>
   <button class="tb-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">menu</button>
 </header>
 
@@ -39,19 +37,8 @@ const links = [
     <a href="https://github.com/prasadf18" rel="me">GitHub</a>
     <a href="https://www.linkedin.com/in/prasad-firame-636a9a227" rel="me">LinkedIn</a>
     <a href="#" id="menu-email">Email</a>
-    <span class="menu-tip">tip: press <kbd class="kbd-hint">Ctrl K</kbd> anywhere</span>
   </p>
 </nav>
-
-<div class="cmdk" id="cmdk" hidden role="dialog" aria-modal="true" aria-label="Command palette" data-pages={JSON.stringify(links)}>
-  <div class="cmdk-box">
-    <input id="cmdk-input" type="text" placeholder="Type a command or search…" autocomplete="off" spellcheck="false" aria-controls="cmdk-list" />
-    <ul id="cmdk-list" role="listbox"></ul>
-    <p class="cmdk-foot"><span>↑↓ move</span><span>↵ open</span><span>esc close</span></p>
-  </div>
-</div>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
   const $ = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel);
@@ -71,11 +58,6 @@ const links = [
   const tick = () => { if (clock) clock.textContent = `Pune · ${fmt.format(new Date())}`; };
   tick();
   setInterval(tick, 20000);
-
-  // ---- platform-aware shortcut hint ----
-  const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
-  const keyLabel = isMac ? "⌘K" : "Ctrl K";
-  document.querySelectorAll(".tb-cmd kbd, .kbd-hint").forEach((k) => (k.textContent = keyLabel));
 
   // ---- scroll progress ----
   const prog = $(".progress");
@@ -104,24 +86,12 @@ const links = [
     document.documentElement.addEventListener("pointerleave", () => spot.classList.remove("on"));
   }
 
-  // ---- toast ----
-  const toastEl = $("#toast");
-  let toastTimer: number | undefined;
-  const toast = (msg: string) => {
-    if (!toastEl) return;
-    toastEl.textContent = msg;
-    toastEl.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = window.setTimeout(() => toastEl.classList.remove("show"), 1800);
-  };
-
   // ---- full-screen menu ----
   const menu = $("#menu");
   const menuBtn = $("#menu-btn");
   let menuOpen = false;
   const openMenu = () => {
     if (!menu || !menuBtn) return;
-    closePalette();
     menuOpen = true;
     menu.hidden = false;
     requestAnimationFrame(() => menu.classList.add("open"));
@@ -145,113 +115,8 @@ const links = [
     if ((e.target as HTMLElement).closest("a")) closeMenu();
   });
 
-  // ---- command palette ----
-  type Cmd = { label: string; hint: string; tag: string; run: () => void };
-  const box = $("#cmdk");
-  const input = $<HTMLInputElement>("#cmdk-input");
-  const list = $("#cmdk-list");
-  const pages: { href: string; label: string; note: string }[] = JSON.parse(box?.dataset.pages || "[]");
-
-  const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(EMAIL);
-      toast("Email copied");
-    } catch {
-      toast(EMAIL);
-    }
-  };
-
-  const cmds: Cmd[] = [
-    ...pages.map((p) => ({ label: p.label, hint: p.note, tag: "go to", run: () => { location.href = p.href; } })),
-    { label: "Toggle theme", hint: "light or dark", tag: "action", run: () => document.getElementById("theme-toggle")?.click() },
-    ...(EMAIL ? [{ label: "Copy email", hint: "to the clipboard", tag: "action", run: copyEmail }] : []),
-    { label: "Download resume (PDF)", hint: "opens in a new tab", tag: "action", run: () => window.open("/Prasad_Firame_Resume_Backend.pdf", "_blank", "noopener") },
-    { label: "GitHub", hint: "github.com/prasadf18", tag: "link", run: () => window.open("https://github.com/prasadf18", "_blank", "noopener") },
-    { label: "LinkedIn", hint: "prasad-firame", tag: "link", run: () => window.open("https://www.linkedin.com/in/prasad-firame-636a9a227", "_blank", "noopener") },
-  ];
-
-  let shown: Cmd[] = [];
-  let active = 0;
-
-  const render = () => {
-    if (!list || !input) return;
-    const tokens = input.value.toLowerCase().split(/\s+/).filter(Boolean);
-    shown = cmds.filter((c) => {
-      const hay = `${c.label} ${c.hint} ${c.tag}`.toLowerCase();
-      return tokens.every((t) => hay.includes(t));
-    });
-    active = Math.min(active, Math.max(0, shown.length - 1));
-    list.innerHTML = "";
-    if (!shown.length) {
-      const li = document.createElement("li");
-      li.className = "cmdk-empty";
-      li.textContent = "Nothing here. Even the best shinobi get lost sometimes.";
-      list.appendChild(li);
-      return;
-    }
-    shown.forEach((c, i) => {
-      const li = document.createElement("li");
-      li.className = "cmdk-item" + (i === active ? " active" : "");
-      li.setAttribute("role", "option");
-      li.setAttribute("aria-selected", String(i === active));
-      const a = document.createElement("span");
-      a.className = "cmdk-label";
-      a.textContent = c.label;
-      const b = document.createElement("span");
-      b.className = "cmdk-hint";
-      b.textContent = c.hint;
-      const t = document.createElement("span");
-      t.className = "cmdk-tag";
-      t.textContent = c.tag;
-      li.append(a, b, t);
-      li.addEventListener("pointermove", () => { if (active !== i) { active = i; render(); } });
-      li.addEventListener("click", () => run(c));
-      list.appendChild(li);
-    });
-    list.querySelector(".active")?.scrollIntoView({ block: "nearest" });
-  };
-
-  const run = (c: Cmd) => {
-    closePalette();
-    c.run();
-  };
-
-  let paletteOpen = false;
-  function openPalette() {
-    if (!box || !input) return;
-    if (menuOpen) closeMenu();
-    paletteOpen = true;
-    box.hidden = false;
-    input.value = "";
-    active = 0;
-    render();
-    requestAnimationFrame(() => box.classList.add("open"));
-    input.focus();
-  }
-  function closePalette() {
-    if (!box || !paletteOpen) return;
-    paletteOpen = false;
-    box.classList.remove("open");
-    setTimeout(() => { if (!paletteOpen) box.hidden = true; }, 180);
-  }
-
-  $("#cmd-btn")?.addEventListener("click", () => (paletteOpen ? closePalette() : openPalette()));
-  box?.addEventListener("click", (e) => { if (e.target === box) closePalette(); });
-  input?.addEventListener("input", () => { active = 0; render(); });
-  input?.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowDown") { e.preventDefault(); active = (active + 1) % Math.max(1, shown.length); render(); }
-    else if (e.key === "ArrowUp") { e.preventDefault(); active = (active - 1 + shown.length) % Math.max(1, shown.length); render(); }
-    else if (e.key === "Enter") { e.preventDefault(); if (shown[active]) run(shown[active]); }
-  });
-
   addEventListener("keydown", (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
-      e.preventDefault();
-      paletteOpen ? closePalette() : openPalette();
-    } else if (e.key === "Escape") {
-      if (paletteOpen) closePalette();
-      else if (menuOpen) closeMenu();
-    }
+    if (e.key === "Escape" && menuOpen) closeMenu();
   });
 </script>
 
@@ -347,10 +212,6 @@ const links = [
   outline: none;
 }
 
-.tb-btn kbd {
-  font: inherit;
-}
-
 /* leave room for the existing theme toggle at the far right */
 #menu-btn {
   margin-right: 3.1rem;
@@ -371,8 +232,7 @@ const links = [
   transition: opacity 0.3s ease;
 }
 
-.menu[hidden],
-.cmdk[hidden] {
+.menu[hidden] {
   display: none;
 }
 
@@ -469,158 +329,8 @@ const links = [
   color: var(--text);
 }
 
-.menu-tip {
-  margin-left: auto;
-  font-size: 0.8rem;
-}
-
-.menu-tip kbd {
-  font: inherit;
-  padding: 0.05rem 0.45rem;
-  border: 1px solid var(--line);
-  border-radius: 5px;
-}
-
-/* ---------- command palette ---------- */
-.cmdk {
-  position: fixed;
-  inset: 0;
-  z-index: 80;
-  display: grid;
-  align-items: start;
-  justify-items: center;
-  padding: 14vh 1rem 1rem;
-  background: rgba(0, 0, 0, 0.45);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  opacity: 0;
-  transition: opacity 0.18s ease;
-}
-
-.cmdk.open {
-  opacity: 1;
-}
-
-.cmdk-box {
-  width: 100%;
-  max-width: 560px;
-  background: var(--card);
-  color: var(--text);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.6), 0 0 0 1px color-mix(in srgb, var(--accent) 22%, transparent);
-  overflow: hidden;
-  transform: translateY(-8px) scale(0.98);
-  transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.2);
-}
-
-.cmdk.open .cmdk-box {
-  transform: none;
-}
-
-#cmdk-input {
-  display: block;
-  width: 100%;
-  padding: 1rem 1.1rem;
-  font: inherit;
-  font-size: 1rem;
-  color: var(--text);
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid var(--line);
-  outline: none;
-}
-
-#cmdk-input::placeholder {
-  color: var(--muted);
-}
-
-#cmdk-list {
-  list-style: none;
-  margin: 0;
-  padding: 0.4rem;
-  max-height: 46vh;
-  overflow-y: auto;
-}
-
-.cmdk-foot {
-  display: flex;
-  gap: 1.2rem;
-  margin: 0;
-  padding: 0.55rem 1.1rem;
-  font-size: 0.72rem;
-  letter-spacing: 0.05em;
-  color: var(--muted);
-  border-top: 1px solid var(--line);
-}
-
-:global(.cmdk-item) {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: baseline;
-  gap: 0.8rem;
-  padding: 0.55rem 0.7rem;
-  border-radius: 8px;
-  border-left: 2px solid transparent;
-  cursor: pointer;
-}
-
-:global(.cmdk-item.active) {
-  background: color-mix(in srgb, var(--accent) 14%, transparent);
-  border-left-color: var(--accent);
-}
-
-:global(.cmdk-label) {
-  font-weight: 500;
-}
-
-:global(.cmdk-hint) {
-  font-size: 0.82rem;
-  color: var(--muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-:global(.cmdk-tag) {
-  font-size: 0.66rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
-:global(.cmdk-empty) {
-  padding: 1.2rem 0.8rem;
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-
-/* ---------- toast ---------- */
-.toast {
-  position: fixed;
-  left: 50%;
-  bottom: 1.6rem;
-  z-index: 90;
-  transform: translate(-50%, 12px);
-  padding: 0.45rem 1rem;
-  font-size: 0.85rem;
-  color: var(--bg);
-  background: var(--text);
-  border-radius: 99px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.25s ease, transform 0.25s ease;
-}
-
-.toast.show {
-  opacity: 1;
-  transform: translate(-50%, 0);
-}
-
 @media (max-width: 560px) {
-  .tb-clock,
-  .tb-cmd,
-  .menu-tip {
+  .tb-clock {
     display: none;
   }
 }
@@ -628,10 +338,7 @@ const links = [
 @media (prefers-reduced-motion: reduce) {
   .spot,
   .menu,
-  .menu-list li,
-  .cmdk,
-  .cmdk-box,
-  .toast {
+  .menu-list li {
     transition: none;
   }
 }
