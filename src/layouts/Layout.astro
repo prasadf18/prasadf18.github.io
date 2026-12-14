@@ -40,6 +40,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Caveat:wght@500&display=swap" rel="stylesheet">
 
+    <!-- optional per-page head additions (fonts etc.) -->
+    <slot name="head" />
+
     <!-- apply the saved theme before paint so there is no flash -->
     <script is:inline>
       (() => {
@@ -61,6 +64,16 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 </html>
 
 <style is:global>
+/* smooth cross-fade between pages (supported browsers only) */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.3s;
+}
+
 :root {
   --bg: #ffffff;
   --text: #18181b;

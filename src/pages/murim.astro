@@ -1,0 +1,319 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+// The last few years told as a murim cultivation path, with a Goku form for each stage. Newest last.
+// Edit freely: `realm` is the rank, `han` its hanja, `now` marks "you are here".
+const path = [
+  {
+    year: "2023",
+    realm: "Third-rate",
+    han: "三流",
+    form: "Base form",
+    aura: "#9a9284",
+    text: "Graduated with a BSc and spent my time online, in Discord servers and buildspace, wanting to build but not able to yet. It changed my direction.",
+  },
+  {
+    year: "2024",
+    realm: "Second-rate",
+    han: "二流",
+    form: "Super Saiyan",
+    aura: "#f5c518",
+    text: "Cold outreach got me my first internship at a small service-based startup, which turned into a full-time full-stack role and an award at work.",
+  },
+  {
+    year: "2025",
+    realm: "First-rate",
+    han: "一流",
+    form: "Super Saiyan 2",
+    aura: "#ffd54a",
+    text: "Moved into AI engineering: picked up Python and built a voice agent and a few agents with Claude Code.",
+  },
+  {
+    year: "2026",
+    realm: "Peak",
+    han: "絕頂",
+    form: "Super Saiyan Blue",
+    aura: "#38bdf8",
+    text: "Started ACE Labs alongside my day job, started this blog and built Known Worlds.",
+    now: true,
+  },
+  {
+    year: "2027",
+    realm: "Transcendent",
+    han: "超絕頂",
+    form: "Ultra Instinct",
+    aura: "#d4d4d8",
+    text: "Go deep on databases and distributed systems, launch more apps, give my first talk and contribute to open source.",
+  },
+];
+---
+
+<Layout title="Murim" description="The last few years of Prasad Firame, told as a murim cultivation path.">
+  <link slot="head" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Ma+Shan+Zheng&display=swap" />
+  <div class="ink-bg" aria-hidden="true"></div>
+
+  <main class="murim">
+    <p class="realm-tag"><span class="han" lang="zh">武林</span> · the martial world</p>
+    <h1>the path</h1>
+    <p class="sub">Every cultivator starts at the bottom. Like Goku, I never stop evolving. This is mine so far.</p>
+
+    <ol class="ladder">
+      {path.map((p) => (
+        <li class:list={["rung", { now: p.now }]} style={`--aura: ${p.aura}`}>
+          <div class="rank">
+            <span class="han" lang="zh">{p.han}</span>
+            <span class="rank-en">{p.realm}</span>
+          </div>
+          <div class="rung-body">
+            <span class="year">{p.year}{p.now && <em>you are here</em>}</span>
+            <span class="form">{p.form}</span>
+            <p>{p.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <p class="quote">Goku never stops evolving. Neither will I.</p>
+    <p class="quote">Shadows die twice. So does every old version of me.</p>
+    <p class="quote">Tat tvam asi. Thou art that.</p>
+    <p class="end-meta"><a href="/">← home</a></p>
+  </main>
+</Layout>
+
+<style>
+:global(html:root) {
+  --bg: #f3ecde;
+  --text: #1c1a17;
+  --muted: #6f675a;
+  --line: #d8ccb6;
+  --accent: #9b1c1c;
+  --soft: #e9e0cd;
+  --card: #f7f1e4;
+  --hover: #ece3d0;
+  --ink-a: rgba(60, 52, 40, 0.13);
+  --ink-b: rgba(60, 52, 40, 0.09);
+}
+
+:global(html:root[data-theme="dark"]) {
+  --bg: #0c0b0a;
+  --text: #e9e2d3;
+  --muted: #9a9284;
+  --line: #2b2723;
+  --accent: #c8332b;
+  --soft: #1a1815;
+  --card: #141210;
+  --hover: #181512;
+  --ink-a: rgba(200, 51, 43, 0.12);
+  --ink-b: rgba(201, 162, 39, 0.06);
+}
+
+:global(::selection) {
+  background: var(--accent);
+  color: #fff;
+}
+
+.ink-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(48rem 26rem at 88% -6%, var(--ink-a), transparent 62%),
+    radial-gradient(40rem 26rem at -8% 42%, var(--ink-b), transparent 66%);
+  animation: ink-drift 40s ease-in-out infinite alternate;
+}
+
+@keyframes ink-drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-2%, 1.5%, 0) scale(1.06); }
+}
+
+.murim {
+  position: relative;
+  z-index: 1;
+}
+
+.han {
+  font-family: "Ma Shan Zheng", "STKaiti", "KaiTi", "Noto Serif CJK SC", serif;
+  font-weight: 400;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+}
+
+.realm-tag {
+  margin: 0 0 0.35rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.realm-tag .han {
+  font-size: 1.05rem;
+  margin-right: 0.2rem;
+}
+
+h1 {
+  font-family: "Cormorant Garamond", "Noto Serif", Georgia, serif;
+  font-size: 2.9rem;
+  font-weight: 600;
+  line-height: 1.1;
+  margin: 0 0 0.4rem;
+}
+
+.sub {
+  color: var(--muted);
+  margin-bottom: 2rem;
+}
+
+.ladder {
+  list-style: none;
+  margin: 0 0 2.5rem;
+  padding: 0;
+  position: relative;
+}
+
+/* a thin ink line running down the left, like a scroll edge */
+.ladder::before {
+  content: "";
+  position: absolute;
+  left: 6.9rem;
+  top: 0.4rem;
+  bottom: 0.4rem;
+  width: 2px;
+  background: linear-gradient(var(--accent), var(--line) 70%, transparent);
+  opacity: 0.7;
+}
+
+.rung {
+  display: grid;
+  grid-template-columns: 6.2rem 1fr;
+  column-gap: 1.4rem;
+  position: relative;
+  margin-bottom: 1.6rem;
+  opacity: 0;
+  transform: translateY(8px);
+  animation: rung-in 0.7s ease-out forwards;
+}
+
+.rung:nth-child(1) { animation-delay: 0.05s; }
+.rung:nth-child(2) { animation-delay: 0.2s; }
+.rung:nth-child(3) { animation-delay: 0.35s; }
+.rung:nth-child(4) { animation-delay: 0.5s; }
+.rung:nth-child(5) { animation-delay: 0.65s; }
+
+@keyframes rung-in {
+  to { opacity: 1; transform: none; }
+}
+
+/* ink dot on the line */
+.rung::after {
+  content: "";
+  position: absolute;
+  left: calc(6.9rem - 4px);
+  top: 0.55rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--aura, var(--accent));
+}
+
+.rung.now::after {
+  background: var(--accent);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.rank {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  line-height: 1.2;
+}
+
+.rank .han {
+  font-size: 1.5rem;
+  white-space: nowrap;
+}
+
+.rank-en {
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.rung-body {
+  padding-left: 0.6rem;
+}
+
+.year {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.year em {
+  margin-left: 0.6rem;
+  font-style: normal;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bg);
+  background: var(--accent);
+  padding: 0.1rem 0.5rem;
+  border-radius: 3px;
+}
+
+/* Goku form chip: a dot in the form's aura colour */
+.form {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.2rem 0 0.1rem;
+  padding: 0.05rem 0.6rem 0.05rem 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--aura) 60%, var(--line));
+  border-radius: 99px;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--text);
+}
+
+.form::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--aura);
+  box-shadow: 0 0 8px 1px var(--aura);
+}
+
+.rung-body p {
+  margin: 0.15rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.rung.now .rung-body p {
+  color: var(--text);
+}
+
+.quote {
+  font-family: "Cormorant Garamond", "Noto Serif", Georgia, serif;
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--muted);
+}
+
+@media (max-width: 520px) {
+  .rung { grid-template-columns: 5.4rem 1fr; column-gap: 1.2rem; }
+  .ladder::before { left: 6rem; }
+  .rung::after { left: calc(6rem - 4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ink-bg { animation: none; }
+  .rung { animation: none; opacity: 1; transform: none; }
+}
+</style>

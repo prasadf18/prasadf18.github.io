@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { getCollection } from "astro:content";
+import SiteChrome from "../components/SiteChrome.astro";
 
 const posts = await getCollection("blog");
 posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
@@ -31,11 +32,11 @@ const years = [
   },
   {
     year: "2024",
-    text: "Cold outreach got me my first internship, which turned into a full-time full-stack role and an award at work.",
+    text: "Cold outreach got me my first internship at a small service-based startup, which turned into a full-time full-stack role and an award at work.",
   },
   {
     year: "2023",
-    text: "Lived in Discord servers and buildspace, wanting to build but not able to yet. It changed my direction.",
+    text: "Graduated with a BSc and spent my time online, in Discord servers and buildspace, wanting to build but not able to yet. It changed my direction.",
   },
 ];
 ---
@@ -53,13 +54,27 @@ const years = [
       sameAs: ["https://github.com/prasadf18", "https://www.linkedin.com/in/prasad-firame-636a9a227"],
     })}
   />
+  <link slot="head" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Ma+Shan+Zheng&display=swap" />
+  <SiteChrome />
+  <!-- murim feel: ink mist + misty peaks behind the page -->
+  <div class="ink-bg" aria-hidden="true"></div>
+  <svg class="peaks" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true">
+    <path class="peak-far" d="M0 220V120Q60 70 130 100T260 60T400 110T540 50T700 105T860 65T1020 110T1200 70V220Z" />
+    <path class="peak-near" d="M0 220V160Q90 110 170 150T330 120T500 165T680 125T850 160T1020 130T1200 165V220Z" />
+  </svg>
   <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch theme">
     <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
     <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
   </button>
   <header class="hero">
-    <h1>Prasad Firame</h1>
+    <div class="vert" aria-hidden="true">武林</div>
+    <p class="realm-tag"><span class="han" lang="zh">武林</span> · the martial world</p>
+    <div class="title-row" tabindex="0">
+      <h1>Prasad Firame</h1>
+      <span class="seal" aria-hidden="true" lang="zh">武</span>
+    </div>
     <p class="big">Backend and AI engineer · Pune, India</p>
+    <p class="aka">also known as <span class="aka-name">Ace</span></p>
     <p class="lede">
       I build low-latency Python and Go backends for AI products: voice agents, LLM pipelines and multi-tenant systems.
       Currently going deeper on databases, distributed systems and model-serving infrastructure.
@@ -73,7 +88,9 @@ const years = [
       <a href="mailto:pfirame18@gmail.com">Email</a>
     </nav>
 
-    <h2 class="hero-sub">selected work</h2>
+    <div class="brush" aria-hidden="true"></div>
+
+    <h2 class="hero-sub">selected work <span class="han" lang="zh">秘技</span></h2>
     <ul class="work-list">
       <li>
         <a href="https://github.com/prasadf18/inference-gateway-lab">inference-gateway-lab</a>
@@ -94,14 +111,17 @@ const years = [
     </ul>
 
 
+    <p class="realm"><span class="han" lang="zh">境</span> realm: backend &amp; AI · stage: going deeper</p>
+
     <p class="aside">
       Outside work: anime and manga (murim most of all), trekking and travel.
       Been here <span id="age" data-born={born} title="and counting">{initialAge}</span> years.
     </p>
 
     <div class="mantra-wrap" tabindex="0">
+      <div class="brush" aria-hidden="true"></div>
       <p class="mantra" lang="sa">तत्त्वमसि</p>
-      <p class="mantra-meaning">tat tvam asi · you are that</p>
+      <p class="mantra-meaning">tat tvam asi · thou art that · you are that</p>
     </div>
     {showDetails && (
       <Fragment>
@@ -135,6 +155,7 @@ const years = [
             <a href="/vault/">the vault 🔒</a>
             <a href="/domains">domains</a>
             <a href="/tools">tools</a>
+            <a href="/murim/" class="bh-murim-link"><span lang="zh">武林</span> murim</a>
           </nav>
         </div>
       </div>
@@ -233,6 +254,24 @@ const years = [
     label();
   });
 
+  // work items fade up as they scroll into view
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+    const items = document.querySelectorAll<HTMLElement>(".work-list li");
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("in");
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    items.forEach((li, i) => {
+      li.classList.add("reveal");
+      li.style.transitionDelay = `${i * 70}ms`;
+      io.observe(li);
+    });
+  }
+
   const el = document.getElementById("age");
   if (el?.dataset.born) {
     const born = new Date(el.dataset.born).getTime();
@@ -248,6 +287,249 @@ const years = [
 <style>
 :global(body) {
   overflow-x: clip;
+}
+
+/* ---------- murim feel: rice paper + ink, crimson seal, misty peaks ---------- */
+:global(html:root) {
+  --bg: #f3ecde;
+  --text: #1c1a17;
+  --muted: #6f675a;
+  --line: #d8ccb6;
+  --accent: #9b1c1c;
+  --soft: #e9e0cd;
+  --card: #f7f1e4;
+  --hover: #ece3d0;
+  --ink-a: rgba(60, 52, 40, 0.13);
+  --ink-b: rgba(60, 52, 40, 0.09);
+  --peak-far: rgba(60, 52, 40, 0.07);
+  --peak-near: rgba(60, 52, 40, 0.12);
+}
+
+:global(html:root[data-theme="dark"]) {
+  --bg: #0c0b0a;
+  --text: #e9e2d3;
+  --muted: #9a9284;
+  --line: #2b2723;
+  --accent: #c8332b;
+  --soft: #1a1815;
+  --card: #141210;
+  --hover: #181512;
+  --ink-a: rgba(200, 51, 43, 0.12);
+  --ink-b: rgba(201, 162, 39, 0.06);
+  --peak-far: rgba(233, 226, 211, 0.04);
+  --peak-near: rgba(233, 226, 211, 0.075);
+}
+
+:global(::selection) {
+  background: var(--accent);
+  color: #fff;
+}
+
+.ink-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(48rem 26rem at 88% -6%, var(--ink-a), transparent 62%),
+    radial-gradient(40rem 26rem at -8% 42%, var(--ink-b), transparent 66%);
+  animation: ink-drift 40s ease-in-out infinite alternate;
+}
+
+.peaks {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  width: 100%;
+  height: 28vh;
+  pointer-events: none;
+}
+
+.peak-far { fill: var(--peak-far); }
+.peak-near { fill: var(--peak-near); }
+
+@keyframes ink-drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-2%, 1.5%, 0) scale(1.06); }
+}
+
+.hero,
+.bh {
+  position: relative;
+  z-index: 1;
+}
+
+.han {
+  font-family: "Ma Shan Zheng", "STKaiti", "KaiTi", "Noto Serif CJK SC", serif;
+  font-weight: 400;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+}
+
+.vert {
+  display: none;
+  position: absolute;
+  top: 0.2rem;
+  left: -4.6rem;
+  writing-mode: vertical-rl;
+  font-family: "Ma Shan Zheng", "STKaiti", "KaiTi", serif;
+  font-size: 2.8rem;
+  line-height: 1;
+  letter-spacing: 0.35em;
+  color: var(--accent);
+  opacity: 0.75;
+  animation: mantra-in 1.8s ease-out both;
+  user-select: none;
+}
+
+@media (min-width: 900px) {
+  .vert { display: block; }
+}
+
+.realm-tag {
+  margin: 0 0 0.35rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.realm-tag .han {
+  font-size: 1.05rem;
+  letter-spacing: 0.12em;
+  margin-right: 0.2rem;
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.title-row h1 {
+  margin: 0;
+}
+
+/* red seal stamp, like a signature chop on a scroll */
+.seal {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 3px;
+  background: var(--accent);
+  color: var(--bg);
+  font-family: "Ma Shan Zheng", "STKaiti", "KaiTi", serif;
+  font-size: 1.35rem;
+  line-height: 1;
+  transform: rotate(-5deg);
+  box-shadow: inset 0 0 0 2px var(--bg), inset 0 0 0 3px var(--accent);
+  opacity: 0.92;
+  animation: seal-stamp 0.5s 0.9s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+@keyframes seal-stamp {
+  from { opacity: 0; transform: rotate(-5deg) scale(1.9); }
+  to { opacity: 0.92; transform: rotate(-5deg) scale(1); }
+}
+
+.hero h1 {
+  font-family: "Cormorant Garamond", "Noto Serif", Georgia, serif;
+  font-size: 2.9rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+  animation: mantra-in 1.4s ease-out both;
+}
+
+.brush {
+  width: 9rem;
+  height: 5px;
+  margin: 0 0 1.4rem;
+  background: var(--accent);
+  clip-path: polygon(0 62%, 5% 12%, 38% 0, 100% 46%, 42% 100%, 6% 92%);
+  opacity: 0.9;
+}
+
+.hero-sub .han {
+  margin-left: 0.3rem;
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+}
+
+.realm {
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.realm .han {
+  margin-right: 0.25rem;
+  font-size: 1rem;
+}
+
+/* work list numbered like scroll chapters: 一 二 三 四 */
+.work-list {
+  counter-reset: scroll;
+}
+
+.work-list li {
+  position: relative;
+  padding-left: 2rem;
+  counter-increment: scroll;
+}
+
+.work-list li::before {
+  content: counter(scroll, cjk-ideographic);
+  position: absolute;
+  left: 0;
+  top: 0.05rem;
+  font-family: "Ma Shan Zheng", "STKaiti", "KaiTi", serif;
+  font-size: 1.1rem;
+  color: var(--accent);
+  opacity: 0.85;
+}
+
+.work-list li.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.work-list li.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* sword-slash underline on hover */
+.hero a,
+.hero a:link,
+.hero a:visited {
+  background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 100% / 0 2px;
+  transition: background-size 0.3s ease, color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.hero a:hover,
+.hero a:focus-visible {
+  background-size: 100% 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ink-bg, .vert, .seal, .hero h1,
+  .title-row:hover ~ .aka .aka-name,
+  .title-row:focus-within ~ .aka .aka-name {
+    animation: none;
+  }
+  .aka {
+    transition: none;
+  }
+  .aka-name::after {
+    display: none;
+  }
 }
 
 .bh {
@@ -398,6 +680,12 @@ const years = [
   font-weight: 600;
 }
 
+.bh-murim-link span {
+  margin-right: 0.35rem;
+  font-family: "Ma Shan Zheng", "STKaiti", "KaiTi", serif;
+  color: #e0463d;
+}
+
 .bh-links a:hover,
 .bh-links a:focus-visible {
   color: #fff;
@@ -480,20 +768,30 @@ const years = [
   letter-spacing: 0.12em;
 }
 
+.mantra-wrap {
+  display: block;
+  margin-top: 1.6rem;
+}
+
+.mantra {
+  color: var(--accent);
+}
+
 .mantra-meaning {
   margin: 0.1rem 0 0;
-  font-size: 0.9rem;
+  font-family: "Cormorant Garamond", "Noto Serif", Georgia, serif;
+  font-size: 1.1rem;
   font-style: italic;
+  letter-spacing: 0.03em;
   color: var(--muted);
-  opacity: 0;
-  transform: translateY(-4px);
-  transition: opacity 0.35s ease, transform 0.35s ease;
+  opacity: 0.8;
+  transition: opacity 0.35s ease, color 0.35s ease;
 }
 
 .mantra-wrap:hover .mantra-meaning,
 .mantra-wrap:focus .mantra-meaning {
   opacity: 1;
-  transform: none;
+  color: var(--text);
 }
 
 @keyframes mantra-in {
@@ -517,6 +815,87 @@ const years = [
   font-weight: 500;
   color: var(--muted);
   margin-bottom: 1.1rem;
+}
+
+/* "also known as Ace" is a secret: it only appears while you hover (or focus/tap) the name. */
+.title-row {
+  width: fit-content;
+  outline: none;
+}
+
+.aka {
+  margin: -0.7rem 0 1.1rem;
+  font-family: "Cormorant Garamond", "Noto Serif", Georgia, serif;
+  font-size: 1.1rem;
+  font-style: italic;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  opacity: 0;
+  transform: translateY(4px);
+  filter: blur(3px);
+  pointer-events: none;
+  transition: opacity 0.5s ease, transform 0.5s ease, filter 0.5s ease;
+}
+
+.title-row:hover ~ .aka,
+.title-row:focus-within ~ .aka {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+.aka-name {
+  position: relative;
+  display: inline-block;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+/* "Ace" materialises out of the ink, then gets cut by a slash */
+.title-row:hover ~ .aka .aka-name,
+.title-row:focus-within ~ .aka .aka-name {
+  animation: aka-name-fade 1.2s 0.3s ease-out both, ace-shift 0.5s 1.35s ease-out;
+}
+
+.aka-name::after {
+  content: "";
+  position: absolute;
+  left: -32%;
+  right: -32%;
+  top: 55%;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent) 28%, #ff9a8f 55%, var(--accent) 75%, transparent);
+  box-shadow: 0 0 10px 1px var(--accent);
+  transform-origin: left center;
+  transform: rotate(-24deg) scaleX(0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.title-row:hover ~ .aka .aka-name::after,
+.title-row:focus-within ~ .aka .aka-name::after {
+  animation: ace-slash 0.6s 1.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes ace-slash {
+  0% { transform: rotate(-24deg) scaleX(0); opacity: 1; }
+  50% { transform: rotate(-24deg) scaleX(1); opacity: 1; }
+  100% { transform: rotate(-24deg) scaleX(1); opacity: 0; }
+}
+
+/* the word jolts as if it was cut */
+@keyframes ace-shift {
+  0%, 100% { translate: 0 0; }
+  45% { translate: 3px -2px; }
+}
+
+@keyframes aka-name-fade {
+  0% { opacity: 0; filter: blur(8px); letter-spacing: 0.4em; text-shadow: 0 0 14px var(--accent); }
+  60% { opacity: 1; filter: blur(0); text-shadow: 0 0 14px var(--accent); }
+  100% { opacity: 1; filter: none; letter-spacing: 0.08em; text-shadow: none; }
 }
 
 .lede {

@@ -4,6 +4,26 @@ import Layout from "../layouts/Layout.astro";
 // Edit this list to add more gear. `glow` sets the hover colour.
 const gear = [
   {
+    tag: "Machine",
+    name: "Lenovo ThinkPad",
+    img: null, // no photo yet: shows a blurred placeholder. Set to "/tools/thinkpad.jpg" once you add one.
+    alt: "",
+    phText: "photo soon",
+    text: "A company-issued ThinkPad, my daily driver for now. Where most of my code gets written.",
+    specs: ["company-issued", "daily driver"],
+    glow: "#ef4444",
+  },
+  {
+    tag: "Next up",
+    name: "A Mac",
+    img: null,
+    alt: "",
+    phText: "on the wishlist",
+    text: "The goal: buying my own Mac, a machine that is mine and not the company's.",
+    specs: ["goal", "own machine", "macOS"],
+    glow: "#a1a1aa",
+  },
+  {
     tag: "Pointer",
     name: "Razer Mouse",
     img: "/tools/mouse.jpg",
@@ -22,17 +42,89 @@ const gear = [
     glow: "#d946ef",
   },
 ];
+
+// Software I build with. Edit this list to match your real setup.
+const stack = [
+  {
+    group: "Languages",
+    han: "言",
+    items: [
+      { name: "Python", note: "AI pipelines, voice agents and most of my backend work." },
+      { name: "Go", note: "Where I go for speed. proxygo is written in it." },
+      { name: "TypeScript", note: "Typed JavaScript for both the frontend and Node backends." },
+      { name: "SQL", note: "Daily driver, and the thing I am going deepest on." },
+    ],
+  },
+  {
+    group: "Backend",
+    han: "器",
+    items: [
+      { name: "Node.js", note: "JavaScript on the server, from my full-stack days." },
+      { name: "FastAPI", note: "Async APIs, like the inference gateway." },
+      { name: "gRPC", note: "Low-latency service-to-service calls." },
+      { name: "Postgres", note: "My favourite database, and the subject of most of my writing." },
+      { name: "Prometheus", note: "If I cannot measure it, I cannot trust it." },
+    ],
+  },
+  {
+    group: "Frontend",
+    han: "面",
+    items: [
+      { name: "React", note: "Component-driven UIs." },
+      { name: "Next.js", note: "React with routing, SSR and API routes built in." },
+      { name: "Tailwind CSS", note: "Fast, consistent styling without leaving the markup." },
+      { name: "HTML & CSS", note: "The foundation, and still the part I enjoy most." },
+    ],
+  },
+  {
+    group: "AI",
+    han: "智",
+    items: [
+      { name: "Claude Code", note: "My pair programmer for building agents and side projects." },
+      { name: "LLM pipelines", note: "Prompting, routing and model serving." },
+      { name: "RAG", note: "Chunking, embeddings, retrieval and reranking to ground answers in real data." },
+      { name: "Evals", note: "Test sets and LLM-as-judge checks, so I can tell if a change actually helped." },
+      { name: "Harness engineering", note: "The loop around the model: tools, context, memory, guardrails and retries." },
+      { name: "Agents & tool use", note: "Multi-step agents that call tools and APIs, including voice agents." },
+      { name: "Prompt & context engineering", note: "Shaping what the model sees so it behaves predictably." },
+      { name: "Agent skills & MCP", note: "Reusable skills and MCP servers that extend what an agent can do." },
+    ],
+  },
+  {
+    group: "Workflow",
+    han: "道",
+    items: [
+      { name: "Astro", note: "This site." },
+      { name: "GitHub", note: "Code, Pages hosting and CI." },
+    ],
+  },
+];
 ---
 
-<Layout title="Tools" description="The gear I carry with me.">
+<Layout title="Tools" description="The gear and software I carry with me.">
+  <link slot="head" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Ma+Shan+Zheng&display=swap" />
+  <div class="ink-bg" aria-hidden="true"></div>
   <div id="main-content">
+    <p class="realm-tag"><span class="han" lang="zh">武器</span> · weapons &amp; techniques</p>
     <h1>tools</h1>
     <p class="post-date">the gear I carry with me</p>
+
+    <h2 class="section-title first">hardware <span class="han" lang="zh">器</span></h2>
 
     <div class="gear-grid">
       {gear.map((g) => (
         <article class="gear" style={`--glow: ${g.glow}`}>
-          <img src={g.img} alt={g.alt} loading="lazy" />
+          {g.img ? (
+            <img src={g.img} alt={g.alt} loading="lazy" />
+          ) : (
+            <div class="gear-ph" role="img" aria-label={`${g.name}, ${g.phText ?? "photo soon"}`}>
+              <svg viewBox="0 0 64 48" aria-hidden="true">
+                <rect x="10" y="6" width="44" height="29" rx="3" fill="none" stroke="currentColor" stroke-width="2.5" />
+                <path d="M4 39h56l-4 5H8z" fill="currentColor" />
+              </svg>
+              <span>{g.phText ?? "photo soon"}</span>
+            </div>
+          )}
           <div class="gear-body">
             <span class="gear-tag">{g.tag}</span>
             <h2>{g.name}</h2>
@@ -45,11 +137,60 @@ const gear = [
       ))}
     </div>
 
+    <h2 class="section-title">software <span class="han" lang="zh">法</span></h2>
+    <p class="section-sub">the techniques I reach for</p>
+    <div class="stack">
+      {stack.map((g) => (
+        <section class="group">
+          <h3><span class="han" lang="zh">{g.han}</span>{g.group}</h3>
+          <ul class="tiles">
+            {g.items.map((i) => (
+              <li class="tile">
+                <strong>{i.name}</strong>
+                <span>{i.note}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+
     <p class="end-meta"><a href="/">← home</a></p>
   </div>
 </Layout>
 
 <style>
+:global(html:root) {
+  --bg: #f3ecde;
+  --text: #1c1a17;
+  --muted: #6f675a;
+  --line: #d8ccb6;
+  --accent: #9b1c1c;
+  --soft: #e9e0cd;
+  --card: #f7f1e4;
+  --hover: #ece3d0;
+  --ink-a: rgba(60, 52, 40, 0.13);
+  --ink-b: rgba(60, 52, 40, 0.09);
+}
+
+:global(html:root[data-theme="dark"]) {
+  --bg: #0c0b0a;
+  --text: #e9e2d3;
+  --muted: #9a9284;
+  --line: #2b2723;
+  --accent: #c8332b;
+  --soft: #1a1815;
+  --card: #141210;
+  --hover: #181512;
+  --ink-a: rgba(200, 51, 43, 0.12);
+  --ink-b: rgba(201, 162, 39, 0.06);
+}
+
+:global(::selection) {
+  background: var(--accent);
+  color: #fff;
+}
+
 #main-content {
   max-width: 800px;
   margin: 0 auto;
@@ -75,12 +216,64 @@ const gear = [
   box-shadow: 0 10px 40px -14px var(--glow);
 }
 
+.gear {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  align-items: stretch;
+}
+
 .gear img {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  height: 100%;
+  min-height: 160px;
+  max-height: 220px;
   object-fit: cover;
   background: #000;
+}
+
+.gear-ph {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 0.4rem;
+  min-height: 160px;
+  color: var(--glow);
+  overflow: hidden;
+  background: #101012;
+}
+
+/* blurred glow behind the icon, standing in for the missing photo */
+.gear-ph::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--glow) 55%, transparent), transparent 55%),
+    radial-gradient(circle at 75% 70%, color-mix(in srgb, var(--glow) 30%, transparent), transparent 60%);
+  filter: blur(26px);
+}
+
+.gear-ph svg {
+  position: relative;
+  width: 84px;
+  filter: blur(1.2px);
+  opacity: 0.85;
+}
+
+.gear-ph span {
+  position: relative;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+@media (max-width: 560px) {
+  .gear { grid-template-columns: 1fr; }
+  .gear img { height: 180px; max-height: none; }
+  .gear-ph { height: 180px; }
 }
 
 .gear-body {
@@ -120,7 +313,165 @@ const gear = [
   border-radius: 99px;
 }
 
+.ink-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(48rem 26rem at 88% -6%, var(--ink-a), transparent 62%),
+    radial-gradient(40rem 26rem at -8% 42%, var(--ink-b), transparent 66%);
+}
+
+#main-content {
+  position: relative;
+  z-index: 1;
+}
+
+.han {
+  font-family: "Ma Shan Zheng", "STKaiti", "KaiTi", "Noto Serif CJK SC", serif;
+  font-weight: 400;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+}
+
+.realm-tag {
+  margin: 0 0 0.35rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.realm-tag .han {
+  font-size: 1.05rem;
+  margin-right: 0.2rem;
+}
+
+#main-content h1 {
+  font-family: "Cormorant Garamond", "Noto Serif", Georgia, serif;
+  font-size: 2.9rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.section-title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin: 2.8rem 0 0.2rem;
+  font-family: "Cormorant Garamond", "Noto Serif", Georgia, serif;
+  font-size: 1.7rem;
+  font-weight: 600;
+}
+
+.section-title.first {
+  margin-top: 1.8rem;
+}
+
+.section-title .han {
+  font-size: 1.3rem;
+}
+
+.section-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  align-self: center;
+  background: linear-gradient(90deg, var(--line), transparent);
+}
+
+.section-sub {
+  margin: 0 0 1.2rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.stack {
+  display: grid;
+  gap: 1.6rem;
+}
+
+.group h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.group h3 .han {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 3px;
+  background: var(--accent);
+  color: var(--bg);
+  font-size: 0.95rem;
+  letter-spacing: 0;
+  transform: rotate(-4deg);
+}
+
+.tiles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.7rem;
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.8rem 1rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  overflow: hidden;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* crimson sword-slash along the top edge on hover */
+.tile::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 2px;
+  width: 0;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: 0 8px 28px -14px var(--accent);
+}
+
+.tile:hover::before {
+  width: 100%;
+}
+
+.tile strong {
+  font-size: 0.98rem;
+}
+
+.tile span {
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .gear { transition: none; }
+  .gear, .tile, .tile::before { transition: none; }
 }
 </style>
