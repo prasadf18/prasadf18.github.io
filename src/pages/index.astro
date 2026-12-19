@@ -7,7 +7,7 @@
 <meta name="claude:search" content="A personal portfolio site for a backend and AI engineer, styled as a city pop night with Sanskrit text: a neon sunset title page, an interactive terminal dojo, and a cultivation mountain of skill realms. Visitors type commands, click map camps, climb to a breakthrough at the summit, request an invite to a private Discord community, and leave an anonymous message on a sealed scroll. Styled like manga panels, a retro console, a topographic trekking map and an ink-wash mountain.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Hind:wght@400;500;700&family=Share+Tech+Mono&family=Yatra+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Hind:wght@400;500;700&family=Share+Tech+Mono&family=Yatra+One&family=Yuji+Syuku&display=swap" rel="stylesheet">
 <style is:global>
 :root{color-scheme:dark;--y:#ffd84a;--red:#ff4f9a;--pink:#ff4f9a;--cyan:#7ff0ff;--deep:#1a0b3a;--plum:#2a1250;--ink:#14082e}
 *{box-sizing:border-box;min-width:0}
@@ -69,6 +69,7 @@ section{position:relative;min-height:100vh;padding:96px clamp(16px,4vw,56px) 80p
 .hero h1{font:clamp(34px,5.6vw,78px)/1.02 "Bungee","Yatra One","Hind";margin:0;position:relative;color:#fff;text-shadow:3px 3px 0 var(--pink),6px 6px 0 var(--cyan)}
 .hero h1 span{display:block;font:700 13px/1 "Hind";letter-spacing:.25em;color:#14082e;background:var(--cyan);width:max-content;padding:6px 12px;margin-bottom:16px;text-shadow:none}
 .hero p{font:700 clamp(15px,1.8vw,19px) "Hind";margin:20px 0 0;background:var(--y);color:#14082e;padding:8px 14px;width:max-content;max-width:100%;box-shadow:4px 4px 0 var(--pink)}
+.kata2{position:absolute;right:6%;top:24%;writing-mode:vertical-rl;font:clamp(36px,5.4vw,78px)/1.05 "Yuji Syuku",serif;color:var(--cyan);text-shadow:3px 3px 0 var(--pink)}
 .sfx{position:absolute;font:900 clamp(30px,4.4vw,56px) "Bungee","Yatra One","Hind";color:var(--cyan);text-shadow:3px 3px 0 var(--pink);transform:rotate(-8deg);left:6%;top:8%;animation:pop 2.4s ease-in-out infinite}
 @keyframes pop{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(-5deg) scale(1.1)}}
 .bubble{position:relative;background:#14082e;color:#fff;border:2px solid var(--cyan);box-shadow:4px 4px 0 var(--y);padding:20px 24px;font-weight:700;font-size:17px;text-align:center}
@@ -89,6 +90,7 @@ section{position:relative;min-height:100vh;padding:96px clamp(16px,4vw,56px) 80p
   <div class="pages">
     <div class="pn hero">
       <div class="kata" lang="sa" aria-hidden="true">प्रसाद</div>
+      <div class="kata2" lang="ja" aria-hidden="true">プラサド</div>
       <div class="sfx" lang="sa" aria-hidden="true">जय!</div>
       <h1>Prasad<br>Firame</h1>
       <p>Backend &amp; AI engineer</p>
@@ -192,6 +194,7 @@ section{position:relative;min-height:100vh;padding:96px clamp(16px,4vw,56px) 80p
 .mtn{position:absolute;left:0;right:0;bottom:0;width:100%;pointer-events:none;will-change:transform}
 .pk{position:relative;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:160px minmax(0,1fr);gap:28px;z-index:2}
 .brush{font:clamp(30px,3.6vw,48px)/1.1 "Yatra One","Hind";color:var(--pink);text-shadow:3px 3px 0 var(--cyan);position:sticky;top:90px;align-self:start}
+.brush small{display:block;font:clamp(22px,2.6vw,34px)/1.1 "Yuji Syuku",serif;color:var(--cyan);text-shadow:2px 2px 0 var(--pink);margin-top:6px}
 .pk h2{font:clamp(28px,4.2vw,50px)/1.05 "Bungee","Yatra One","Hind";margin:0 0 10px;color:#fff;text-shadow:3px 3px 0 var(--pink)}
 .pk>div>p{max-width:60ch;color:#e6d6ff;margin:0 0 30px}
 .ladder{list-style:none;margin:0;padding:0;display:flex;flex-direction:column-reverse;gap:16px}
@@ -199,6 +202,7 @@ section{position:relative;min-height:100vh;padding:96px clamp(16px,4vw,56px) 80p
 .st.lit{opacity:1;transform:none;border-color:var(--pink);box-shadow:5px 5px 0 #ff4f9a55}
 .st.now{border-color:var(--y);box-shadow:5px 5px 0 var(--y)}
 .st .g{font:24px/1.2 "Yatra One","Hind";color:var(--y);text-align:center;text-shadow:2px 2px 0 var(--pink)}
+.st .g small{display:block;font:15px/1.2 "Yuji Syuku",serif;color:var(--cyan);text-shadow:none;margin-top:4px}
 .st h3{margin:0;font:700 19px "Hind";color:#fff}
 .st h3 em{font-style:normal;font-weight:400;color:var(--cyan);font-size:14px;margin-left:8px}
 .st p{margin:4px 0 8px;color:#d8c8f5;font-size:15px}
@@ -212,6 +216,7 @@ section{position:relative;min-height:100vh;padding:96px clamp(16px,4vw,56px) 80p
 @keyframes burst{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(40)}}
 .summit h2{font:clamp(70px,13vw,170px)/1 "Yatra One","Hind";color:var(--y);margin:0;opacity:0;transform:scale(.6);transition:1s cubic-bezier(.2,1.4,.4,1);text-shadow:4px 4px 0 var(--pink),8px 8px 0 var(--cyan)}
 .summit.go h2{opacity:1;transform:none}
+.summit .jpbig{font:clamp(28px,4vw,46px) "Yuji Syuku",serif;color:var(--cyan);text-shadow:2px 2px 0 var(--pink);margin-top:-6px}
 .summit p{font:700 18px "Hind";color:#fff;margin:10px 0 26px}
 .foot{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:760px;margin:0 auto}
 .foot a{text-decoration:none;color:#fff;border:2px solid var(--cyan);background:rgba(20,8,46,.6);padding:10px 18px;font-weight:700;transition:.2s}
@@ -223,7 +228,7 @@ section{position:relative;min-height:100vh;padding:96px clamp(16px,4vw,56px) 80p
   <svg class="mtn" id="m1" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true"><path fill="#4a1a6e" d="M0 420V250L120 170 230 230 380 90 520 210 640 140 800 260 950 120 1080 200 1230 80 1440 220V420Z"/></svg>
   <svg class="mtn" id="m2" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><path fill="#1a0b3a" d="M0 300V200L160 120 300 190 470 60 610 170 760 110 930 200 1090 90 1260 170 1440 110V300Z"/></svg>
   <div class="pk">
-    <div class="brush" lang="sa" aria-hidden="true">साधना</div>
+    <div class="brush" aria-hidden="true"><span lang="sa">साधना</span><small lang="ja">武林</small></div>
     <div>
       <h2>The cultivation path</h2>
       <p>Every engineer climbs the same mountain one realm at a time. Scroll up the peak: each realm lights up as you pass it.</p>
@@ -296,6 +301,7 @@ section{position:relative;min-height:100vh;padding:96px clamp(16px,4vw,56px) 80p
         <rect x="88" y="108" width="224" height="10" fill="#ff4f9a"/><circle cx="88" cy="108" r="8" fill="#ffd84a"/><circle cx="312" cy="108" r="8" fill="#ffd84a"/>
         <rect x="150" y="172" width="100" height="34" fill="#14082e" stroke="#ffd84a" stroke-width="2"/>
         <text x="200" y="197" text-anchor="middle" font-family="Yatra One, Hind, serif" font-size="20" fill="#ffd84a">आश्रम</text>
+        <text x="200" y="216" text-anchor="middle" font-family="Yuji Syuku, serif" font-size="9" fill="#ffd84a">內門</text>
         <rect x="90" y="364" width="220" height="10" fill="#3a2358"/><rect x="78" y="374" width="244" height="10" fill="#2e1a48"/><rect x="66" y="384" width="268" height="10" fill="#241238"/>
         <rect x="0" y="394" width="400" height="26" fill="#14082e"/>
         <g class="lan"><path d="M90 208V224" stroke="#ffd84a" stroke-width="2"/><ellipse cx="90" cy="236" rx="10" ry="13" fill="#ff4f9a"/><rect x="85" y="222" width="10" height="3" fill="#ffd84a"/></g>
@@ -376,19 +382,20 @@ section{position:relative;min-height:100vh;padding:96px clamp(16px,4vw,56px) 80p
       <div class="stamp" id="stamp" lang="sa">प्रेषितम्</div>
     </form>
     <svg class="bird" id="bird" viewBox="0 0 70 40" aria-hidden="true"><path class="w" d="M30 20Q20 0 4 6Q18 12 26 22Z" fill="#f3e6c4"/><ellipse cx="38" cy="24" rx="16" ry="8" fill="#f3e6c4"/><circle cx="52" cy="20" r="6" fill="#f3e6c4"/><path d="M57 19l7 2-7 2z" fill="#ffb000"/><rect x="32" y="22" width="9" height="5" rx="2" fill="#c0392b"/><path class="w" d="M40 20Q52 2 64 8Q50 12 44 22Z" fill="#fff"/></svg>
-    <div class="done" id="anonDone"><b lang="sa">प्राप्तम्</b><p>Your scroll is on its way. I read every one.</p><button type="button" id="anonAgain">Write another</button></div>
+    <div class="done" id="anonDone"><b lang="sa">प्राप्तम्</b><div lang="ja" style="font:24px/1.2 'Yuji Syuku',serif;color:#7ff0ff;margin-top:6px">送達</div><p>Your scroll is on its way. I read every one.</p><button type="button" id="anonAgain">Write another</button></div>
   </div>
 
   <div class="summit" id="summit">
     <div class="ring"></div><div class="ring"></div><div class="ring"></div>
     <h2 lang="sa">सिद्धि</h2>
+    <div class="jpbig" lang="ja">突破</div>
     <p>शिखरं प्राप्तम्। संवादं कुर्मः। <span style="opacity:.8">Breakthrough. Let's talk.</span></p>
     <div class="foot">
       <a href="https://github.com/prasadf18">GitHub</a>
       <a href="https://www.linkedin.com/in/prasad-firame-636a9a227">LinkedIn</a>
       <a href="https://prasadf18.github.io/resume">Resume</a>
       <a href="https://prasadf18.github.io/blogs">विचार blog</a>
-      <a href="https://prasadf18.github.io/murim/">साधना · murim</a>
+      <a href="https://prasadf18.github.io/murim/">武林 · साधना · murim</a>
       <a href="https://prasadf18.github.io/tools">Tools</a>
       <a href="https://prasadf18.github.io/domains">Domains</a>
       <a href="https://prasadf18.github.io/vault/">The vault</a>
@@ -435,7 +442,7 @@ body.rain #peak{background:linear-gradient(#03050f 0%,#0a1633 40%,#123a5a 78%,#1
 <div id="nightveil" aria-hidden="true"></div>
 <div id="stars" aria-hidden="true"></div>
 <div id="wipe" aria-hidden="true"></div>
-<div class="ticker" lang="sa" aria-hidden="true">तत् त्वम् असि · साधना · सिद्धि · रात्रि · मार्ग · स्वप्न</div>
+<div class="ticker" lang="sa" aria-hidden="true">तत् त्वम् असि · साधना · सिद्धि · रात्रि · मार्ग · स्वप्न · 武林 · 突破 · 夜 · 夢 · 道</div>
 <div class="boot" id="boot" aria-hidden="true"><div id="bootTxt"></div></div>
 
 <script is:inline>
@@ -529,12 +536,12 @@ spark(); setInterval(spark, 900);
 
 /* ---------- CULTIVATION ---------- */
 const R = [
-  {g:"अभ्यास", n:"Qi Gathering", e:"first steps", t:"Learned to code, broke things, learned why they broke.", q:100},
-  {g:"आधार", n:"Foundation", e:"backend", t:"APIs, Postgres, queues. The plumbing every product stands on.", q:100},
-  {g:"तेज", n:"Golden Core", e:"systems", t:"Proxies over raw TCP, caches, rate limiters, metrics. Load-testing to 1M requests.", q:100},
-  {g:"चैतन्य", n:"Nascent Soul", e:"AI infra · current realm", t:"Inference gateways and agents. Going deeper.", q:62, now:1}
+  {g:"अभ्यास",j:"練氣", n:"Qi Gathering", e:"first steps", t:"Learned to code, broke things, learned why they broke.", q:100},
+  {g:"आधार",j:"築基", n:"Foundation", e:"backend", t:"APIs, Postgres, queues. The plumbing every product stands on.", q:100},
+  {g:"तेज",j:"金丹", n:"Golden Core", e:"systems", t:"Proxies over raw TCP, caches, rate limiters, metrics. Load-testing to 1M requests.", q:100},
+  {g:"चैतन्य",j:"元嬰", n:"Nascent Soul", e:"AI infra · current realm", t:"Inference gateways and agents. Going deeper.", q:62, now:1}
 ];
-document.getElementById("ladder").innerHTML = R.map(r => `<li class="st${r.now ? " now" : ""}" data-q="${r.q}"><div class="g" lang="sa">${r.g}</div><div><h3>${r.n}<em>${r.e}</em></h3><p>${r.t}</p><div class="qi"><b></b></div></div></li>`).join("");
+document.getElementById("ladder").innerHTML = R.map(r => `<li class="st${r.now ? " now" : ""}" data-q="${r.q}"><div class="g"><span lang="sa">${r.g}</span><small lang="ja">${r.j}</small></div><div><h3>${r.n}<em>${r.e}</em></h3><p>${r.t}</p><div class="qi"><b></b></div></div></li>`).join("");
 const stObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("lit"); e.target.querySelector(".qi b").style.width = e.target.dataset.q + "%"; } }), {threshold:.6});
 document.querySelectorAll(".st").forEach(s => stObs.observe(s));
 const sumObs = new IntersectionObserver(es => { if (es[0].isIntersecting) document.getElementById("summit").classList.add("go"); }, {threshold:.4});
@@ -664,7 +671,7 @@ const boot = $("boot"), bt = $("bootTxt");
 let bootDone = true;
 try { bootDone = reduce || sessionStorage.getItem("pf-boot") === "1"; } catch (e) {}
 if (!bootDone) {
-  const L = ["<b>प्रसाद-ओएस</b> आरभ्यते …", "[ ok ] backend.ko ai.ko साधना.ko आरोपितम्", "[ ok ] सूर्यास्तः सज्जः", "[ ok ] रात्रिः सज्जा", "", "<em>स्वागतम् · नमस्ते</em>"];
+  const L = ["<b>प्रसाद-ओएस</b> आरभ्यते …", "[ ok ] backend.ko ai.ko साधना.ko आरोपितम्", "[ ok ] सूर्यास्तः सज्जः", "[ ok ] रात्रिः सज्जा", "", "[ ok ] 夜モード · 準備完了", "<em>स्वागतम् · नमस्ते · ようこそ</em>"];
   boot.classList.add("on"); boot.setAttribute("aria-hidden", "false");
   let i = 0, stop = 0;
   const end = () => { clearInterval(stop); try { sessionStorage.setItem("pf-boot", "1"); } catch (e) {} boot.classList.add("out"); setTimeout(() => boot.remove(), 700); };
