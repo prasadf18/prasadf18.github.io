@@ -101,6 +101,7 @@ section{position:relative;min-height:100vh;padding:96px clamp(16px,4vw,56px) 80p
       <div class="links-m">
         <a href="https://github.com/prasadf18">GitHub</a>
         <a href="https://www.linkedin.com/in/prasad-firame-636a9a227">LinkedIn</a>
+        <a href="https://x.com/ace_f18" rel="me">X</a>
         <a href="https://prasadf18.github.io/resume">Resume</a>
         <a href="https://prasadf18.github.io/blogs">Writing</a>
       </div>
@@ -362,6 +363,7 @@ section{position:relative;min-height:100vh;padding:96px clamp(16px,4vw,56px) 80p
     <div class="foot">
       <a href="https://github.com/prasadf18">GitHub</a>
       <a href="https://www.linkedin.com/in/prasad-firame-636a9a227">LinkedIn</a>
+      <a href="https://x.com/ace_f18" rel="me">X</a>
       <a href="https://prasadf18.github.io/resume">Resume</a>
       <a href="https://prasadf18.github.io/blogs">विचार blog</a>
       <a href="https://prasadf18.github.io/murim/">武林 murim</a>
@@ -458,7 +460,7 @@ const C = {
   whoami: () => `<span class="c">Prasad Firame</span> <span class="d">(formerly known as Ace)</span>\nBackend and AI engineer\ncurrently in: <span class="a">Pune, India</span>  (type <span class="c">where</span>)\nOutdoor enthusiast. Anime and manga fan (murim most of all). Trekking and travel.\nWriting notes on Postgres and agents.`,
   ls: () => P.map(p => `<span class="c">drwxr-x</span>  ${esc(p.id.padEnd(5))} <a href="${p.url}">${esc(p.name)}/</a>`).join("\n"),
   stack: () => `Python · FastAPI · gRPC · Go · Postgres · Prometheus · raw TCP · agents`,
-  links: () => `<a href="https://github.com/prasadf18">github.com/prasadf18</a>\n<a href="https://www.linkedin.com/in/prasad-firame-636a9a227">linkedin/prasad-firame</a>\n<a href="https://prasadf18.github.io/resume">resume</a>  <a href="https://prasadf18.github.io/blogs">writing</a>\nmail: pfirame18@gmail.com`,
+  links: () => `<a href="https://github.com/prasadf18">github.com/prasadf18</a>\n<a href="https://www.linkedin.com/in/prasad-firame-636a9a227">linkedin/prasad-firame</a>\n<a href="https://x.com/ace_f18">x.com/ace_f18</a>\n<a href="https://prasadf18.github.io/resume">resume</a>  <a href="https://prasadf18.github.io/blogs">writing</a>\nmail: pfirame18@gmail.com`,
   where: () => `<span class="c">● live</span> location\n  city   <span class="a">Pune, Maharashtra, India</span>\n  coords 18.5204°N, 73.8567°E\n  local  ${new Date().toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit"})} IST`,
   realm: () => `realm: <span class="a">backend &amp; AI</span>\nstage: <span class="c">going deeper</span>`,
   ping: () => `PING prasad (127.0.0.1): 56 bytes\n64 bytes: seq=0 ttl=64 time=0.04 ms\n64 bytes: seq=1 ttl=64 time=0.03 ms\n<span class="c">--- prasad is awake ---</span>`,
