@@ -7,7 +7,7 @@
 <meta name="claude:search" content="A personal portfolio site for a backend and AI engineer that scrolls through four worlds: a manga title page, an interactive terminal dojo, a hand-drawn trail map of projects, and a cultivation mountain of skill realms. Visitors type commands, click map camps, climb to a breakthrough at the summit, request an invite to a private Discord community, and leave an anonymous message on a sealed scroll. Styled like manga panels, a retro console, a topographic trekking map and an ink-wash mountain.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=VT323&family=Kalam:wght@400;700&family=Zhi+Mang+Xing&family=Space+Grotesk:wght@400;500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@700&family=DotGothic16&family=VT323&family=Kalam:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style is:global>
 :root{color-scheme:light dark;--y:#ffd400;--red:#e0301e;--ink:#111}
 *{box-sizing:border-box;min-width:0}
@@ -25,11 +25,11 @@ section{position:relative;min-height:100vh;padding:96px clamp(16px,4vw,56px) 80p
 <style is:global>
 .hud{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px clamp(12px,3vw,28px);pointer-events:none}
 .hud>*{pointer-events:auto}
-.logo{font:24px "Dela Gothic One";text-decoration:none;background:#111;color:var(--y);padding:2px 12px 4px;transform:skew(-8deg);box-shadow:3px 3px 0 var(--red)}
-.realm{font:700 13px "Space Grotesk";background:rgba(255,255,255,.9);color:#111;border:2px solid #111;border-radius:99px;padding:6px 14px;transition:.3s}
+.logo{font:24px "Pixelify Sans","DotGothic16";text-decoration:none;background:#111;color:var(--y);padding:2px 12px 4px;transform:skew(-8deg);box-shadow:3px 3px 0 var(--red)}
+.realm{font:700 13px "Space Grotesk";background:rgba(255,255,255,.9);color:#111;border:2px solid #111;border-radius:0;padding:6px 14px;transition:.3s}
 .realm b{color:var(--red)}
 .dots{display:flex;gap:8px}
-.dots a{width:14px;height:14px;border-radius:50%;border:2px solid #111;background:#fff;transition:.25s}
+.dots a{width:14px;height:14px;border-radius:0;border:2px solid #111;background:#fff;transition:.25s}
 .dots a.on{background:var(--y);transform:scale(1.35)}
 .hud.dark .realm{background:rgba(10,14,12,.85);color:#e8ffe9;border-color:#39ff88}
 .hud.dark .dots a{border-color:#e8e8e8;background:transparent}.hud.dark .dots a.on{background:var(--y)}
@@ -53,7 +53,7 @@ section{position:relative;min-height:100vh;padding:96px clamp(16px,4vw,56px) 80p
 @keyframes sweep{to{transform:rotate(360deg)}}
 @keyframes ping{0%{inset:50%;opacity:1}100%{inset:-14px;opacity:0}}
 .lt small{display:block;font:700 11px "Space Grotesk";color:var(--y);letter-spacing:.04em}
-.lt strong{font:22px/1.1 "Dela Gothic One"}
+.lt strong{font:22px/1.1 "Pixelify Sans","DotGothic16"}
 .lm{font:13px/1.3 VT323,monospace;color:#bdbdbd;border-left:1px solid #444;padding-left:12px;font-size:16px}
 .lm #locTime{color:#fff;font-size:20px}
 .co{color:#8a8a8a}
@@ -64,59 +64,31 @@ section{position:relative;min-height:100vh;padding:96px clamp(16px,4vw,56px) 80p
 @keyframes slam{to{opacity:1;transform:none}}
 .hero{grid-row:span 2;min-height:560px;display:flex;flex-direction:column;justify-content:flex-end;padding:28px;
  background:repeating-conic-gradient(from 0deg at 70% 40%,#fff 0 3deg,#f1f1f1 3deg 6deg)}
-.hero .kata{position:absolute;right:4%;top:4%;font:clamp(70px,13vw,190px)/.9 "Dela Gothic One";color:var(--y);-webkit-text-stroke:4px #111;writing-mode:vertical-rl;text-shadow:8px 8px 0 #111}
-.hero h1{font:clamp(40px,7vw,96px)/.95 "Dela Gothic One";margin:0;letter-spacing:-.01em;position:relative}
+.hero .kata{position:absolute;right:4%;top:4%;font:clamp(70px,13vw,190px)/.9 "Pixelify Sans","DotGothic16";color:var(--y);-webkit-text-stroke:1px #111;writing-mode:vertical-rl;text-shadow:6px 6px 0 #111}
+.hero h1{font:clamp(40px,7vw,96px)/.95 "Pixelify Sans","DotGothic16";margin:0;letter-spacing:-.01em;position:relative}
 .hero h1 span{display:block;font-size:.42em;color:#fff;background:#111;width:max-content;padding:4px 12px;margin-bottom:10px;transform:skew(-8deg)}
 .hero p{font-size:clamp(17px,2vw,22px);font-weight:700;margin:14px 0 0;max-width:30ch;background:var(--y);border:3px solid #111;padding:8px 14px;width:max-content;max-width:100%}
-.sfx{position:absolute;font:clamp(34px,5vw,64px) "Dela Gothic One";color:var(--red);-webkit-text-stroke:2px #111;transform:rotate(-14deg);left:6%;top:10%;animation:pop 2.4s ease-in-out infinite}
+.sfx{position:absolute;font:clamp(34px,5vw,64px) "Pixelify Sans","DotGothic16";color:var(--red);-webkit-text-stroke:2px #111;transform:rotate(-14deg);left:6%;top:10%;animation:pop 2.4s ease-in-out infinite}
 @keyframes pop{0%,100%{transform:rotate(-14deg) scale(1)}50%{transform:rotate(-10deg) scale(1.12)}}
-.bubble{position:relative;background:#fff;border:3px solid #111;border-radius:50%/40%;padding:22px 26px;font-weight:700;font-size:18px;text-align:center}
+.bubble{position:relative;background:#fff;border:3px solid #111;border-radius:0;box-shadow:6px 6px 0 #111;padding:22px 26px;font-weight:700;font-size:18px;text-align:center}
 .pn.b{display:grid;place-items:center;padding:26px;background:var(--y);min-height:220px}
 .pn.c{padding:22px;background:#111;color:#fff;min-height:220px;display:flex;flex-direction:column;justify-content:space-between}
-.pn.c small{color:var(--y);font:16px "Dela Gothic One"}
-.pn.c strong{font:clamp(22px,2.6vw,30px)/1.15 "Dela Gothic One"}
+.pn.c small{color:var(--y);font:16px "Pixelify Sans","DotGothic16"}
+.pn.c strong{font:clamp(22px,2.6vw,30px)/1.15 "Pixelify Sans","DotGothic16"}
 .speed{position:absolute;inset:0;background:repeating-linear-gradient(100deg,transparent 0 22px,#ffffff10 22px 24px);animation:zoom 1s linear infinite}
 @keyframes zoom{to{background-position:60px 0}}
 .links-m{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .links-m a{font-weight:700;text-decoration:none;border:3px solid #111;padding:6px 14px;background:#fff;box-shadow:3px 3px 0 #111;transition:.15s}
 .links-m a:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--red)}
-.next{display:block;margin:34px auto 0;width:max-content;font:18px "Dela Gothic One";text-decoration:none;border-bottom:4px solid var(--red);animation:bob 1.6s ease-in-out infinite}
+.next{display:block;margin:34px auto 0;width:max-content;font:18px "Pixelify Sans","DotGothic16";text-decoration:none;border-bottom:4px solid var(--red);animation:bob 1.6s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(6px)}}
 @media(max-width:760px){.pages{grid-template-columns:1fr}.hero{grid-row:auto;min-height:480px}}
-/* ---- pixel fighter "Ace" (original character) ---- */
-.ftr{position:absolute;right:7%;bottom:22px;z-index:3;background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;font-family:inherit}
-.ftr canvas{width:144px;height:198px;image-rendering:pixelated;animation:gbob .8s steps(2) infinite}
-.ftr.surge canvas{animation-duration:.22s;filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 20px #e0301e)}
-.ftr.fire canvas{animation:gshake .08s steps(2) infinite}
-@keyframes gbob{50%{transform:translateY(-6px)}}
-@keyframes gshake{50%{transform:translate(4px,-2px)}}
-.gground{width:176px;height:16px;margin-top:-6px;background:linear-gradient(#4cc04c 0 8px,#9a6a35 8px);border:3px solid #111;box-shadow:4px 4px 0 #111}
-.gtag{margin-top:10px;font:8px/1.4 "Press Start 2P",monospace;background:#111;color:var(--y);padding:7px 9px;box-shadow:3px 3px 0 var(--red);text-transform:uppercase}
-.ftr:hover .gtag,.ftr:focus-visible .gtag{background:var(--red);color:#fff}
-.ftr:focus-visible{outline:3px solid var(--red);outline-offset:6px}
-.gspark{position:absolute;width:8px;height:8px;background:#e0301e;pointer-events:none;z-index:2;animation:gspark .9s steps(6) forwards}
-.gspark.w{background:#fff;width:6px;height:6px}
-@keyframes gspark{to{transform:translateY(-120px);opacity:0}}
-.wave{position:absolute;inset:0;z-index:5;pointer-events:none;display:grid;place-items:center;opacity:0;background:#ffe9e4;font:clamp(16px,3.4vw,30px)/1.4 "Press Start 2P",monospace;color:#111;text-align:center;text-shadow:3px 3px 0 #fff}
-.wave:before{content:"";position:absolute;left:50%;top:60%;width:24px;height:24px;margin:-12px;background:#fff;box-shadow:0 0 0 12px #ff8a6e,0 0 0 24px #e0301e;animation:none}
-.wave.go{animation:kflash 1.4s steps(10) forwards}
-.wave.go:before{animation:kball 1.4s steps(10) forwards}
-@keyframes kflash{0%{opacity:0}25%{opacity:1}75%{opacity:1}100%{opacity:0}}
-@keyframes kball{0%{transform:scale(.3)}100%{transform:scale(30)}}
-.walker{position:absolute;z-index:3;width:42px;height:58px;image-rendering:pixelated;transform:translate(-50%,-92%);pointer-events:none;filter:drop-shadow(2px 2px 0 #0003)}
-@media(max-width:760px){.hero{padding-top:300px}.ftr{right:50%;transform:translateX(50%);bottom:auto;top:84px}.ftr canvas{width:96px;height:132px}.gground{width:120px}}
 </style>
 <section id="manga" data-realm="Realm 1 · <b>Title page</b>">
   <div class="pages">
     <div class="pn hero">
       <div class="kata" aria-hidden="true">プラサド</div>
       <div class="sfx" aria-hidden="true">ドン!</div>
-      <button class="ftr" id="ftr" type="button" aria-label="Ace, a pixel fighter. Click to power up">
-        <canvas id="ftrCv" width="24" height="33" aria-hidden="true"></canvas>
-        <span class="gground" aria-hidden="true"></span>
-        <span class="gtag" id="gtag">Click: power up</span>
-      </button>
-      <div class="wave" id="wave" aria-hidden="true"><span style="position:relative;z-index:1;background:#111;color:#fff;padding:16px 20px;box-shadow:6px 6px 0 #e0301e;text-shadow:none">突破波!!<br>BREAKTHROUGH<br>WAVE</span></div>
       <h1><span>Episode 01</span>Prasad<br>Firame</h1>
       <p>Backend &amp; AI engineer</p>
       <div class="loc" id="loc" title="Current location">
@@ -148,7 +120,7 @@ section{position:relative;min-height:100vh;padding:96px clamp(16px,4vw,56px) 80p
 .dj{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;max-width:1240px;margin:0 auto}
 .dj h2{grid-column:1/-1;font:clamp(36px,5vw,56px)/1 VT323;color:#39ff88;margin:0;text-shadow:0 0 12px #39ff8899}
 .dj h2 small{display:block;font-size:22px;color:#ffb000}
-.term{border:2px solid #39ff88;border-radius:10px;background:#020603;box-shadow:0 0 0 6px #0c1a10,0 0 40px #39ff8822;display:flex;flex-direction:column;height:min(560px,70vh)}
+.term{border:2px solid #39ff88;border-radius:0;background:#020603;box-shadow:0 0 0 6px #0c1a10,10px 10px 0 6px #000;display:flex;flex-direction:column;height:min(560px,70vh)}
 .bar{display:flex;gap:6px;padding:8px 12px;border-bottom:1px solid #1d4a2b;font-size:18px;color:#6fbf86;align-items:center}
 .bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.bar i+i{background:#febc2e}.bar i+i+i{background:#28c840;margin-right:8px}
 .out{flex:1;overflow:auto;padding:12px 14px;font-size:21px;line-height:1.25;white-space:pre-wrap;text-shadow:0 0 6px #39ff8866}
@@ -157,9 +129,9 @@ section{position:relative;min-height:100vh;padding:96px clamp(16px,4vw,56px) 80p
 .in span{color:#ffb000}
 .in input{flex:1;background:none;border:0;outline:0;color:#c8ffd6;font:21px VT323;caret-color:#39ff88}
 .chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 12px}
-.chips button{font:19px VT323;background:#0c1a10;color:#39ff88;border:1px solid #39ff88;border-radius:6px;padding:4px 10px;cursor:pointer;min-height:36px}
+.chips button{font:19px VT323;background:#0c1a10;color:#39ff88;border:1px solid #39ff88;border-radius:0;padding:4px 10px;cursor:pointer;min-height:36px}
 .chips button:hover,.chips button:focus-visible{background:#39ff88;color:#020603;outline:0}
-.svc{border:2px solid #ffb000;border-radius:10px;padding:16px;background:#0b0902;color:#ffe2a0}
+.svc{border:2px solid #ffb000;border-radius:0;padding:16px;background:#0b0902;color:#ffe2a0}
 .svc h3{margin:0 0 4px;font:28px VT323;color:#ffb000}
 .svc p{margin:0 0 14px;color:#a68a4a;font-size:18px}
 .row{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px dashed #4a3a10;font-size:21px}
@@ -193,7 +165,7 @@ section{position:relative;min-height:100vh;padding:96px clamp(16px,4vw,56px) 80p
 .tm{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px}
 .tm h2{grid-column:1/-1;font:700 clamp(36px,5vw,56px)/1 Kalam;margin:0;color:#2d3b2a}
 .tm h2 small{display:block;font-size:20px;font-weight:400;color:#b4532a}
-.map{position:relative;border:3px solid #2d3b2a;border-radius:6px;background:#f4ead2;box-shadow:inset 0 0 60px #b59a6044,8px 8px 0 #2d3b2a22;aspect-ratio:16/10}
+.map{position:relative;border:3px solid #2d3b2a;border-radius:0;background:#f4ead2;box-shadow:inset 0 0 60px #b59a6044,8px 8px 0 #2d3b2a22;aspect-ratio:16/10}
 .map svg{position:absolute;inset:0;width:100%;height:100%}
 .camp{cursor:pointer}
 .camp circle{transition:.2s}
@@ -206,9 +178,9 @@ section{position:relative;min-height:100vh;padding:96px clamp(16px,4vw,56px) 80p
 .note h3{margin:0 0 6px;font:700 26px Kalam;color:#b4532a}
 .note p{margin:0 0 10px;font-size:18px;line-height:30px}
 .note a{display:inline-block;font-weight:700;color:#2d3b2a;border-bottom:2px dashed #b4532a;text-decoration:none}
-.note .tag{display:inline-block;font-size:15px;border:1.5px solid #2d3b2a;border-radius:99px;padding:0 10px;margin:0 6px 6px 0}
+.note .tag{display:inline-block;font-size:15px;border:1.5px solid #2d3b2a;border-radius:0;padding:0 10px;margin:0 6px 6px 0}
 .legend{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px}
-.legend button{font:700 17px Kalam;background:#f4ead2;color:#2d3b2a;border:2px solid #2d3b2a;border-radius:99px;padding:6px 16px;cursor:pointer;min-height:44px}
+.legend button{font:700 17px Kalam;background:#f4ead2;color:#2d3b2a;border:2px solid #2d3b2a;border-radius:0;padding:6px 16px;cursor:pointer;min-height:44px}
 .legend button.on{background:#2d3b2a;color:#f4ead2}
 @media(max-width:860px){.tm{grid-template-columns:1fr}.map{aspect-ratio:4/5}}
 </style>
@@ -234,30 +206,30 @@ section{position:relative;min-height:100vh;padding:96px clamp(16px,4vw,56px) 80p
 #peak{background:linear-gradient(#0b0d14 0%,#1a1630 45%,#5a2a2a 80%,#d88a3c 100%);color:#f3e9d8;overflow:hidden;padding-bottom:0}
 .mtn{position:absolute;left:0;right:0;bottom:0;width:100%;pointer-events:none;will-change:transform}
 .pk{position:relative;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:120px minmax(0,1fr);gap:28px;z-index:2}
-.brush{font:clamp(90px,12vw,160px)/.95 "Zhi Mang Xing";color:#e0301e;writing-mode:vertical-rl;text-shadow:0 0 30px #e0301e55;position:sticky;top:90px;align-self:start}
-.pk h2{font:clamp(36px,5vw,56px)/1.05 "Dela Gothic One";margin:0 0 6px;color:#ffd98a}
+.brush{font:clamp(90px,12vw,160px)/.95 "DotGothic16";color:#e0301e;writing-mode:vertical-rl;text-shadow:0 0 30px #e0301e55;position:sticky;top:90px;align-self:start}
+.pk h2{font:clamp(36px,5vw,56px)/1.05 "Pixelify Sans","DotGothic16";margin:0 0 6px;color:#ffd98a}
 .pk>div>p{max-width:60ch;color:#cbbfae;margin:0 0 30px}
 .ladder{list-style:none;margin:0;padding:0;display:flex;flex-direction:column-reverse;gap:16px}
-.st{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center;background:#ffffff0d;border:1px solid #ffffff22;border-radius:14px;padding:16px 18px;backdrop-filter:blur(3px);opacity:.35;transform:translateX(-20px);transition:.6s}
+.st{image-rendering:pixelated;display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center;background:#ffffff0d;border:1px solid #ffffff22;border-radius:0;padding:16px 18px;opacity:.35;transform:translateX(-20px);transition:.6s}
 .st.lit{opacity:1;transform:none;border-color:#ffd98a66}
 .st.now{border-color:#ffd400;box-shadow:0 0 0 1px #ffd400,0 0 34px #ffd40044}
-.st .g{font:44px/1 "Zhi Mang Xing";color:#ffd98a;text-align:center}
+.st .g{font:44px/1 "DotGothic16";color:#ffd98a;text-align:center}
 .st h3{margin:0;font:700 19px "Space Grotesk";color:#fff}
 .st h3 em{font-style:normal;font-weight:400;color:#ffd98a;font-size:15px;margin-left:8px}
 .st p{margin:4px 0 8px;color:#cbbfae;font-size:15px}
-.qi{height:8px;border-radius:99px;background:#ffffff1a;overflow:hidden}
-.qi b{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#e0301e,#ffd400);transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.qi{height:8px;border-radius:0;background:#ffffff1a;overflow:hidden}
+.qi b{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#e0301e,#ffd400);transition:width 1.4s steps(12)}
 .now .qi b{background:linear-gradient(90deg,#e0301e,#ffd400,#fff,#ffd400);background-size:300% 100%;animation:flow 2s linear infinite}
 @keyframes flow{to{background-position:-300% 0}}
 .summit{position:relative;z-index:2;text-align:center;padding:120px 16px 200px}
 .ring{position:absolute;left:50%;top:44%;width:20px;height:20px;margin:-10px;border-radius:50%;border:3px solid #ffd400;opacity:0}
 .summit.go .ring{animation:burst 1.6s ease-out forwards}.summit.go .ring+.ring{animation-delay:.25s}.summit.go .ring+.ring+.ring{animation-delay:.5s}
 @keyframes burst{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(40)}}
-.summit h2{font:clamp(70px,13vw,170px)/1 "Zhi Mang Xing";color:#ffd400;margin:0;opacity:0;transform:scale(.6);transition:1s cubic-bezier(.2,1.4,.4,1);text-shadow:0 0 40px #ffd40088}
+.summit h2{font:clamp(70px,13vw,170px)/1 "DotGothic16";color:#ffd400;margin:0;opacity:0;transform:scale(.6);transition:1s cubic-bezier(.2,1.4,.4,1);text-shadow:0 0 40px #ffd40088}
 .summit.go h2{opacity:1;transform:none}
 .summit p{font:700 18px "Space Grotesk";color:#fff;margin:6px 0 26px}
 .foot{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:760px;margin:0 auto}
-.foot a{text-decoration:none;color:#fff;border:1px solid #ffffff55;background:#0006;border-radius:99px;padding:10px 18px;font-weight:500;transition:.2s}
+.foot a{text-decoration:none;color:#fff;border:1px solid #ffffff55;background:#0006;border-radius:0;padding:10px 18px;font-weight:500;transition:.2s}
 .foot a:hover{background:#ffd400;color:#111;border-color:#ffd400}
 .mail{margin-top:18px;color:#ffe9c4;font-size:15px}
 @media(max-width:700px){.pk{grid-template-columns:1fr}.brush{position:static;writing-mode:horizontal-tb;font-size:72px}}
@@ -275,32 +247,32 @@ section{position:relative;min-height:100vh;padding:96px clamp(16px,4vw,56px) 80p
   </div>
   <!-- ===== inner sect (discord) ===== -->
   <style is:global>
-  .sect{position:relative;z-index:2;max-width:1000px;margin:100px auto 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0;border-radius:18px;overflow:hidden;border:1px solid #ffd98a55;box-shadow:0 30px 60px #0009}
+  .sect{position:relative;z-index:2;max-width:1000px;margin:100px auto 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0;border-radius:0;overflow:hidden;border:1px solid #ffd98a55;box-shadow:10px 10px 0 #000}
   .gate{position:relative;min-height:340px;background:radial-gradient(circle at 50% 70%,#7b5cff55,transparent 60%),linear-gradient(#1b1430,#0d0a18);display:grid;place-items:center;perspective:700px;overflow:hidden}
   .gate .glow{position:absolute;width:150px;height:230px;bottom:40px;background:radial-gradient(ellipse at 50% 60%,#cbb8ff,#7b5cff 40%,transparent 70%);filter:blur(6px);opacity:.7;animation:hum 3s ease-in-out infinite}
   @keyframes hum{50%{opacity:1;transform:scale(1.06)}}
   .doors{position:absolute;bottom:40px;width:170px;height:240px;display:flex}
   .door{flex:1;background:linear-gradient(90deg,#3a1d10,#5a2c14 50%,#3a1d10);border:3px solid #ffd98a;transition:transform 1.2s cubic-bezier(.6,0,.2,1);position:relative}
   .door:after{content:"";position:absolute;top:50%;width:10px;height:10px;border-radius:50%;background:#ffd98a;box-shadow:0 0 8px #ffd98a}
-  .door.l{transform-origin:left;border-radius:80px 0 0 0}.door.l:after{right:8px}
-  .door.r{transform-origin:right;border-radius:0 80px 0 0}.door.r:after{left:8px}
+  .door.l{transform-origin:left;border-radius:0}.door.l:after{right:8px}
+  .door.r{transform-origin:right;border-radius:0}.door.r:after{left:8px}
   .sect.open .door.l{transform:rotateY(-105deg)}.sect.open .door.r{transform:rotateY(105deg)}
-  .plaque{position:absolute;top:26px;left:50%;transform:translateX(-50%);background:#0d0a18;border:2px solid #ffd98a;color:#ffd98a;font:34px/1 "Zhi Mang Xing";padding:8px 18px;border-radius:6px;white-space:nowrap}
+  .plaque{position:absolute;top:26px;left:50%;transform:translateX(-50%);background:#0d0a18;border:2px solid #ffd98a;color:#ffd98a;font:34px/1 "DotGothic16";padding:8px 18px;border-radius:0;white-space:nowrap}
   .lanterns{position:absolute;inset:0;pointer-events:none}
   .lanterns i{position:absolute;width:16px;height:22px;border-radius:8px;background:radial-gradient(#ffe08a,#e0301e);box-shadow:0 0 18px #ff8a3c;animation:sway 3s ease-in-out infinite}
   .lanterns i:nth-child(1){left:14%;top:30%}.lanterns i:nth-child(2){right:14%;top:34%;animation-delay:1.2s}
   @keyframes sway{50%{transform:translateY(6px) rotate(6deg)}}
   .sform{background:#f3e9d8;color:#1d1426;padding:clamp(22px,4vw,38px)}
-  .sform h2{font:clamp(28px,3.6vw,40px)/1.05 "Dela Gothic One";margin:0 0 6px;color:#1d1426}
+  .sform h2{font:clamp(28px,3.6vw,40px)/1.05 "Pixelify Sans","DotGothic16";margin:0 0 6px;color:#1d1426}
   .sform h2 span{color:#6b4cff}
   .sform>p{margin:0 0 14px;color:#4a3d55}
   .perks{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none}
-  .perks li{font:500 14px "Space Grotesk";background:#1d14260d;border:1px solid #1d142633;border-radius:99px;padding:5px 12px}
+  .perks li{font:500 14px "Space Grotesk";background:#1d14260d;border:1px solid #1d142633;border-radius:0;padding:5px 12px}
   .sform label{display:block;font:700 13px "Space Grotesk";margin:12px 0 4px}
-  .sform input,.sform textarea{width:100%;font:16px "Space Grotesk";color:#1d1426;background:#fffaf0;border:2px solid #1d142633;border-radius:10px;padding:11px 12px;outline:0}
+  .sform input,.sform textarea{width:100%;font:16px "Space Grotesk";color:#1d1426;background:#fffaf0;border:2px solid #1d142633;border-radius:0;padding:11px 12px;outline:0}
   .sform textarea{min-height:84px;resize:vertical}
   .sform input:focus,.sform textarea:focus{border-color:#6b4cff}
-  .knock{margin-top:16px;display:inline-flex;align-items:center;gap:10px;font:700 16px "Space Grotesk";background:#6b4cff;color:#fff;border:0;border-radius:12px;padding:13px 22px;min-height:48px;cursor:pointer;box-shadow:0 4px 0 #3d26b3;transition:.15s}
+  .knock{margin-top:16px;display:inline-flex;align-items:center;gap:10px;font:700 16px "Space Grotesk";background:#6b4cff;color:#fff;border:0;border-radius:0;padding:13px 22px;min-height:48px;cursor:pointer;box-shadow:0 4px 0 #3d26b3;transition:.15s}
   .knock:hover{transform:translateY(-2px)}.knock:active{transform:translateY(2px);box-shadow:0 1px 0 #3d26b3}
   .knock:disabled{opacity:.6;cursor:wait}
   .knock:focus-visible{outline:3px solid #ffd400;outline-offset:3px}
@@ -332,15 +304,15 @@ section{position:relative;min-height:100vh;padding:96px clamp(16px,4vw,56px) 80p
   <!-- ===== anonymous scroll ===== -->
   <style is:global>
   .anon{position:relative;z-index:2;max-width:760px;margin:90px auto 0;padding:0 4px}
-  .anon h2{font:clamp(30px,4.4vw,46px)/1.05 "Dela Gothic One";color:#ffd98a;margin:0 0 6px;text-align:center}
+  .anon h2{font:clamp(30px,4.4vw,46px)/1.05 "Pixelify Sans","DotGothic16";color:#ffd98a;margin:0 0 6px;text-align:center}
   .anon>p{color:#cbbfae;text-align:center;margin:0 0 22px}
-  .scroll-p{position:relative;background:#f3e6c4;color:#2a1c10;border-radius:6px;padding:30px clamp(18px,4vw,40px) 26px;
-    box-shadow:0 20px 50px #0008;background-image:radial-gradient(#b8945a22 1px,transparent 1.5px),linear-gradient(90deg,#d9c08a55,transparent 8%,transparent 92%,#d9c08a55);background-size:7px 7px,100% 100%;transition:transform .7s cubic-bezier(.6,-0.2,.4,1),opacity .7s}
+  .scroll-p{position:relative;background:#f3e6c4;color:#2a1c10;border-radius:0;padding:30px clamp(18px,4vw,40px) 26px;
+    box-shadow:10px 10px 0 #0008;background-image:radial-gradient(#b8945a22 1px,transparent 1.5px),linear-gradient(90deg,#d9c08a55,transparent 8%,transparent 92%,#d9c08a55);background-size:7px 7px,100% 100%;transition:transform .7s cubic-bezier(.6,-0.2,.4,1),opacity .7s}
   .scroll-p:before,.scroll-p:after{content:"";position:absolute;left:-14px;right:-14px;height:22px;border-radius:11px;background:linear-gradient(#7a3b18,#4a220c);box-shadow:0 3px 6px #0006}
   .scroll-p:before{top:-11px}.scroll-p:after{bottom:-11px}
   .scroll-p.rolled{transform:scaleY(.06) translateY(-200px);opacity:0}
   .moods{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-  .moods button{font:500 15px "Space Grotesk";background:transparent;color:#2a1c10;border:1.5px solid #2a1c10;border-radius:99px;padding:8px 14px;min-height:44px;cursor:pointer}
+  .moods button{font:500 15px "Space Grotesk";background:transparent;color:#2a1c10;border:1.5px solid #2a1c10;border-radius:0;padding:8px 14px;min-height:44px;cursor:pointer}
   .moods button[aria-pressed=true]{background:#2a1c10;color:#f3e6c4}
   .anon textarea{width:100%;min-height:150px;resize:vertical;background:transparent;border:0;border-bottom:2px dashed #2a1c1066;font:22px/1.5 Kalam,cursive;color:#2a1c10;outline:0;padding:4px 0}
   .anon textarea:focus{border-bottom-color:#e0301e}
@@ -349,11 +321,11 @@ section{position:relative;min-height:100vh;padding:96px clamp(16px,4vw,56px) 80p
   .hp{position:absolute;left:-9999px}
   .sendrow{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:18px;flex-wrap:wrap}
   .cnt{font:14px "Space Grotesk";color:#7a5a3a}
-  .seal{position:relative;width:74px;height:74px;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,#ff5a45,#b3150a 70%);color:#ffe9c4;font:30px/1 "Zhi Mang Xing";box-shadow:0 4px 0 #6d0c05,0 8px 18px #0006;transition:.15s}
+  .seal{position:relative;width:74px;height:74px;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,#ff5a45,#b3150a 70%);color:#ffe9c4;font:30px/1 "DotGothic16";box-shadow:0 4px 0 #6d0c05,0 8px 18px #0006;transition:.15s}
   .seal:hover{transform:translateY(-2px) rotate(-6deg)}.seal:active{transform:translateY(3px);box-shadow:0 1px 0 #6d0c05}
   .seal:disabled{filter:grayscale(.6);cursor:wait}
   .seal:focus-visible{outline:3px solid #ffd400;outline-offset:4px}
-  .stamp{position:absolute;right:28px;bottom:28px;width:90px;height:90px;border:4px solid #c0392b;border-radius:50%;color:#c0392b;display:grid;place-items:center;font:34px "Zhi Mang Xing";transform:scale(3) rotate(-20deg);opacity:0;pointer-events:none}
+  .stamp{position:absolute;right:28px;bottom:28px;width:90px;height:90px;border:4px solid #c0392b;border-radius:50%;color:#c0392b;display:grid;place-items:center;font:34px "DotGothic16";transform:scale(3) rotate(-20deg);opacity:0;pointer-events:none}
   .stamp.on{animation:stampin .35s cubic-bezier(.3,1.6,.5,1) forwards}
   @keyframes stampin{to{transform:scale(1) rotate(-12deg);opacity:.9}}
   .bird{position:absolute;left:50%;top:40%;width:70px;opacity:0;pointer-events:none}
@@ -363,8 +335,8 @@ section{position:relative;min-height:100vh;padding:96px clamp(16px,4vw,56px) 80p
   @keyframes fly{0%{opacity:1;transform:translate(-50%,0) scale(.6)}100%{opacity:0;transform:translate(320px,-420px) scale(1.2)}}
   .done{display:none;text-align:center;padding:40px 10px}
   .done.on{display:block;animation:slam .5s cubic-bezier(.2,1.6,.4,1)}
-  .done b{display:block;font:clamp(40px,7vw,64px) "Zhi Mang Xing";color:#ffd400}
-  .done button{margin-top:16px;font:500 15px "Space Grotesk";background:transparent;color:#fff;border:1px solid #ffffff66;border-radius:99px;padding:10px 18px;min-height:44px;cursor:pointer}
+  .done b{display:block;font:clamp(40px,7vw,64px) "DotGothic16";color:#ffd400}
+  .done button{margin-top:16px;font:500 15px "Space Grotesk";background:transparent;color:#fff;border:1px solid #ffffff66;border-radius:0;padding:10px 18px;min-height:44px;cursor:pointer}
   .msg{min-height:22px;margin-top:10px;font:14px "Space Grotesk";color:#b3150a}
   </style>
   <div class="anon" id="anon">
@@ -429,55 +401,6 @@ const P = [
 ];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-/* ---------- PIXEL FIGHTER "ACE" (original character) ---------- */
-const FTR = [
-".........HH","........HHH",".........RR","......HHHHH","....HHHHHHH","...HHHHhHHH","...RRRRRRRR","...HSSSSSSS",
-"...HSSSSSSS","...SKKSSSSS","...SWESSSSS","...SSESSSSS","...SSSSSSSN","....SSSSSMM","....SSSSSSS","......SSSSS",
-"..TTTTTUUUU","..TTTTTTUUU","..SSDTTTTTT","..SSDTTTTTT","..SSDTTTTTT","..RRDTTTTTT","..SSDXXXXXX","....PPPPPPP",
-"....PPPPPPP","....PPPPPPQ","...PPPPPPPQ","...PPPPPPPQ","...UUUUUUUQ","..KKKKKKKKQ","..KKKKKKKK."
-];
-function drawFtr(cv, surge) {
-  const pal = {H: surge ? "#f4f4f4" : "#3a2418", h: surge ? "#ffffff" : "#5a3a26", R:"#e0301e", S:"#f7c59a", N:"#d9996b", M:"#8a2b1d", K:"#0b0b10",
-    W:"#ffffff", E: surge ? "#e0301e" : "#0b0b10", T:"#14857f", D:"#0b5551", U:"#f0ece0", X:"#1b1b24", P:"#2b2b3a", Q:"#15151f"};
-  const W = 22, H = FTR.length, g = [];
-  FTR.forEach(r => { const half = r.padEnd(11, "."); g.push((half + [...half].reverse().join("")).split("")); });
-  const x = cv.getContext("2d"); x.clearRect(0, 0, cv.width, cv.height);
-  const at = (i, j) => (g[i] && g[i][j]) || ".";
-  for (let i = -1; i <= H; i++) for (let j = -1; j <= W; j++) {
-    const c = at(i, j);
-    if (c !== ".") x.fillStyle = pal[c];
-    else if ([[1,0],[-1,0],[0,1],[0,-1]].some(([a, b]) => at(i + a, j + b) !== ".")) x.fillStyle = "#0b0b10";
-    else continue;
-    x.fillRect(j + 1, i + 1, 1, 1);
-  }
-}
-const ftrEl = document.getElementById("ftr"), ftrCv = document.getElementById("ftrCv"), gtag = document.getElementById("gtag"),
-  wave = document.getElementById("wave"), heroEl = document.querySelector(".hero");
-let gState = 0, sparkT = 0, gBusy = false;
-drawFtr(ftrCv, false);
-function sparks() {
-  const gr = ftrEl.getBoundingClientRect(), hr = heroEl.getBoundingClientRect();
-  for (let n = 0; n < 2; n++) {
-    const s = document.createElement("i"); s.className = "gspark" + (Math.random() < .4 ? " w" : "");
-    s.style.left = (gr.left - hr.left + Math.random() * gr.width) + "px"; s.style.top = (gr.top - hr.top + gr.height * (.4 + Math.random() * .5)) + "px";
-    heroEl.appendChild(s); setTimeout(() => s.remove(), 900);
-  }
-}
-function ftrAct() {
-  if (gBusy) return;
-  if (gState === 0) {
-    gState = 1; drawFtr(ftrCv, true); ftrEl.classList.add("surge"); gtag.textContent = "Click: breakthrough wave!";
-    sparkT = setInterval(sparks, 120);
-  } else {
-    gBusy = true; ftrEl.classList.add("fire"); wave.classList.add("go");
-    setTimeout(() => {
-      wave.classList.remove("go"); ftrEl.classList.remove("fire", "surge"); clearInterval(sparkT);
-      gState = 0; gBusy = false; drawFtr(ftrCv, false); gtag.textContent = "Click: power up";
-    }, 1400);
-  }
-}
-ftrEl.addEventListener("click", ftrAct);
-
 /* ---------- live location clock ---------- */
 const locTime = document.getElementById("locTime");
 const tickLoc = () => locTime.textContent = new Date().toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false});
@@ -499,7 +422,7 @@ secs.forEach(s => secObs.observe(s));
 const out = document.getElementById("out"), cmd = document.getElementById("cmd");
 const line = (h, cls) => { const d = document.createElement("div"); if (cls) d.className = cls; d.innerHTML = h; out.appendChild(d); out.scrollTop = out.scrollHeight; };
 const C = {
-  help: () => `<span class="a">commands</span>\n  whoami      who is prasad\n  ls          list projects\n  where       current location\n  cat &lt;name&gt;  open a project (try: cat proxygo)\n  stack       tools I fight with\n  links       where to find me\n  realm       current cultivation stage\n  ping        test the connection\n  clear       wipe the screen\n  ace         wake the pixel fighter\n  discord     join the inner sect
+  help: () => `<span class="a">commands</span>\n  whoami      who is prasad\n  ls          list projects\n  where       current location\n  cat &lt;name&gt;  open a project (try: cat proxygo)\n  stack       tools I fight with\n  links       where to find me\n  realm       current cultivation stage\n  ping        test the connection\n  clear       wipe the screen\n  discord     join the inner sect
   hire        …you know what this does`,
   whoami: () => `<span class="c">Prasad Firame</span> <span class="d">(formerly known as Ace)</span>\nBackend and AI engineer\ncurrently in: <span class="a">Pune, India</span>  (type <span class="c">where</span>)\nOutdoor enthusiast. Anime and manga fan (murim most of all). Trekking and travel.\nWriting notes on Postgres and agents.`,
   ls: () => P.map(p => `<span class="c">drwxr-x</span>  ${esc(p.id.padEnd(5))} <a href="${p.url}">${esc(p.name)}/</a>`).join("\n"),
@@ -512,7 +435,6 @@ const C = {
   discord: () => `<span class="a">inner sect</span>: a small Discord of trusted friends, invite only.
 warning: I talk a lot sometimes.
 → <a href="#sect">knock on the gate</a> with your Discord username and I'll ping you.`,
-  ace: () => { document.getElementById("manga").scrollIntoView({behavior:"smooth"}); setTimeout(ftrAct, 800); return `<span class="a">KI RISING…</span> scrolling up to the title page. Watch him.`; },
   sudo: () => `<span class="a">nice try.</span> this incident will be reported to the sect elders.`,
   clear: () => { out.innerHTML = ""; return null; }
 };
@@ -528,7 +450,7 @@ function run(raw) {
   if (r !== null && r !== undefined) line(r);
 }
 cmd.addEventListener("keydown", e => { if (e.key === "Enter") { run(cmd.value); cmd.value = ""; } });
-document.getElementById("chips").innerHTML = ["help","whoami","where","ls","cat proxygo","ace","discord","hire","clear"].map(c => `<button type="button" data-c="${c}">${c}</button>`).join("");
+document.getElementById("chips").innerHTML = ["help","whoami","where","ls","cat proxygo","discord","hire","clear"].map(c => `<button type="button" data-c="${c}">${c}</button>`).join("");
 document.getElementById("chips").addEventListener("click", e => { const b = e.target.closest("button"); if (b) run(b.dataset.c); });
 
 const boot = ["[ 0.001] booting prasad-os v23.7 …","[ 0.112] loading kernel: backend.ko ai.ko murim.ko","[ 0.240] mounting /projects … 4 found","[ 0.388] starting services … <span class='c'>ok</span>","",`welcome, traveller. type <span class="c">help</span> or tap a command below.`];
@@ -611,15 +533,11 @@ sumObs.observe(document.getElementById("summit"));
 const peak = document.getElementById("peak"), m1 = document.getElementById("m1"), m2 = document.getElementById("m2"), needle = document.getElementById("needle");
 const trail = document.getElementById("trail");
 let ticking = false;
-const trailMap = document.getElementById("map"), walker = document.createElement("canvas");
-walker.className = "walker"; walker.width = 24; walker.height = 33; trailMap.appendChild(walker); drawFtr(walker, false);
 function onScroll() {
   ticking = false;
   const vh = innerHeight, tr = trail.getBoundingClientRect();
   const k = Math.min(1, Math.max(0, (vh - tr.top) / (tr.height + vh * .2)));
   tpath.style.opacity = .25 + k * .75;
-  const p = tpath.getPointAtLength(k * tpath.getTotalLength()), m = tpath.getScreenCTM(), mr = trailMap.getBoundingClientRect();
-  if (m) { walker.style.left = (p.x * m.a + p.y * m.c + m.e - mr.left) + "px"; walker.style.top = (p.x * m.b + p.y * m.d + m.f - mr.top) + "px"; }
   needle.setAttribute("transform", `rotate(${(scrollY * .25) % 360})`);
   const pr = peak.getBoundingClientRect(), f = Math.max(0, -pr.top);
   m1.style.transform = `translateY(${-f * .08}px)`; m2.style.transform = `translateY(${-f * .02}px)`;
