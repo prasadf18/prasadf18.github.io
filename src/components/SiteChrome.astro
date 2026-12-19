@@ -1,0 +1,345 @@
+---
+// Modern site chrome for the home page: top bar, full-screen menu, cursor glow,
+// scroll progress and a live Pune clock.
+// Edit this list to change the menu entries.
+const links = [
+  { href: "/", label: "Home", note: "where it starts" },
+  { href: "/blogs", label: "Writing", note: "notes on Postgres and agents" },
+  { href: "/vault/", label: "The vault", note: "personal, locked" },
+  { href: "/tools", label: "Tools", note: "gear and software" },
+  { href: "/murim/", label: "Murim", note: "the path" },
+  { href: "/domains", label: "Domains", note: "places I have lived online" },
+];
+---
+
+<div class="spot" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="tb-logo" href="/" aria-label="Home">ace</a>
+  <span class="tb-clock" id="tb-clock" title="Local time in Pune"></span>
+  <span class="tb-spacer"></span>
+  <button class="tb-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">menu</button>
+</header>
+
+<nav class="menu" id="menu" hidden aria-label="Site menu">
+  <ol class="menu-list">
+    {links.map((l) => (
+      <li>
+        <a href={l.href}>
+          <span class="menu-label">{l.label}</span>
+          <span class="menu-note">{l.note}</span>
+        </a>
+      </li>
+    ))}
+  </ol>
+  <p class="menu-foot">
+    <a href="https://github.com/prasadf18" rel="me">GitHub</a>
+    <a href="https://www.linkedin.com/in/prasad-firame-636a9a227" rel="me">LinkedIn</a>
+    <a href="#" id="menu-email">Email</a>
+  </p>
+</nav>
+
+<script>
+  const $ = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel);
+
+  // The email address is read from the existing Email link on the page, not duplicated here.
+  const mailto = document.querySelector<HTMLAnchorElement>('.hero-links a[href^="mailto:"]')?.getAttribute("href") || "";
+  const EMAIL = mailto.replace(/^mailto:/, "");
+  const menuEmail = $<HTMLAnchorElement>("#menu-email");
+  if (menuEmail) {
+    if (mailto) menuEmail.setAttribute("href", mailto);
+    else menuEmail.remove();
+  }
+
+  // ---- live Pune clock ----
+  const clock = $("#tb-clock");
+  const fmt = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Kolkata" });
+  const tick = () => { if (clock) clock.textContent = `Pune · ${fmt.format(new Date())}`; };
+  tick();
+  setInterval(tick, 20000);
+
+  // ---- scroll progress ----
+  const prog = $(".progress");
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+      if (prog) prog.style.transform = `scaleX(${p})`;
+      ticking = false;
+    });
+  };
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  // ---- cursor glow (fine pointers only) ----
+  const spot = $(".spot");
+  if (spot && matchMedia("(hover: hover) and (pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    addEventListener("pointermove", (e) => {
+      spot.style.setProperty("--mx", `${e.clientX}px`);
+      spot.style.setProperty("--my", `${e.clientY}px`);
+      spot.classList.add("on");
+    }, { passive: true });
+    document.documentElement.addEventListener("pointerleave", () => spot.classList.remove("on"));
+  }
+
+  // ---- full-screen menu ----
+  const menu = $("#menu");
+  const menuBtn = $("#menu-btn");
+  let menuOpen = false;
+  const openMenu = () => {
+    if (!menu || !menuBtn) return;
+    menuOpen = true;
+    menu.hidden = false;
+    requestAnimationFrame(() => menu.classList.add("open"));
+    menuBtn.setAttribute("aria-expanded", "true");
+    menuBtn.textContent = "close";
+    document.documentElement.style.overflow = "hidden";
+    menu.querySelector<HTMLElement>("a")?.focus();
+  };
+  const closeMenu = () => {
+    if (!menu || !menuBtn || !menuOpen) return;
+    menuOpen = false;
+    menu.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", "false");
+    menuBtn.textContent = "menu";
+    document.documentElement.style.overflow = "";
+    setTimeout(() => { if (!menuOpen) menu.hidden = true; }, 300);
+    menuBtn.focus();
+  };
+  menuBtn?.addEventListener("click", () => (menuOpen ? closeMenu() : openMenu()));
+  menu?.addEventListener("click", (e) => {
+    if ((e.target as HTMLElement).closest("a")) closeMenu();
+  });
+
+  addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menuOpen) closeMenu();
+  });
+</script>
+
+<style>
+/* ---------- cursor glow + progress ---------- */
+.spot {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 30%), color-mix(in srgb, var(--accent) 16%, transparent), transparent 62%);
+}
+
+.spot.on {
+  opacity: 1;
+}
+
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 70;
+  background: linear-gradient(90deg, var(--accent), #ff9a8f);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
+/* ---------- top bar ---------- */
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.95rem 1.2rem;
+  pointer-events: none;
+  /* stays readable over both the paper and the black hole */
+  mix-blend-mode: difference;
+  color: #fff;
+}
+
+.topbar > * {
+  pointer-events: auto;
+}
+
+.tb-logo,
+.tb-logo:link,
+.tb-logo:visited {
+  color: #fff;
+  text-decoration: none;
+  font-family: "Cormorant Garamond", "Noto Serif", Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.tb-clock {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.7;
+}
+
+.tb-spacer {
+  flex: 1;
+}
+
+.tb-btn {
+  font: inherit;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: #fff;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 99px;
+  padding: 0.25rem 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.tb-btn:hover,
+.tb-btn:focus-visible {
+  background: #fff;
+  color: #000;
+  outline: none;
+}
+
+/* leave room for the existing theme toggle at the far right */
+#menu-btn {
+  margin-right: 3.1rem;
+}
+
+/* ---------- full-screen menu ---------- */
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  align-content: center;
+  padding: 5rem 1.5rem 3rem;
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.menu[hidden] {
+  display: none;
+}
+
+.menu.open {
+  opacity: 1;
+}
+
+.menu-list {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  width: 100%;
+  max-width: 640px;
+  counter-reset: m;
+}
+
+.menu-list li {
+  counter-increment: m;
+  position: relative;
+  padding-left: 2.6rem;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.menu.open .menu-list li {
+  opacity: 1;
+  transform: none;
+}
+
+.menu.open .menu-list li:nth-child(1) { transition-delay: 0.04s; }
+.menu.open .menu-list li:nth-child(2) { transition-delay: 0.08s; }
+.menu.open .menu-list li:nth-child(3) { transition-delay: 0.12s; }
+.menu.open .menu-list li:nth-child(4) { transition-delay: 0.16s; }
+.menu.open .menu-list li:nth-child(5) { transition-delay: 0.2s; }
+.menu.open .menu-list li:nth-child(6) { transition-delay: 0.24s; }
+.menu.open .menu-list li:nth-child(7) { transition-delay: 0.28s; }
+
+.menu-list li::before {
+  content: counter(m, cjk-ideographic);
+  position: absolute;
+  left: 0;
+  top: 0.55rem;
+  font-family: "Ma Shan Zheng", "STKaiti", "KaiTi", serif;
+  font-size: 1.5rem;
+  color: var(--accent);
+}
+
+.menu-list a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 1rem;
+  padding: 0.35rem 0;
+  text-decoration: none;
+  color: var(--text);
+  background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 100% / 0 2px;
+  transition: background-size 0.35s ease, color 0.2s ease;
+}
+
+.menu-list a:hover,
+.menu-list a:focus-visible {
+  background-size: 100% 2px;
+  color: var(--text);
+  outline: none;
+}
+
+.menu-label {
+  font-family: "Cormorant Garamond", "Noto Serif", Georgia, serif;
+  font-size: clamp(2rem, 7vw, 3.2rem);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.menu-note {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.menu-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.4rem;
+  margin: 2.4rem auto 0;
+  width: 100%;
+  max-width: 640px;
+  padding-left: 2.6rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.menu-foot a {
+  color: var(--text);
+}
+
+@media (max-width: 560px) {
+  .tb-clock {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spot,
+  .menu,
+  .menu-list li {
+    transition: none;
+  }
+}
+</style>
