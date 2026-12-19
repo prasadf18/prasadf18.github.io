@@ -35,7 +35,6 @@ section{position:relative;min-height:100vh;padding:96px clamp(16px,4vw,56px) 80p
 </style>
 <nav class="hud" id="hud">
   <a class="logo" href="#manga" aria-label="Ace, back to top">ACE</a>
-  <div class="realm" id="realm">Realm 1 · <b>Title page</b></div>
   <div class="right"><button class="hb" id="sndBtn" type="button" aria-pressed="false" aria-label="Toggle city pop sound">♪ Off</button><button class="hb" id="modeBtn" type="button" aria-pressed="false" aria-label="Switch between sunset and night rain">☀ Sunset</button><div class="dots"><a href="#manga" aria-label="Manga"></a><a href="#dojo" aria-label="Terminal"></a><a href="#peak" aria-label="Cultivation"></a></div></div>
 </nav>
 
@@ -440,12 +439,11 @@ const tickLoc = () => locTime.textContent = new Date().toLocaleTimeString("en-IN
 tickLoc(); setInterval(tickLoc, 1000);
 
 /* ---------- HUD: realm indicator ---------- */
-const hud = document.getElementById("hud"), realm = document.getElementById("realm");
+const hud = document.getElementById("hud");
 const secs = [...document.querySelectorAll("section")], dots = [...document.querySelectorAll(".dots a")];
 const secObs = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
   const i = secs.indexOf(e.target);
-  realm.innerHTML = e.target.dataset.realm;
   hud.classList.toggle("dark", "dark" in e.target.dataset);
   dots.forEach((d, j) => d.classList.toggle("on", j === i));
 }), {rootMargin:"-45% 0px -50% 0px"});
