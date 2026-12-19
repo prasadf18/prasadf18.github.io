@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prasad Firame</title>
-<meta name="claude:search" content="A personal portfolio site for a backend and AI engineer, styled as a Japanese city pop night: a neon sunset title page, an interactive terminal dojo, a trail map of projects, and a cultivation mountain of skill realms. Visitors type commands, click map camps, climb to a breakthrough at the summit, request an invite to a private Discord community, and leave an anonymous message on a sealed scroll. Styled like manga panels, a retro console, a topographic trekking map and an ink-wash mountain.">
+<meta name="claude:search" content="A personal portfolio site for a backend and AI engineer, styled as a Japanese city pop night: a neon sunset title page, an interactive terminal dojo, and a cultivation mountain of skill realms. Visitors type commands, click map camps, climb to a breakthrough at the summit, request an invite to a private Discord community, and leave an anonymous message on a sealed scroll. Styled like manga panels, a retro console, a topographic trekking map and an ink-wash mountain.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Share+Tech+Mono&family=Yuji+Syuku&display=swap" rel="stylesheet">
@@ -36,7 +36,7 @@ section{position:relative;min-height:100vh;padding:96px clamp(16px,4vw,56px) 80p
 <nav class="hud" id="hud">
   <a class="logo" href="#manga">PF</a>
   <div class="realm" id="realm">Realm 1 · <b>Title page</b></div>
-  <div class="dots"><a href="#manga" aria-label="Manga"></a><a href="#dojo" aria-label="Terminal"></a><a href="#trail" aria-label="Trail map"></a><a href="#peak" aria-label="Cultivation"></a></div>
+  <div class="dots"><a href="#manga" aria-label="Manga"></a><a href="#dojo" aria-label="Terminal"></a><a href="#peak" aria-label="Cultivation"></a></div>
 </nav>
 
 <!-- ============ 1. MANGA ============ -->
@@ -161,47 +161,6 @@ section{position:relative;min-height:100vh;padding:96px clamp(16px,4vw,56px) 80p
   </div>
 </section>
 
-<!-- ============ 3. TRAIL MAP ============ -->
-<style is:global>
-#trail{background:linear-gradient(#1a0b3a,#2a1250);color:#fff;font-family:"Zen Kaku Gothic New",sans-serif;overflow:hidden}
-.tm{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px}
-.tm h2{grid-column:1/-1;font:clamp(30px,4.4vw,52px)/1.05 "Bungee","Zen Kaku Gothic New";margin:0;color:#fff;text-shadow:3px 3px 0 var(--pink)}
-.tm h2 small{display:block;font:700 14px "Zen Kaku Gothic New";letter-spacing:.2em;color:var(--cyan);text-shadow:none;margin-bottom:8px}
-.map{position:relative;border:2px solid var(--cyan);background:#14082e;box-shadow:8px 8px 0 var(--pink);aspect-ratio:16/10}
-.map svg{position:absolute;inset:0;width:100%;height:100%}
-.camp{cursor:pointer}
-.camp circle{transition:.2s}
-.camp:hover circle.o,.camp.on circle.o{r:17}
-.camp text{font:700 14px "Zen Kaku Gothic New";fill:#fff}
-.map .compass{position:absolute;inset:auto 14px 14px auto;width:74px;height:74px}
-.note{background:#1d0a3a;border:2px solid var(--pink);padding:20px;position:relative;box-shadow:6px 6px 0 var(--cyan);transform:rotate(1deg);align-self:start}
-.note:before{content:"";position:absolute;top:-12px;left:40%;width:70px;height:22px;background:#ffd84acc;transform:rotate(-4deg)}
-.note h3{margin:0 0 6px;font:18px/1.2 "Bungee","Zen Kaku Gothic New";color:var(--y)}
-.note p{margin:0 0 10px;font-size:16px;line-height:1.6;color:#e9dcff}
-.note a{display:inline-block;font-weight:700;color:var(--cyan);border-bottom:2px dashed var(--pink);text-decoration:none}
-.note .tag{display:inline-block;font-size:13px;border:1.5px solid var(--cyan);color:var(--cyan);padding:0 10px;margin:0 6px 6px 0}
-.legend{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px}
-.legend button{font:700 15px "Zen Kaku Gothic New";background:transparent;color:var(--cyan);border:2px solid var(--cyan);padding:6px 16px;cursor:pointer;min-height:44px}
-.legend button.on,.legend button:hover{background:var(--cyan);color:#14082e}
-@media(max-width:860px){.tm{grid-template-columns:1fr}.map{aspect-ratio:4/5}}
-</style>
-<section id="trail" data-realm="Realm 3 · <b>Trail map</b>">
-  <div class="tm">
-    <h2><small>field map, drawn by hand, not to scale</small>The Trail So Far</h2>
-    <div class="map" id="map">
-      <svg id="topo" viewBox="0 0 1000 625" preserveAspectRatio="none" aria-hidden="true"></svg>
-      <svg id="route" viewBox="0 0 1000 625" role="img" aria-label="Trail map with project camps"></svg>
-      <svg class="compass" id="compass" viewBox="-40 -40 80 80" aria-hidden="true">
-        <circle r="36" fill="#1a0b3a" stroke="#7ff0ff" stroke-width="2"/><circle r="30" fill="none" stroke="#7ff0ff" stroke-dasharray="2 4"/>
-        <g id="needle"><path d="M0-28L7 0L0 28L-7 0Z" fill="#7ff0ff"/><path d="M0-28L7 0L-7 0Z" fill="#ff4f9a"/></g>
-        <text y="-31" text-anchor="middle" font-size="9" font-family="Zen Kaku Gothic New" fill="#7ff0ff" dy="-1">N</text>
-      </svg>
-    </div>
-    <div class="note" id="note"></div>
-    <div class="legend" id="legend"></div>
-  </div>
-</section>
-
 <!-- ============ 4. CULTIVATION PEAK ============ -->
 <style is:global>
 #peak{background:linear-gradient(#14082e 0%,#2a1250 40%,#7a2a7c 78%,#ff7a6a 100%);color:#fff;overflow:hidden;padding-bottom:0}
@@ -235,7 +194,7 @@ section{position:relative;min-height:100vh;padding:96px clamp(16px,4vw,56px) 80p
 .mail{margin-top:18px;color:#ffe9f4;font-size:15px}
 @media(max-width:700px){.pk{grid-template-columns:1fr}.brush{position:static;writing-mode:horizontal-tb;font-size:72px}}
 </style>
-<section id="peak" data-realm="Realm 4 · <b>Cultivation</b>" data-dark>
+<section id="peak" data-realm="Realm 3 · <b>Cultivation</b>" data-dark>
   <svg class="mtn" id="m1" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true"><path fill="#4a1a6e" d="M0 420V250L120 170 230 230 380 90 520 210 640 140 800 260 950 120 1080 200 1230 80 1440 220V420Z"/></svg>
   <svg class="mtn" id="m2" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><path fill="#1a0b3a" d="M0 300V200L160 120 300 190 470 60 610 170 760 110 930 200 1090 90 1260 170 1440 110V300Z"/></svg>
   <div class="pk">
@@ -249,20 +208,17 @@ section{position:relative;min-height:100vh;padding:96px clamp(16px,4vw,56px) 80p
   <!-- ===== inner sect (discord) ===== -->
   <style is:global>
 .sect{position:relative;z-index:2;max-width:1000px;margin:100px auto 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0;overflow:hidden;border:2px solid var(--cyan);box-shadow:10px 10px 0 var(--pink)}
-.gate{position:relative;min-height:380px;background:radial-gradient(circle at 50% 70%,#ff4f9a55,transparent 60%),linear-gradient(#2a1250,#14082e);display:grid;place-items:center;perspective:700px;overflow:hidden}
-.gate .glow{position:absolute;width:150px;height:230px;bottom:40px;background:radial-gradient(ellipse at 50% 60%,#ffd1ec,#ff4f9a 40%,transparent 70%);filter:blur(6px);opacity:.7;animation:hum 3s ease-in-out infinite}
-@keyframes hum{50%{opacity:1;transform:scale(1.06)}}
-.doors{position:absolute;bottom:40px;width:150px;height:210px;display:flex}
-.door{flex:1;background:linear-gradient(90deg,#4a1240,#8a1f60 50%,#4a1240);border:3px solid var(--cyan);transition:transform 1.2s cubic-bezier(.6,0,.2,1);position:relative}
-.door:after{content:"";position:absolute;top:50%;width:10px;height:10px;border-radius:50%;background:var(--y);box-shadow:0 0 8px var(--y)}
-.door.l{transform-origin:left}.door.l:after{right:8px}
-.door.r{transform-origin:right}.door.r:after{left:8px}
-.sect.open .door.l{transform:rotateY(-105deg)}.sect.open .door.r{transform:rotateY(105deg)}
-.plaque{position:absolute;top:26px;left:50%;transform:translateX(-50%);background:#14082e;border:2px solid var(--cyan);color:var(--cyan);font:30px/1 "Yuji Syuku","Zen Kaku Gothic New";padding:8px 18px;white-space:nowrap}
-.lanterns{position:absolute;inset:0;pointer-events:none}
-.lanterns i{position:absolute;width:16px;height:22px;border-radius:8px;background:radial-gradient(#ffe08a,#ff4f9a);box-shadow:0 0 18px #ff4f9a;animation:sway 3s ease-in-out infinite}
-.lanterns i:nth-child(1){left:14%;top:30%}.lanterns i:nth-child(2){right:14%;top:34%;animation-delay:1.2s}
-@keyframes sway{50%{transform:translateY(6px) rotate(6deg)}}
+.gate{position:relative;min-height:340px;background:linear-gradient(#2a1250,#14082e);padding:28px;display:flex;flex-direction:column;gap:14px;color:#fff}
+.mh{display:flex;align-items:baseline;gap:12px;font:700 13px "Zen Kaku Gothic New";letter-spacing:.2em;text-transform:uppercase;color:var(--cyan)}
+.mk{font:44px/1 "Yuji Syuku","Zen Kaku Gothic New";color:var(--pink);text-shadow:2px 2px 0 var(--cyan);letter-spacing:0}
+.mp{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.mp li{display:grid;grid-template-columns:72px 1fr auto;align-items:center;gap:10px;padding:8px 12px;border:2px solid #ff4f9a55;background:#ffffff0a}
+.mp li.now{border-color:var(--y);box-shadow:4px 4px 0 var(--y)}
+.mp b{font:22px/1 "Yuji Syuku","Zen Kaku Gothic New";color:var(--y)}
+.mp span{font-weight:700}
+.mp em{font:12px "Share Tech Mono",monospace;font-style:normal;color:var(--cyan)}
+.mq{margin:4px 0 0;color:#e6d6ff;font-style:italic;font-size:14px}
+.mgo{margin-top:auto;align-self:flex-start;font-weight:700;color:var(--cyan);border-bottom:2px dashed var(--pink);text-decoration:none}
 .sform{background:#fff1fa;color:#1d0a3a;padding:clamp(22px,4vw,38px)}
 .sform h2{font:clamp(20px,2.6vw,30px)/1.15 "Bungee","Zen Kaku Gothic New";margin:0 0 8px;color:#1d0a3a}
 .sform h2 span{color:#ff2f86}
@@ -279,14 +235,20 @@ section{position:relative;min-height:100vh;padding:96px clamp(16px,4vw,56px) 80p
 .knock:focus-visible{outline:3px solid #7ff0ff;outline-offset:3px}
 .smsg{min-height:22px;margin-top:10px;font:14px "Zen Kaku Gothic New";color:#b3150a}
 .smsg.ok{color:#1e7a52;font-weight:700}
-@media(max-width:760px){.sect{grid-template-columns:1fr}.gate{min-height:340px}}
+@media(max-width:760px){.sect{grid-template-columns:1fr}.gate{min-height:0}}
 </style>
   <div class="sect" id="sect">
-    <div class="gate" aria-hidden="true">
-      <div class="lanterns"><i></i><i></i></div>
-      <div class="plaque">内门 · Inner Sect</div>
-      <div class="glow"></div>
-      <div class="doors"><div class="door l"></div><div class="door r"></div></div>
+        <div class="gate">
+      <div class="mh"><span class="mk" lang="zh">武林</span><span>my path, so far</span></div>
+      <ol class="mp">
+        <li><b lang="zh">三流</b><span>Third-rate</span><em>2023</em></li>
+        <li><b lang="zh">二流</b><span>Second-rate</span><em>2024</em></li>
+        <li><b lang="zh">一流</b><span>First-rate</span><em>2025</em></li>
+        <li class="now"><b lang="zh">絕頂</b><span>Peak</span><em>2026 · here</em></li>
+        <li><b lang="zh">超絕頂</b><span>Transcendent</span><em>2027</em></li>
+      </ol>
+      <p class="mq">Shadows die twice. So does every old version of me.</p>
+      <a class="mgo" href="https://prasadf18.github.io/murim/">Read the full path →</a>
     </div>
     <form class="sform" id="sectForm" novalidate>
       <h2>Ping me to join my <span>Discord</span></h2>
@@ -473,49 +435,6 @@ function spark() {
 }
 spark(); setInterval(spark, 900);
 
-/* ---------- TRAIL MAP ---------- */
-const topo = document.getElementById("topo"), route = document.getElementById("route");
-(function contours() {
-  const hills = [[200,150,1],[520,250,1.2],[860,140,.9],[740,470,1],[260,480,.8]];
-  let h = "";
-  hills.forEach(([cx, cy, s]) => {
-    for (let r = 1; r <= 8; r++) {
-      const R = r * 26 * s, pts = [];
-      for (let a = 0; a <= 36; a++) {
-        const t = a / 36 * Math.PI * 2, w = 1 + .18 * Math.sin(t * 3 + cx) + .1 * Math.cos(t * 5 + cy);
-        pts.push([(cx + Math.cos(t) * R * w * 1.3).toFixed(1), (cy + Math.sin(t) * R * w * .8).toFixed(1)]);
-      }
-      h += `<path d="M${pts.map(p => p.join(" ")).join("L")}Z" fill="none" stroke="#b46bff" stroke-width="${r === 1 ? 1.6 : 1}" opacity="${.55 - r * .04}"/>`;
-    }
-  });
-  h += `<path d="M0 560Q200 520 360 590T720 560T1000 600" fill="none" stroke="#7ff0ff" stroke-width="5" opacity=".6"/>`;
-  [[90,80],[140,110],[640,560],[960,300],[420,120],[60,330]].forEach(([x, y]) => h += `<path d="M${x} ${y}l9-20 9 20z M${x + 14} ${y + 4}l7-16 7 16z" fill="#ffd84a" opacity=".75"/>`);
-  topo.innerHTML = h;
-})();
-const start = {x:90, y:560, name:"Pune basecamp"};
-const pts = [start, ...P];
-let d = `M${start.x} ${start.y}`;
-for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], b = pts[i]; d += ` Q${(a.x + b.x) / 2 + (i % 2 ? -60 : 60)} ${(a.y + b.y) / 2 + (i % 2 ? 60 : -60)} ${b.x} ${b.y}`; }
-route.innerHTML = `<path id="tpath" d="${d}" fill="none" stroke="#ff4f9a" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12"/>
- <g><rect x="${start.x - 16}" y="${start.y - 14}" width="32" height="20" fill="#7ff0ff"/><path d="M${start.x - 20} ${start.y - 14}L${start.x} ${start.y - 32}L${start.x + 20} ${start.y - 14}Z" fill="#ff4f9a"/>
- <text x="${start.x + 26}" y="${start.y + 4}" font-family="Zen Kaku Gothic New" font-weight="700" font-size="16" fill="#7ff0ff">${start.name}</text></g>` +
- P.map((p, i) => `<g class="camp" data-i="${i}" tabindex="0" role="button" aria-label="${esc(p.name)}">
-   <circle class="o" cx="${p.x}" cy="${p.y}" r="13" fill="#1a0b3a" stroke="#7ff0ff" stroke-width="3"/>
-   <path d="M${p.x - 7} ${p.y + 5}L${p.x} ${p.y - 7}L${p.x + 7} ${p.y + 5}Z" fill="#ff4f9a"/>
-   <text x="${p.x}" y="${p.y - 22}" text-anchor="middle">${esc(p.name)}</text></g>`).join("");
-const tpath = document.getElementById("tpath"), note = document.getElementById("note"), legend = document.getElementById("legend");
-legend.innerHTML = P.map((p, i) => `<button type="button" data-i="${i}">Camp ${i + 1} · ${esc(p.name)}</button>`).join("");
-function pick(i) {
-  const p = P[i];
-  note.innerHTML = `<h3>Camp ${i + 1}: ${esc(p.name)}</h3><p>${esc(p.text)}</p><div>${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div><a href="${p.url}">Hike to it →</a>`;
-  document.querySelectorAll(".camp").forEach(c => c.classList.toggle("on", +c.dataset.i === i));
-  legend.querySelectorAll("button").forEach(b => b.classList.toggle("on", +b.dataset.i === i));
-}
-route.addEventListener("click", e => { const c = e.target.closest(".camp"); if (c) pick(+c.dataset.i); });
-route.addEventListener("keydown", e => { const c = e.target.closest(".camp"); if (c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pick(+c.dataset.i); } });
-legend.addEventListener("click", e => { const b = e.target.closest("button"); if (b) pick(+b.dataset.i); });
-pick(0);
-
 /* ---------- CULTIVATION ---------- */
 const R = [
   {g:"練氣", n:"Qi Gathering", e:"first steps", t:"Learned to code, broke things, learned why they broke.", q:100},
@@ -529,16 +448,11 @@ document.querySelectorAll(".st").forEach(s => stObs.observe(s));
 const sumObs = new IntersectionObserver(es => { if (es[0].isIntersecting) document.getElementById("summit").classList.add("go"); }, {threshold:.4});
 sumObs.observe(document.getElementById("summit"));
 
-/* scroll-driven: trail draws, compass turns, mountains parallax */
-const peak = document.getElementById("peak"), m1 = document.getElementById("m1"), m2 = document.getElementById("m2"), needle = document.getElementById("needle");
-const trail = document.getElementById("trail");
+/* scroll-driven: mountains parallax */
+const peak = document.getElementById("peak"), m1 = document.getElementById("m1"), m2 = document.getElementById("m2");
 let ticking = false;
 function onScroll() {
   ticking = false;
-  const vh = innerHeight, tr = trail.getBoundingClientRect();
-  const k = Math.min(1, Math.max(0, (vh - tr.top) / (tr.height + vh * .2)));
-  tpath.style.opacity = .25 + k * .75;
-  needle.setAttribute("transform", `rotate(${(scrollY * .25) % 360})`);
   const pr = peak.getBoundingClientRect(), f = Math.max(0, -pr.top);
   m1.style.transform = `translateY(${-f * .08}px)`; m2.style.transform = `translateY(${-f * .02}px)`;
 }
