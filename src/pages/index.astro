@@ -34,20 +34,20 @@ section{position:relative;min-height:100vh;padding:96px clamp(16px,4vw,56px) 80p
 @media(max-width:560px){.realm{display:none}}
 </style>
 <nav class="hud" id="hud">
-  <a class="logo" href="#manga">PF</a>
+  <a class="logo" href="#manga" aria-label="Ace, back to top">ACE</a>
   <div class="realm" id="realm">Realm 1 · <b>Title page</b></div>
-  <div class="dots"><a href="#manga" aria-label="Manga"></a><a href="#dojo" aria-label="Terminal"></a><a href="#peak" aria-label="Cultivation"></a></div>
+  <div class="right"><button class="hb" id="sndBtn" type="button" aria-pressed="false" aria-label="Toggle city pop sound">♪ Off</button><button class="hb" id="modeBtn" type="button" aria-pressed="false" aria-label="Switch between sunset and night rain">☀ Sunset</button><div class="dots"><a href="#manga" aria-label="Manga"></a><a href="#dojo" aria-label="Terminal"></a><a href="#peak" aria-label="Cultivation"></a></div></div>
 </nav>
 
 <!-- ============ 1. MANGA ============ -->
 <style is:global>
 #manga{background:linear-gradient(#14082e 0%,#2a1250 38%,#8a2a82 72%,#ff4f9a 100%);padding:80px clamp(16px,4vw,56px) 500px;overflow:hidden}
-#manga:before{content:"";position:absolute;left:50%;bottom:180px;width:min(400px,74vw);aspect-ratio:1;border-radius:50%;background:linear-gradient(#ffd84a,#ff4f9a 75%);
+#manga:before{content:"";position:absolute;left:50%;bottom:calc(180px - var(--sd,0px));width:min(400px,74vw);aspect-ratio:1;border-radius:50%;background:linear-gradient(#ffd84a,#ff4f9a 75%);
  -webkit-mask:linear-gradient(#000 0 50%,transparent 50% 55%,#000 55% 62%,transparent 62% 68%,#000 68% 76%,transparent 76% 83%,#000 83% 92%,transparent 92%);
  mask:linear-gradient(#000 0 50%,transparent 50% 55%,#000 55% 62%,transparent 62% 68%,#000 68% 76%,transparent 76% 83%,#000 83% 92%,transparent 92%);
  animation:sunbob 6s ease-in-out infinite;pointer-events:none}
 @keyframes sunbob{0%,100%{transform:translateX(-50%)}50%{transform:translate(-50%,10px)}}
-#manga:after{content:"";position:absolute;left:-50%;right:-50%;bottom:-220px;height:400px;background:linear-gradient(#ff4f9acc 2px,transparent 2px) 0 0/100% 44px,linear-gradient(90deg,#ff4f9acc 2px,transparent 2px) 0 0/80px 100%,#14082e;transform:perspective(280px) rotateX(62deg);transform-origin:50% 0;animation:grid 1.6s linear infinite;pointer-events:none}
+#manga:after{content:"";position:absolute;left:-50%;right:-50%;bottom:-220px;height:400px;background:linear-gradient(#ff4f9acc 2px,transparent 2px) 0 0/100% 44px,linear-gradient(90deg,#ff4f9acc 2px,transparent 2px) 0 0/80px 100%,#14082e;transform:perspective(280px) rotateX(62deg);transform-origin:50% 0;animation:grid var(--gs,1.6s) linear infinite;pointer-events:none}
 @keyframes grid{to{background-position:0 44px,0 0}}
 .loc{display:flex;align-items:center;gap:14px;margin-top:14px;background:rgba(20,8,46,.8);color:#fff;border:2px solid var(--cyan);box-shadow:4px 4px 0 var(--pink);padding:10px 16px 10px 12px;width:max-content;max-width:100%}
 .radar{position:relative;width:40px;height:40px;flex:none;border-radius:50%;background:radial-gradient(circle,#7ff0ff22 0 40%,transparent 41%),conic-gradient(from 0deg,#7ff0ff88,transparent 25%);animation:sweep 2.4s linear infinite;border:1.5px solid #7ff0ff88}
@@ -112,6 +112,7 @@ section{position:relative;min-height:100vh;padding:96px clamp(16px,4vw,56px) 80p
       <span style="position:relative;opacity:.75">Outdoor enthusiast · anime &amp; manga fan · murim most of all</span>
     </div>
   </div>
+  <div class="train" aria-hidden="true"></div>
   <a class="next" href="#dojo">Turn the page → enter the dojo</a>
 </section>
 
@@ -215,6 +216,12 @@ section{position:relative;min-height:100vh;padding:96px clamp(16px,4vw,56px) 80p
 .sect.open .dl,.sect.open .dr{transform:scaleX(.1)}
 .lan{transform-box:fill-box;transform-origin:50% 0;animation:sway 3s ease-in-out infinite}
 .lan.l2{animation-delay:1.2s}
+.lan ellipse{animation:lglow 2.4s ease-in-out infinite;filter:drop-shadow(0 0 5px #ff4f9a)}
+@keyframes lglow{50%{filter:drop-shadow(0 0 14px #ffb3d9)}}
+.gate:after{content:"";position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;animation:bolt 11s infinite}
+@keyframes bolt{0%,92%,100%{opacity:0}93%{opacity:.55}94%{opacity:0}95.5%{opacity:.35}97%{opacity:0}}
+.ff{position:absolute;width:4px;height:4px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 8px #ffd84a;opacity:0;animation:ff 7s ease-in-out infinite}
+@keyframes ff{0%,100%{opacity:0;transform:translate(0,0)}30%{opacity:1}60%{opacity:.9;transform:translate(24px,-30px)}85%{opacity:0;transform:translate(-14px,-52px)}}
 @keyframes sway{50%{transform:rotate(6deg)}}
 .mist{animation:mist 9s ease-in-out infinite}.mist.m2{animation-delay:3s}
 @keyframes mist{50%{transform:translateX(24px)}}
@@ -365,6 +372,47 @@ section{position:relative;min-height:100vh;padding:96px clamp(16px,4vw,56px) 80p
     <div class="mail">pfirame18@gmail.com · <a href="mailto:pfirame18@gmail.com" style="color:#ffd84a">send a scroll</a></div>
   </div>
 </section>
+
+<style is:global>
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45}
+#nightveil{position:fixed;inset:0;background:#0a1030;mix-blend-mode:multiply;opacity:0;pointer-events:none;z-index:40}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:41}
+#stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 4px #fff;opacity:0;transition:opacity 1.2s}
+#stars i.on{opacity:.9;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.3}}
+#wipe{position:fixed;inset:0;z-index:60;pointer-events:none;background:linear-gradient(90deg,#ff4f9a 0 60%,#7ff0ff 60% 100%);transform:scaleX(0);transform-origin:left}
+#wipe.go{animation:wipe .7s cubic-bezier(.7,0,.3,1)}
+@keyframes wipe{0%{transform:scaleX(0);transform-origin:left}45%{transform:scaleX(1);transform-origin:left}55%{transform:scaleX(1);transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
+.glitch{animation:glitch .6s steps(2)}
+@keyframes glitch{0%{transform:none}20%{transform:translate(-5px,2px);text-shadow:4px 0 #7ff0ff,-4px 0 #ff4f9a}40%{transform:translate(5px,-2px)}60%{transform:translate(-3px,0);text-shadow:-4px 0 #7ff0ff,4px 0 #ff4f9a}100%{transform:none}}
+.ticker{position:fixed;right:8px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font:14px/1 "Yuji Syuku","Zen Kaku Gothic New";letter-spacing:.5em;color:#ffffff66;pointer-events:none;z-index:30;white-space:nowrap}
+@media(max-width:760px){.ticker{display:none}}
+.boot{display:none;position:fixed;inset:0;z-index:100;background:#0a0418;color:#7ff0ff;font:15px/1.8 "Share Tech Mono",monospace;padding:14vh 8vw;transition:opacity .6s;cursor:pointer}
+.boot.on{display:block}.boot.out{opacity:0}
+.boot:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(#0000 0 2px,#7ff0ff0a 2px 4px)}
+.boot b{color:#ff4f9a}.boot em{color:#ffd84a;font-style:normal}
+.right{display:flex;align-items:center;gap:10px}
+.hb{font:700 12px "Zen Kaku Gothic New";background:rgba(20,8,46,.85);color:#fff;border:2px solid var(--cyan);padding:5px 10px;cursor:pointer;min-height:32px;backdrop-filter:blur(6px)}
+.hb:hover,.hb[aria-pressed=true]{background:var(--cyan);color:#14082e}
+@media(max-width:560px){.hb{padding:5px 7px}}
+.train{position:absolute;left:0;bottom:180px;width:460px;height:16px;z-index:1;pointer-events:none;background:#1a0b3a;border-radius:8px 18px 3px 3px;box-shadow:0 0 14px #7ff0ff55;transform:translateX(-500px);animation:train 18s linear infinite}
+.train:before{content:"";position:absolute;left:14px;right:36px;top:4px;height:5px;background:repeating-linear-gradient(90deg,#ffd84a 0 14px,transparent 14px 22px)}
+.train:after{content:"";position:absolute;right:0;bottom:3px;width:28px;height:6px;background:var(--pink);border-radius:0 8px 0 0}
+@keyframes train{to{transform:translateX(110vw)}}
+body.rain{--pink:#4aa3ff;--red:#4aa3ff;--y:#7ff0ff}
+body.rain #manga{background:linear-gradient(#03050f 0%,#0a1633 45%,#123a5a 80%,#1c6a8a 100%)}
+body.rain #manga:before{background:linear-gradient(#9fe8ff,#3a7bff 75%)}
+body.rain #manga:after{background:linear-gradient(#4aa3ffcc 2px,transparent 2px) 0 0/100% 44px,linear-gradient(90deg,#4aa3ffcc 2px,transparent 2px) 0 0/80px 100%,#04081a}
+body.rain .pn.b{background:linear-gradient(135deg,#1c6a8a,#0a1633)}
+body.rain #dojo{background:linear-gradient(#03050f,#0a1633)}
+body.rain #peak{background:linear-gradient(#03050f 0%,#0a1633 40%,#123a5a 78%,#1c6a8a 100%)}
+</style>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="nightveil" aria-hidden="true"></div>
+<div id="stars" aria-hidden="true"></div>
+<div id="wipe" aria-hidden="true"></div>
+<div class="ticker" aria-hidden="true">武林 · 突破 · 夜 · 開発 · 夢 · 道</div>
+<div class="boot" id="boot" aria-hidden="true"><div id="bootTxt"></div></div>
 
 <script is:inline>
 {
@@ -538,6 +586,151 @@ document.getElementById("anonAgain").addEventListener("click", () => {
   form.reset(); cnt.textContent = "0 / 600"; stamp.classList.remove("on"); form.classList.remove("rolled");
   form.style.display = ""; done.classList.remove("on"); ta.focus();
 });
+}
+</script>
+
+
+<script is:inline>
+{
+const $ = id => document.getElementById(id);
+const body = document.body, reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+/* ---------- mode: sunset / night rain ---------- */
+const modeBtn = $("modeBtn");
+function setMode(m) {
+  const rain = m === "rain";
+  body.classList.toggle("rain", rain);
+  modeBtn.textContent = rain ? "☔ Night rain" : "☀ Sunset";
+  modeBtn.setAttribute("aria-pressed", rain);
+  try { localStorage.setItem("pf-mode", m); } catch (e) {}
+}
+modeBtn.addEventListener("click", () => setMode(body.classList.contains("rain") ? "sun" : "rain"));
+try { if (localStorage.getItem("pf-mode") === "rain") setMode("rain"); } catch (e) {}
+
+/* ---------- sound: tiny city pop synth, off by default ---------- */
+const sndBtn = $("sndBtn");
+let ac = null, master = null, timer = 0, beat = 0, on = false;
+const CH = [[174.61,220,261.63,329.63],[164.81,196,246.94,293.66],[146.83,174.61,220,261.63],[196,246.94,293.66,349.23]];
+function tone(f, t, d, type, g) {
+  const o = ac.createOscillator(), v = ac.createGain();
+  o.type = type; o.frequency.value = f;
+  v.gain.setValueAtTime(0.0001, t); v.gain.exponentialRampToValueAtTime(g, t + .04); v.gain.exponentialRampToValueAtTime(0.0001, t + d);
+  o.connect(v); v.connect(master); o.start(t); o.stop(t + d + .05);
+}
+function tick() {
+  const t = ac.currentTime + .05, ch = CH[(beat >> 3) % 4];
+  if (beat % 8 === 0) ch.forEach(f => tone(f, t, 4.2, "triangle", .05));
+  tone(ch[(beat * 3) % 4] * 2, t, .45, "sine", .07);
+  if (beat % 4 === 0) tone(ch[0] / 2, t, .6, "sine", .11);
+  beat++;
+}
+sndBtn.addEventListener("click", async () => {
+  if (!ac) {
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    ac = new AC(); master = ac.createGain(); master.gain.value = .9;
+    const lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1400;
+    master.connect(lp); lp.connect(ac.destination);
+  }
+  on = !on;
+  if (on) { await ac.resume(); timer = setInterval(tick, 500); tick(); } else { clearInterval(timer); ac.suspend(); }
+  sndBtn.textContent = on ? "♪ On" : "♪ Off"; sndBtn.setAttribute("aria-pressed", on);
+});
+
+/* ---------- boot-up intro (once per session) ---------- */
+const boot = $("boot"), bt = $("bootTxt");
+let bootDone = true;
+try { bootDone = reduce || sessionStorage.getItem("pf-boot") === "1"; } catch (e) {}
+if (!bootDone) {
+  const L = ["<b>PRASAD-OS</b> 起動中 …", "[ ok ] loading backend.ko ai.ko murim.ko", "[ ok ] warming up the sunset", "[ ok ] 夜モード · night mode ready", "", "<em>ようこそ · welcome</em>"];
+  boot.classList.add("on"); boot.setAttribute("aria-hidden", "false");
+  let i = 0, stop = 0;
+  const end = () => { clearInterval(stop); try { sessionStorage.setItem("pf-boot", "1"); } catch (e) {} boot.classList.add("out"); setTimeout(() => boot.remove(), 700); };
+  stop = setInterval(() => { if (i < L.length) { bt.innerHTML += L[i++] + "<br>"; } else { clearInterval(stop); setTimeout(end, 500); } }, 280);
+  boot.addEventListener("click", end); addEventListener("keydown", end, {once:true});
+}
+
+/* ---------- gate fireflies ---------- */
+const gate = document.querySelector(".gate");
+for (let i = 0; i < 14; i++) {
+  const f = document.createElement("i"); f.className = "ff";
+  f.style.cssText = `left:${Math.random() * 96}%;top:${35 + Math.random() * 60}%;animation-delay:${(Math.random() * 7).toFixed(2)}s;animation-duration:${(5 + Math.random() * 4).toFixed(1)}s`;
+  gate.appendChild(f);
+}
+
+/* ---------- stars, night veil, sinking sun, grid speed ---------- */
+const stars = [], starBox = $("stars");
+for (let i = 0; i < 70; i++) {
+  const s = document.createElement("i"); s.style.left = Math.random() * 100 + "%"; s.style.top = Math.random() * 100 + "%";
+  s.style.animationDelay = (Math.random() * 3).toFixed(2) + "s"; starBox.appendChild(s); stars.push(s);
+}
+const veil = $("nightveil"), manga = $("manga");
+let lastY = scrollY, lastT = performance.now(), gsT = 0;
+function onS() {
+  const max = document.documentElement.scrollHeight - innerHeight, p = max > 0 ? scrollY / max : 0;
+  veil.style.opacity = (p * .55).toFixed(3);
+  const n = Math.floor(p * stars.length * 1.3);
+  stars.forEach((s, i) => s.classList.toggle("on", i < n));
+  manga.style.setProperty("--sd", Math.min(160, scrollY * .28).toFixed(1) + "px");
+  const now = performance.now(), v = Math.abs(scrollY - lastY) / Math.max(16, now - lastT) * 16;
+  lastY = scrollY; lastT = now;
+  manga.style.setProperty("--gs", Math.max(.3, 1.6 - v * .06).toFixed(2) + "s");
+  clearTimeout(gsT); gsT = setTimeout(() => manga.style.setProperty("--gs", "1.6s"), 180);
+}
+addEventListener("scroll", onS, {passive:true}); onS();
+
+/* ---------- section change: ink wipe + glitch ---------- */
+const wipe = $("wipe"); let seen = false, cur = null;
+const so = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting || cur === e.target) return;
+  const first = cur === null; cur = e.target;
+  if (first || reduce) return;
+  wipe.classList.remove("go"); void wipe.offsetWidth; wipe.classList.add("go");
+  const h = e.target.querySelector("h2"); if (h) { h.classList.remove("glitch"); void h.offsetWidth; h.classList.add("glitch"); }
+}), {rootMargin:"-45% 0px -50% 0px"});
+document.querySelectorAll("section").forEach(x => so.observe(x));
+
+/* ---------- canvas: cursor trail, click sparks, sakura, rain ---------- */
+const cv = $("fx"), cx = cv.getContext("2d");
+if (reduce) { cv.style.display = "none"; } else {
+  let W, H;
+  const size = () => { const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); };
+  size(); addEventListener("resize", size);
+  const trail = [], petals = [], drops = [];
+  const np = init => ({x:Math.random() * W, y:init ? Math.random() * H : -20, r:4 + Math.random() * 5, vy:.6 + Math.random() * .9, sw:Math.random() * 6, a:Math.random() * 6.28, va:(Math.random() - .5) * .05});
+  for (let i = 0; i < 22; i++) petals.push(np(true));
+  for (let i = 0; i < 140; i++) drops.push({x:Math.random() * W, y:Math.random() * H, l:10 + Math.random() * 14, v:16 + Math.random() * 12});
+  const col = () => Math.random() < .5 ? "#ff4f9a" : "#7ff0ff";
+  addEventListener("pointermove", e => {
+    if (e.pointerType !== "mouse") return;
+    for (let i = 0; i < 2; i++) trail.push({x:e.clientX, y:e.clientY, vx:(Math.random() - .5) * 1.4, vy:(Math.random() - .5) * 1.4, l:1, c:col(), s:3 + Math.random() * 3});
+  }, {passive:true});
+  addEventListener("pointerdown", e => {
+    for (let i = 0; i < 18; i++) { const a = Math.random() * 6.28, v = 2 + Math.random() * 4; trail.push({x:e.clientX, y:e.clientY, vx:Math.cos(a) * v, vy:Math.sin(a) * v, l:1, c:col(), s:3 + Math.random() * 3}); }
+  });
+  (function frame() {
+    requestAnimationFrame(frame);
+    if (document.hidden) return;
+    cx.clearRect(0, 0, W, H);
+    if (body.classList.contains("rain")) {
+      cx.strokeStyle = "rgba(127,240,255,.45)"; cx.lineWidth = 1; cx.beginPath();
+      drops.forEach(d => { cx.moveTo(d.x, d.y); cx.lineTo(d.x - d.l * .2, d.y + d.l); d.y += d.v; d.x -= d.v * .2; if (d.y > H || d.x < -10) { d.y = -20; d.x = Math.random() * (W + 100); } });
+      cx.stroke();
+    } else if (scrollY < manga.offsetHeight - 100) {
+      cx.fillStyle = "rgba(255,179,209,.85)";
+      petals.forEach(p => {
+        p.y += p.vy; p.a += p.va; p.x += Math.sin(p.a + p.sw) * .8;
+        if (p.y > H + 20) Object.assign(p, np(false));
+        cx.save(); cx.translate(p.x, p.y); cx.rotate(p.a); cx.beginPath(); cx.ellipse(0, 0, p.r, p.r * .55, 0, 0, 6.28); cx.fill(); cx.restore();
+      });
+    }
+    for (let i = trail.length - 1; i >= 0; i--) {
+      const t = trail[i]; t.x += t.vx; t.y += t.vy; t.l -= .03;
+      if (t.l <= 0) { trail.splice(i, 1); continue; }
+      cx.globalAlpha = t.l; cx.fillStyle = t.c; cx.fillRect(t.x, t.y, t.s, t.s);
+    }
+    cx.globalAlpha = 1;
+  })();
+}
 }
 </script>
 
