@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prasad Firame</title>
-<meta name="claude:search" content="A personal portfolio site for a backend and AI engineer, styled as a Japanese city pop night: a neon sunset title page, an interactive terminal dojo, and a cultivation mountain of skill realms. Visitors type commands, click map camps, climb to a breakthrough at the summit, request an invite to a private Discord community, and leave an anonymous message on a sealed scroll. Styled like manga panels, a retro console, a topographic trekking map and an ink-wash mountain.">
+<meta name="claude:search" content="A personal portfolio site for a backend and AI engineer, styled as a city pop night with Sanskrit text: a neon sunset title page, an interactive terminal dojo, and a cultivation mountain of skill realms. Visitors type commands, click map camps, climb to a breakthrough at the summit, request an invite to a private Discord community, and leave an anonymous message on a sealed scroll. Styled like manga panels, a retro console, a topographic trekking map and an ink-wash mountain.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Share+Tech+Mono&family=Yuji+Syuku&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Hind:wght@400;500;700&family=Share+Tech+Mono&family=Yatra+One&display=swap" rel="stylesheet">
 <style is:global>
 :root{color-scheme:dark;--y:#ffd84a;--red:#ff4f9a;--pink:#ff4f9a;--cyan:#7ff0ff;--deep:#1a0b3a;--plum:#2a1250;--ink:#14082e}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;font:16px/1.6 "Zen Kaku Gothic New",system-ui,sans-serif;color:#fff;background:#14082e;overflow-x:clip}
+body{margin:0;font:16px/1.6 "Hind",system-ui,sans-serif;color:#fff;background:#14082e;overflow-x:clip}
 a{color:inherit}
 section{position:relative;min-height:100vh;padding:96px clamp(16px,4vw,56px) 80px}
 .wrap{max-width:1240px;margin:0 auto}
@@ -25,8 +25,8 @@ section{position:relative;min-height:100vh;padding:96px clamp(16px,4vw,56px) 80p
 <style is:global>
 .hud{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px clamp(12px,3vw,28px);pointer-events:none}
 .hud>*{pointer-events:auto}
-.logo{font:20px "Bungee","Zen Kaku Gothic New";text-decoration:none;color:#fff;background:#14082e;border:2px solid var(--cyan);padding:4px 12px;box-shadow:3px 3px 0 var(--pink);text-shadow:2px 2px 0 var(--pink)}
-.realm{font:700 13px "Zen Kaku Gothic New";background:rgba(20,8,46,.85);color:#fff;border:2px solid var(--cyan);padding:6px 14px;transition:.3s;backdrop-filter:blur(6px);box-shadow:0 0 18px #7ff0ff44}
+.logo{font:20px "Bungee","Yatra One","Hind";text-decoration:none;color:#fff;background:#14082e;border:2px solid var(--cyan);padding:4px 12px;box-shadow:3px 3px 0 var(--pink);text-shadow:2px 2px 0 var(--pink)}
+.realm{font:700 13px "Hind";background:rgba(20,8,46,.85);color:#fff;border:2px solid var(--cyan);padding:6px 14px;transition:.3s;backdrop-filter:blur(6px);box-shadow:0 0 18px #7ff0ff44}
 .realm b{color:var(--y)}
 .dots{display:flex;gap:8px}
 .dots a{width:14px;height:14px;border-radius:50%;border:2px solid var(--cyan);background:transparent;transition:.25s}
@@ -35,7 +35,7 @@ section{position:relative;min-height:100vh;padding:96px clamp(16px,4vw,56px) 80p
 </style>
 <nav class="hud" id="hud">
   <a class="logo" href="#manga" aria-label="Ace, back to top">ACE</a>
-  <div class="right"><button class="hb" id="sndBtn" type="button" aria-pressed="false" aria-label="Toggle city pop sound">♪ Off</button><button class="hb" id="modeBtn" type="button" aria-pressed="false" aria-label="Switch between sunset and night rain">☀ Sunset</button><div class="dots"><a href="#manga" aria-label="Manga"></a><a href="#dojo" aria-label="Terminal"></a><a href="#peak" aria-label="Cultivation"></a></div></div>
+  <div class="right"><button class="hb" id="sndBtn" type="button" aria-pressed="false" aria-label="Toggle city pop sound">♪ Off</button><button class="hb" id="modeBtn" type="button" aria-pressed="false" aria-label="Switch between sunset and night rain">☀ Sunset</button><div class="dots"><a href="#manga" aria-label="Manga"></a><a href="#dojo" aria-label="Terminal"></a><a href="#tat" aria-label="Tat tvam asi"></a><a href="#peak" aria-label="Cultivation"></a></div></div>
 </nav>
 
 <!-- ============ 1. MANGA ============ -->
@@ -55,8 +55,8 @@ section{position:relative;min-height:100vh;padding:96px clamp(16px,4vw,56px) 80p
 .radar i+i{animation-delay:1s}
 @keyframes sweep{to{transform:rotate(360deg)}}
 @keyframes ping{0%{inset:50%;opacity:1}100%{inset:-14px;opacity:0}}
-.lt small{display:block;font:700 11px "Zen Kaku Gothic New";color:var(--cyan);letter-spacing:.15em}
-.lt strong{font:19px/1.1 "Bungee","Zen Kaku Gothic New"}
+.lt small{display:block;font:700 11px "Hind";color:var(--cyan);letter-spacing:.15em}
+.lt strong{font:19px/1.1 "Bungee","Yatra One","Hind"}
 .lm{font:14px/1.4 "Share Tech Mono",monospace;color:#b7a8e0;border-left:1px solid #ffffff44;padding-left:12px}
 .lm #locTime{color:#fff;font-size:18px}
 .co{color:#8e7fb8}
@@ -65,31 +65,31 @@ section{position:relative;min-height:100vh;padding:96px clamp(16px,4vw,56px) 80p
 .pn:nth-child(2){animation-delay:.25s}.pn:nth-child(3){animation-delay:.45s}.pn:nth-child(4){animation-delay:.65s}
 @keyframes slam{to{opacity:1;transform:none}}
 .hero{grid-row:span 2;min-height:560px;display:flex;flex-direction:column;justify-content:flex-end;padding:28px}
-.hero .kata{position:absolute;right:4%;top:4%;font:clamp(60px,11vw,160px)/.95 "Yuji Syuku","Zen Kaku Gothic New";color:var(--pink);writing-mode:vertical-rl;text-shadow:5px 5px 0 var(--cyan)}
-.hero h1{font:clamp(34px,5.6vw,78px)/1.02 "Bungee","Zen Kaku Gothic New";margin:0;position:relative;color:#fff;text-shadow:3px 3px 0 var(--pink),6px 6px 0 var(--cyan)}
-.hero h1 span{display:block;font:700 13px/1 "Zen Kaku Gothic New";letter-spacing:.25em;color:#14082e;background:var(--cyan);width:max-content;padding:6px 12px;margin-bottom:16px;text-shadow:none}
-.hero p{font:700 clamp(15px,1.8vw,19px) "Zen Kaku Gothic New";margin:20px 0 0;background:var(--y);color:#14082e;padding:8px 14px;width:max-content;max-width:100%;box-shadow:4px 4px 0 var(--pink)}
-.sfx{position:absolute;font:900 clamp(30px,4.4vw,56px) "Bungee","Zen Kaku Gothic New";color:var(--cyan);text-shadow:3px 3px 0 var(--pink);transform:rotate(-8deg);left:6%;top:8%;animation:pop 2.4s ease-in-out infinite}
+.hero .kata{position:absolute;right:5%;top:5%;font:clamp(46px,8vw,118px)/1.1 "Yatra One","Hind";color:var(--pink);text-shadow:4px 4px 0 var(--cyan)}
+.hero h1{font:clamp(34px,5.6vw,78px)/1.02 "Bungee","Yatra One","Hind";margin:0;position:relative;color:#fff;text-shadow:3px 3px 0 var(--pink),6px 6px 0 var(--cyan)}
+.hero h1 span{display:block;font:700 13px/1 "Hind";letter-spacing:.25em;color:#14082e;background:var(--cyan);width:max-content;padding:6px 12px;margin-bottom:16px;text-shadow:none}
+.hero p{font:700 clamp(15px,1.8vw,19px) "Hind";margin:20px 0 0;background:var(--y);color:#14082e;padding:8px 14px;width:max-content;max-width:100%;box-shadow:4px 4px 0 var(--pink)}
+.sfx{position:absolute;font:900 clamp(30px,4.4vw,56px) "Bungee","Yatra One","Hind";color:var(--cyan);text-shadow:3px 3px 0 var(--pink);transform:rotate(-8deg);left:6%;top:8%;animation:pop 2.4s ease-in-out infinite}
 @keyframes pop{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(-5deg) scale(1.1)}}
 .bubble{position:relative;background:#14082e;color:#fff;border:2px solid var(--cyan);box-shadow:4px 4px 0 var(--y);padding:20px 24px;font-weight:700;font-size:17px;text-align:center}
 .pn.b{display:grid;place-items:center;padding:26px;background:linear-gradient(135deg,#ff4f9a,#8a2a82);min-height:220px}
 .pn.c{padding:22px;background:rgba(20,8,46,.75);color:#fff;min-height:220px;display:flex;flex-direction:column;justify-content:space-between}
-.pn.c small{color:var(--cyan);font:700 12px "Zen Kaku Gothic New";letter-spacing:.2em;text-transform:uppercase}
-.pn.c strong{font:clamp(17px,2vw,24px)/1.25 "Bungee","Zen Kaku Gothic New";text-shadow:2px 2px 0 var(--pink)}
+.pn.c small{color:var(--cyan);font:700 12px "Hind";letter-spacing:.2em;text-transform:uppercase}
+.pn.c strong{font:clamp(17px,2vw,24px)/1.25 "Bungee","Yatra One","Hind";text-shadow:2px 2px 0 var(--pink)}
 .speed{position:absolute;inset:0;background:repeating-linear-gradient(100deg,transparent 0 22px,#7ff0ff12 22px 24px);animation:zoom 1s linear infinite}
 @keyframes zoom{to{background-position:60px 0}}
 .links-m{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .links-m a{font-weight:700;text-decoration:none;border:2px solid var(--cyan);color:var(--cyan);padding:6px 14px;background:rgba(20,8,46,.6);transition:.15s}
 .links-m a:hover{background:var(--cyan);color:#14082e;transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--pink)}
-.next{position:relative;z-index:2;display:block;margin:60px auto 0;width:max-content;font:14px "Bungee","Zen Kaku Gothic New";color:#fff;text-shadow:2px 2px 0 var(--pink);text-decoration:none;border-bottom:3px solid var(--cyan);animation:bob 1.6s ease-in-out infinite}
+.next{position:relative;z-index:2;display:block;margin:60px auto 0;width:max-content;font:14px "Bungee","Yatra One","Hind";color:#fff;text-shadow:2px 2px 0 var(--pink);text-decoration:none;border-bottom:3px solid var(--cyan);animation:bob 1.6s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(6px)}}
 @media(max-width:760px){.pages{grid-template-columns:1fr}.hero{grid-row:auto;min-height:480px}}
 </style>
 <section id="manga" data-realm="Realm 1 · <b>Title page</b>">
   <div class="pages">
     <div class="pn hero">
-      <div class="kata" aria-hidden="true">プラサド</div>
-      <div class="sfx" aria-hidden="true">ドン!</div>
+      <div class="kata" lang="sa" aria-hidden="true">प्रसाद</div>
+      <div class="sfx" lang="sa" aria-hidden="true">जय!</div>
       <h1>Prasad<br>Firame</h1>
       <p>Backend &amp; AI engineer</p>
       <div class="loc" id="loc" title="Current location">
@@ -120,7 +120,7 @@ section{position:relative;min-height:100vh;padding:96px clamp(16px,4vw,56px) 80p
 #dojo{background:linear-gradient(#14082e,#1a0b3a);color:#e8f8ff;font-family:"Share Tech Mono",monospace}
 #dojo:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(#0000 0 2px,#7ff0ff06 2px 4px)}
 .dj{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;max-width:1240px;margin:0 auto}
-.dj h2{grid-column:1/-1;font:clamp(30px,4.4vw,52px)/1.05 "Bungee","Zen Kaku Gothic New";color:#fff;margin:0;text-shadow:3px 3px 0 var(--pink),6px 6px 0 var(--cyan)}
+.dj h2{grid-column:1/-1;font:clamp(30px,4.4vw,52px)/1.05 "Bungee","Yatra One","Hind";color:#fff;margin:0;text-shadow:3px 3px 0 var(--pink),6px 6px 0 var(--cyan)}
 .dj h2 small{display:block;font:16px "Share Tech Mono";color:var(--y);text-shadow:none;margin-bottom:8px}
 .term{border:2px solid var(--cyan);background:#0c041c;box-shadow:8px 8px 0 var(--pink);display:flex;flex-direction:column;height:min(560px,70vh)}
 .bar{display:flex;gap:6px;padding:8px 12px;border-bottom:1px solid #7ff0ff44;font-size:14px;color:#b7a8e0;align-items:center}
@@ -134,7 +134,7 @@ section{position:relative;min-height:100vh;padding:96px clamp(16px,4vw,56px) 80p
 .chips button{font:14px "Share Tech Mono",monospace;background:transparent;color:var(--cyan);border:1px solid var(--cyan);padding:4px 10px;cursor:pointer;min-height:36px}
 .chips button:hover,.chips button:focus-visible{background:var(--cyan);color:#14082e;outline:0}
 .svc{border:2px solid var(--pink);padding:16px;background:#1d0a3a;color:#ffd8ea;box-shadow:8px 8px 0 var(--cyan)}
-.svc h3{margin:0 0 4px;font:18px "Bungee","Zen Kaku Gothic New";color:var(--pink)}
+.svc h3{margin:0 0 4px;font:18px "Bungee","Yatra One","Hind";color:var(--pink)}
 .svc p{margin:0 0 14px;color:#b48ac8;font-size:14px}
 .row{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px dashed #6a3a8a;font-size:15px}
 .row i{width:10px;height:10px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);animation:pulse 1.4s infinite}
@@ -161,20 +161,45 @@ section{position:relative;min-height:100vh;padding:96px clamp(16px,4vw,56px) 80p
   </div>
 </section>
 
+<!-- ============ TAT TVAM ASI ============ -->
+<style is:global>
+#tat{background:linear-gradient(#1a0b3a,#2a1250 55%,#1a0b3a);min-height:90vh;display:grid;place-items:center;text-align:center;overflow:hidden}
+.mandala{position:absolute;left:50%;top:50%;width:min(640px,94vw);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
+.mandala i{position:absolute;inset:0;border-radius:50%;border:2px dashed #ff4f9a77;animation:mspin 40s linear infinite}
+.mandala i:nth-child(2){inset:12%;border-color:#7ff0ff77;animation-duration:30s;animation-direction:reverse}
+.mandala i:nth-child(3){inset:26%;border-style:solid;border-color:#ffd84a55;animation-duration:50s}
+.mandala b{position:absolute;inset:36%;border-radius:50%;background:radial-gradient(#ffd84a44,transparent 70%)}
+@keyframes mspin{to{transform:rotate(360deg)}}
+.tat{position:relative;z-index:2;max-width:900px}
+.tat small{display:block;font:700 13px "Hind";letter-spacing:.3em;color:var(--cyan);margin-bottom:14px}
+.tat h2{font:clamp(44px,9vw,120px)/1.2 "Yatra One","Hind";margin:0;color:#fff;text-shadow:4px 4px 0 var(--pink),8px 8px 0 var(--cyan)}
+.tat .tr{font:700 clamp(18px,2.6vw,26px) "Hind";color:var(--y);margin:24px 0 8px}
+.tat p{color:#e6d6ff;max-width:46ch;margin:0 auto}
+</style>
+<section id="tat" data-realm="तत् त्वम् असि" data-dark>
+  <div class="mandala" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+  <div class="tat">
+    <small lang="sa">छान्दोग्य उपनिषद् · ६.८.७</small>
+    <h2 lang="sa">तत् त्वम् असि</h2>
+    <div class="tr">Thou art that</div>
+    <p lang="sa">यत् अन्विष्यसि, तत् त्वम् एव।<br><span style="opacity:.8">What you are looking for is what you already are.</span></p>
+  </div>
+</section>
+
 <!-- ============ 4. CULTIVATION PEAK ============ -->
 <style is:global>
 #peak{background:linear-gradient(#14082e 0%,#2a1250 40%,#7a2a7c 78%,#ff7a6a 100%);color:#fff;overflow:hidden;padding-bottom:0}
 .mtn{position:absolute;left:0;right:0;bottom:0;width:100%;pointer-events:none;will-change:transform}
-.pk{position:relative;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:120px minmax(0,1fr);gap:28px;z-index:2}
-.brush{font:clamp(90px,12vw,160px)/.95 "Yuji Syuku","Zen Kaku Gothic New";color:var(--pink);writing-mode:vertical-rl;text-shadow:4px 4px 0 var(--cyan);position:sticky;top:90px;align-self:start}
-.pk h2{font:clamp(28px,4.2vw,50px)/1.05 "Bungee","Zen Kaku Gothic New";margin:0 0 10px;color:#fff;text-shadow:3px 3px 0 var(--pink)}
+.pk{position:relative;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:160px minmax(0,1fr);gap:28px;z-index:2}
+.brush{font:clamp(30px,3.6vw,48px)/1.1 "Yatra One","Hind";color:var(--pink);text-shadow:3px 3px 0 var(--cyan);position:sticky;top:90px;align-self:start}
+.pk h2{font:clamp(28px,4.2vw,50px)/1.05 "Bungee","Yatra One","Hind";margin:0 0 10px;color:#fff;text-shadow:3px 3px 0 var(--pink)}
 .pk>div>p{max-width:60ch;color:#e6d6ff;margin:0 0 30px}
 .ladder{list-style:none;margin:0;padding:0;display:flex;flex-direction:column-reverse;gap:16px}
-.st{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center;background:rgba(20,8,46,.6);border:2px solid #ff4f9a55;padding:16px 18px;backdrop-filter:blur(4px);opacity:.35;transform:translateX(-20px);transition:.6s}
+.st{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:center;background:rgba(20,8,46,.6);border:2px solid #ff4f9a55;padding:16px 18px;backdrop-filter:blur(4px);opacity:.35;transform:translateX(-20px);transition:.6s}
 .st.lit{opacity:1;transform:none;border-color:var(--pink);box-shadow:5px 5px 0 #ff4f9a55}
 .st.now{border-color:var(--y);box-shadow:5px 5px 0 var(--y)}
-.st .g{font:44px/1 "Yuji Syuku","Zen Kaku Gothic New";color:var(--y);text-align:center;text-shadow:2px 2px 0 var(--pink)}
-.st h3{margin:0;font:700 19px "Zen Kaku Gothic New";color:#fff}
+.st .g{font:24px/1.2 "Yatra One","Hind";color:var(--y);text-align:center;text-shadow:2px 2px 0 var(--pink)}
+.st h3{margin:0;font:700 19px "Hind";color:#fff}
 .st h3 em{font-style:normal;font-weight:400;color:var(--cyan);font-size:14px;margin-left:8px}
 .st p{margin:4px 0 8px;color:#d8c8f5;font-size:15px}
 .qi{height:8px;background:#ffffff1f;overflow:hidden}
@@ -185,20 +210,20 @@ section{position:relative;min-height:100vh;padding:96px clamp(16px,4vw,56px) 80p
 .ring{position:absolute;left:50%;top:44%;width:20px;height:20px;margin:-10px;border-radius:50%;border:3px solid var(--pink);opacity:0}
 .summit.go .ring{animation:burst 1.6s ease-out forwards}.summit.go .ring+.ring{animation-delay:.25s}.summit.go .ring+.ring+.ring{animation-delay:.5s}
 @keyframes burst{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(40)}}
-.summit h2{font:clamp(70px,13vw,170px)/1 "Yuji Syuku","Zen Kaku Gothic New";color:var(--y);margin:0;opacity:0;transform:scale(.6);transition:1s cubic-bezier(.2,1.4,.4,1);text-shadow:4px 4px 0 var(--pink),8px 8px 0 var(--cyan)}
+.summit h2{font:clamp(70px,13vw,170px)/1 "Yatra One","Hind";color:var(--y);margin:0;opacity:0;transform:scale(.6);transition:1s cubic-bezier(.2,1.4,.4,1);text-shadow:4px 4px 0 var(--pink),8px 8px 0 var(--cyan)}
 .summit.go h2{opacity:1;transform:none}
-.summit p{font:700 18px "Zen Kaku Gothic New";color:#fff;margin:10px 0 26px}
+.summit p{font:700 18px "Hind";color:#fff;margin:10px 0 26px}
 .foot{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:760px;margin:0 auto}
 .foot a{text-decoration:none;color:#fff;border:2px solid var(--cyan);background:rgba(20,8,46,.6);padding:10px 18px;font-weight:700;transition:.2s}
 .foot a:hover{background:var(--pink);border-color:var(--pink);color:#fff;transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--cyan)}
 .mail{margin-top:18px;color:#ffe9f4;font-size:15px}
-@media(max-width:700px){.pk{grid-template-columns:1fr}.brush{position:static;writing-mode:horizontal-tb;font-size:72px}}
+@media(max-width:700px){.pk{grid-template-columns:1fr}.brush{position:static;font-size:44px}}
 </style>
 <section id="peak" data-realm="Realm 3 · <b>Cultivation</b>" data-dark>
   <svg class="mtn" id="m1" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true"><path fill="#4a1a6e" d="M0 420V250L120 170 230 230 380 90 520 210 640 140 800 260 950 120 1080 200 1230 80 1440 220V420Z"/></svg>
   <svg class="mtn" id="m2" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><path fill="#1a0b3a" d="M0 300V200L160 120 300 190 470 60 610 170 760 110 930 200 1090 90 1260 170 1440 110V300Z"/></svg>
   <div class="pk">
-    <div class="brush" aria-hidden="true">武林</div>
+    <div class="brush" lang="sa" aria-hidden="true">साधना</div>
     <div>
       <h2>The cultivation path</h2>
       <p>Every engineer climbs the same mountain one realm at a time. Scroll up the peak: each realm lights up as you pass it.</p>
@@ -225,20 +250,20 @@ section{position:relative;min-height:100vh;padding:96px clamp(16px,4vw,56px) 80p
 .mist{animation:mist 9s ease-in-out infinite}.mist.m2{animation-delay:3s}
 @keyframes mist{50%{transform:translateX(24px)}}
 .sform{background:#fff1fa;color:#1d0a3a;padding:clamp(22px,4vw,38px)}
-.sform h2{font:clamp(20px,2.6vw,30px)/1.15 "Bungee","Zen Kaku Gothic New";margin:0 0 8px;color:#1d0a3a}
+.sform h2{font:clamp(20px,2.6vw,30px)/1.15 "Bungee","Yatra One","Hind";margin:0 0 8px;color:#1d0a3a}
 .sform h2 span{color:#ff2f86}
 .sform>p{margin:0 0 14px;color:#4a3466}
 .perks{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none}
-.perks li{font:500 14px "Zen Kaku Gothic New";background:#1d0a3a0d;border:1px solid #1d0a3a33;border-radius:99px;padding:5px 12px}
-.sform label{display:block;font:700 13px "Zen Kaku Gothic New";margin:12px 0 4px}
-.sform input,.sform textarea{width:100%;font:16px "Zen Kaku Gothic New";color:#1d0a3a;background:#fff;border:2px solid #1d0a3a33;border-radius:8px;padding:11px 12px;outline:0}
+.perks li{font:500 14px "Hind";background:#1d0a3a0d;border:1px solid #1d0a3a33;border-radius:99px;padding:5px 12px}
+.sform label{display:block;font:700 13px "Hind";margin:12px 0 4px}
+.sform input,.sform textarea{width:100%;font:16px "Hind";color:#1d0a3a;background:#fff;border:2px solid #1d0a3a33;border-radius:8px;padding:11px 12px;outline:0}
 .sform textarea{min-height:84px;resize:vertical}
 .sform input:focus,.sform textarea:focus{border-color:#ff2f86}
-.knock{margin-top:16px;display:inline-flex;align-items:center;gap:10px;font:700 16px "Zen Kaku Gothic New";background:#ff4f9a;color:#fff;border:2px solid #14082e;padding:13px 22px;min-height:48px;cursor:pointer;box-shadow:4px 4px 0 #14082e;transition:.15s}
+.knock{margin-top:16px;display:inline-flex;align-items:center;gap:10px;font:700 16px "Hind";background:#ff4f9a;color:#fff;border:2px solid #14082e;padding:13px 22px;min-height:48px;cursor:pointer;box-shadow:4px 4px 0 #14082e;transition:.15s}
 .knock:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #14082e}.knock:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #14082e}
 .knock:disabled{opacity:.6;cursor:wait}
 .knock:focus-visible{outline:3px solid #7ff0ff;outline-offset:3px}
-.smsg{min-height:22px;margin-top:10px;font:14px "Zen Kaku Gothic New";color:#b3150a}
+.smsg{min-height:22px;margin-top:10px;font:14px "Hind";color:#b3150a}
 .smsg.ok{color:#1e7a52;font-weight:700}
 @media(max-width:760px){.sect{grid-template-columns:1fr}.gate{min-height:320px}}
 </style>
@@ -270,7 +295,7 @@ section{position:relative;min-height:100vh;padding:96px clamp(16px,4vw,56px) 80p
         <g stroke="#ff4f9a" stroke-opacity=".4" stroke-width="1.2"><path d="M104 122V154"/><path d="M118 122V154"/><path d="M132 122V154"/><path d="M146 122V154"/><path d="M160 122V154"/><path d="M174 122V154"/><path d="M188 122V154"/><path d="M202 122V154"/><path d="M216 122V154"/><path d="M230 122V154"/><path d="M244 122V154"/><path d="M258 122V154"/><path d="M272 122V154"/><path d="M286 122V154"/></g>
         <rect x="88" y="108" width="224" height="10" fill="#ff4f9a"/><circle cx="88" cy="108" r="8" fill="#ffd84a"/><circle cx="312" cy="108" r="8" fill="#ffd84a"/>
         <rect x="150" y="172" width="100" height="34" fill="#14082e" stroke="#ffd84a" stroke-width="2"/>
-        <text x="200" y="197" text-anchor="middle" font-family="Yuji Syuku, Zen Kaku Gothic New, serif" font-size="24" fill="#ffd84a">內門</text>
+        <text x="200" y="197" text-anchor="middle" font-family="Yatra One, Hind, serif" font-size="20" fill="#ffd84a">आश्रम</text>
         <rect x="90" y="364" width="220" height="10" fill="#3a2358"/><rect x="78" y="374" width="244" height="10" fill="#2e1a48"/><rect x="66" y="384" width="268" height="10" fill="#241238"/>
         <rect x="0" y="394" width="400" height="26" fill="#14082e"/>
         <g class="lan"><path d="M90 208V224" stroke="#ffd84a" stroke-width="2"/><ellipse cx="90" cy="236" rx="10" ry="13" fill="#ff4f9a"/><rect x="85" y="222" width="10" height="3" fill="#ffd84a"/></g>
@@ -294,27 +319,27 @@ section{position:relative;min-height:100vh;padding:96px clamp(16px,4vw,56px) 80p
   <!-- ===== anonymous scroll ===== -->
   <style is:global>
 .anon{position:relative;z-index:2;max-width:760px;margin:90px auto 0;padding:0 4px}
-.anon h2{font:clamp(26px,4vw,42px)/1.05 "Bungee","Zen Kaku Gothic New";color:#fff;margin:0 0 8px;text-align:center;text-shadow:3px 3px 0 var(--pink)}
+.anon h2{font:clamp(26px,4vw,42px)/1.05 "Bungee","Yatra One","Hind";color:#fff;margin:0 0 8px;text-align:center;text-shadow:3px 3px 0 var(--pink)}
 .anon>p{color:#f3e0ff;text-align:center;margin:0 0 22px}
 .scroll-p{position:relative;background:#fff3e4;color:#2a1c3a;padding:30px clamp(18px,4vw,40px) 26px;box-shadow:10px 10px 0 #14082e;transition:transform .7s cubic-bezier(.6,-0.2,.4,1),opacity .7s}
 .scroll-p:before,.scroll-p:after{content:"";position:absolute;left:-14px;right:-14px;height:22px;border-radius:11px;background:linear-gradient(#ff4f9a,#8a1f60);box-shadow:0 3px 6px #0006}
 .scroll-p:before{top:-11px}.scroll-p:after{bottom:-11px}
 .scroll-p.rolled{transform:scaleY(.06) translateY(-200px);opacity:0}
 .moods{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-.moods button{font:500 15px "Zen Kaku Gothic New";background:transparent;color:#2a1c3a;border:1.5px solid #2a1c3a;border-radius:99px;padding:8px 14px;min-height:44px;cursor:pointer}
+.moods button{font:500 15px "Hind";background:transparent;color:#2a1c3a;border:1.5px solid #2a1c3a;border-radius:99px;padding:8px 14px;min-height:44px;cursor:pointer}
 .moods button[aria-pressed=true]{background:#2a1c3a;color:#fff3e4}
-.anon textarea{width:100%;min-height:150px;resize:vertical;background:transparent;border:0;border-bottom:2px dashed #2a1c3a66;font:20px/1.6 "Zen Kaku Gothic New",sans-serif;color:#2a1c3a;outline:0;padding:4px 0}
+.anon textarea{width:100%;min-height:150px;resize:vertical;background:transparent;border:0;border-bottom:2px dashed #2a1c3a66;font:20px/1.6 "Hind",sans-serif;color:#2a1c3a;outline:0;padding:4px 0}
 .anon textarea:focus{border-bottom-color:#ff2f86}
-.anon input[type=text]{width:100%;background:transparent;border:0;border-bottom:1.5px solid #2a1c3a44;font:16px "Zen Kaku Gothic New";color:#2a1c3a;padding:10px 0;outline:0}
+.anon input[type=text]{width:100%;background:transparent;border:0;border-bottom:1.5px solid #2a1c3a44;font:16px "Hind";color:#2a1c3a;padding:10px 0;outline:0}
 .anon input[type=text]:focus{border-bottom-color:#ff2f86}
 .hp{position:absolute;left:-9999px}
 .sendrow{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:18px;flex-wrap:wrap}
-.cnt{font:14px "Zen Kaku Gothic New";color:#7a5a8a}
-.seal{position:relative;width:74px;height:74px;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,#ff7ab8,#c2185b 70%);color:#fff;font:30px/1 "Yuji Syuku","Zen Kaku Gothic New";box-shadow:0 4px 0 #6d0c3a,0 8px 18px #0006;transition:.15s}
+.cnt{font:14px "Hind";color:#7a5a8a}
+.seal{position:relative;width:74px;height:74px;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,#ff7ab8,#c2185b 70%);color:#fff;font:30px/1 "Yatra One","Hind";box-shadow:0 4px 0 #6d0c3a,0 8px 18px #0006;transition:.15s}
 .seal:hover{transform:translateY(-2px) rotate(-6deg)}.seal:active{transform:translateY(3px);box-shadow:0 1px 0 #6d0c3a}
 .seal:disabled{filter:grayscale(.6);cursor:wait}
 .seal:focus-visible{outline:3px solid #7ff0ff;outline-offset:4px}
-.stamp{position:absolute;right:28px;bottom:28px;width:90px;height:90px;border:4px solid #c2185b;border-radius:50%;color:#c2185b;display:grid;place-items:center;font:34px "Yuji Syuku","Zen Kaku Gothic New";transform:scale(3) rotate(-20deg);opacity:0;pointer-events:none}
+.stamp{position:absolute;right:28px;bottom:28px;width:90px;height:90px;border:4px solid #c2185b;border-radius:50%;color:#c2185b;display:grid;place-items:center;font:17px "Yatra One","Hind";transform:scale(3) rotate(-20deg);opacity:0;pointer-events:none}
 .stamp.on{animation:stampin .35s cubic-bezier(.3,1.6,.5,1) forwards}
 @keyframes stampin{to{transform:scale(1) rotate(-12deg);opacity:.9}}
 .bird{position:absolute;left:50%;top:40%;width:70px;opacity:0;pointer-events:none}
@@ -324,9 +349,9 @@ section{position:relative;min-height:100vh;padding:96px clamp(16px,4vw,56px) 80p
 @keyframes fly{0%{opacity:1;transform:translate(-50%,0) scale(.6)}100%{opacity:0;transform:translate(320px,-420px) scale(1.2)}}
 .done{display:none;text-align:center;padding:40px 10px}
 .done.on{display:block;animation:slam .5s cubic-bezier(.2,1.6,.4,1)}
-.done b{display:block;font:clamp(40px,7vw,64px) "Yuji Syuku","Zen Kaku Gothic New";color:var(--y);text-shadow:3px 3px 0 var(--pink)}
-.done button{margin-top:16px;font:500 15px "Zen Kaku Gothic New";background:transparent;color:#fff;border:2px solid var(--cyan);padding:10px 18px;min-height:44px;cursor:pointer}
-.msg{min-height:22px;margin-top:10px;font:14px "Zen Kaku Gothic New";color:#b3150a}
+.done b{display:block;font:clamp(40px,7vw,64px) "Yatra One","Hind";color:var(--y);text-shadow:3px 3px 0 var(--pink)}
+.done button{margin-top:16px;font:500 15px "Hind";background:transparent;color:#fff;border:2px solid var(--cyan);padding:10px 18px;min-height:44px;cursor:pointer}
+.msg{min-height:22px;margin-top:10px;font:14px "Hind";color:#b3150a}
 </style>
   <div class="anon" id="anon">
     <h2>Leave a secret scroll</h2>
@@ -345,25 +370,25 @@ section{position:relative;min-height:100vh;padding:96px clamp(16px,4vw,56px) 80p
       <input type="text" id="anonWeb" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="sendrow">
         <span class="cnt" id="anonCnt">0 / 600</span>
-        <button class="seal" id="sealBtn" type="submit" aria-label="Seal and send">封</button>
+        <button class="seal" id="sealBtn" type="submit" aria-label="Seal and send">ॐ</button>
       </div>
       <div class="msg" id="anonErr" role="status"></div>
-      <div class="stamp" id="stamp">送</div>
+      <div class="stamp" id="stamp" lang="sa">प्रेषितम्</div>
     </form>
     <svg class="bird" id="bird" viewBox="0 0 70 40" aria-hidden="true"><path class="w" d="M30 20Q20 0 4 6Q18 12 26 22Z" fill="#f3e6c4"/><ellipse cx="38" cy="24" rx="16" ry="8" fill="#f3e6c4"/><circle cx="52" cy="20" r="6" fill="#f3e6c4"/><path d="M57 19l7 2-7 2z" fill="#ffb000"/><rect x="32" y="22" width="9" height="5" rx="2" fill="#c0392b"/><path class="w" d="M40 20Q52 2 64 8Q50 12 44 22Z" fill="#fff"/></svg>
-    <div class="done" id="anonDone"><b>送達</b><p>Your scroll is on its way. I read every one.</p><button type="button" id="anonAgain">Write another</button></div>
+    <div class="done" id="anonDone"><b lang="sa">प्राप्तम्</b><p>Your scroll is on its way. I read every one.</p><button type="button" id="anonAgain">Write another</button></div>
   </div>
 
   <div class="summit" id="summit">
     <div class="ring"></div><div class="ring"></div><div class="ring"></div>
-    <h2>突破</h2>
-    <p>Breakthrough. You reached the summit. Let's talk.</p>
+    <h2 lang="sa">सिद्धि</h2>
+    <p>शिखरं प्राप्तम्। संवादं कुर्मः। <span style="opacity:.8">Breakthrough. Let's talk.</span></p>
     <div class="foot">
       <a href="https://github.com/prasadf18">GitHub</a>
       <a href="https://www.linkedin.com/in/prasad-firame-636a9a227">LinkedIn</a>
       <a href="https://prasadf18.github.io/resume">Resume</a>
       <a href="https://prasadf18.github.io/blogs">विचार blog</a>
-      <a href="https://prasadf18.github.io/murim/">武林 murim</a>
+      <a href="https://prasadf18.github.io/murim/">साधना · murim</a>
       <a href="https://prasadf18.github.io/tools">Tools</a>
       <a href="https://prasadf18.github.io/domains">Domains</a>
       <a href="https://prasadf18.github.io/vault/">The vault</a>
@@ -384,14 +409,14 @@ section{position:relative;min-height:100vh;padding:96px clamp(16px,4vw,56px) 80p
 @keyframes wipe{0%{transform:scaleX(0);transform-origin:left}45%{transform:scaleX(1);transform-origin:left}55%{transform:scaleX(1);transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
 .glitch{animation:glitch .6s steps(2)}
 @keyframes glitch{0%{transform:none}20%{transform:translate(-5px,2px);text-shadow:4px 0 #7ff0ff,-4px 0 #ff4f9a}40%{transform:translate(5px,-2px)}60%{transform:translate(-3px,0);text-shadow:-4px 0 #7ff0ff,4px 0 #ff4f9a}100%{transform:none}}
-.ticker{position:fixed;right:8px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font:14px/1 "Yuji Syuku","Zen Kaku Gothic New";letter-spacing:.5em;color:#ffffff66;pointer-events:none;z-index:30;white-space:nowrap}
+.ticker{position:fixed;right:8px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font:14px/1 "Yatra One","Hind";letter-spacing:.5em;color:#ffffff66;pointer-events:none;z-index:30;white-space:nowrap}
 @media(max-width:760px){.ticker{display:none}}
 .boot{display:none;position:fixed;inset:0;z-index:100;background:#0a0418;color:#7ff0ff;font:15px/1.8 "Share Tech Mono",monospace;padding:14vh 8vw;transition:opacity .6s;cursor:pointer}
 .boot.on{display:block}.boot.out{opacity:0}
 .boot:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(#0000 0 2px,#7ff0ff0a 2px 4px)}
 .boot b{color:#ff4f9a}.boot em{color:#ffd84a;font-style:normal}
 .right{display:flex;align-items:center;gap:10px}
-.hb{font:700 12px "Zen Kaku Gothic New";background:rgba(20,8,46,.85);color:#fff;border:2px solid var(--cyan);padding:5px 10px;cursor:pointer;min-height:32px;backdrop-filter:blur(6px)}
+.hb{font:700 12px "Hind";background:rgba(20,8,46,.85);color:#fff;border:2px solid var(--cyan);padding:5px 10px;cursor:pointer;min-height:32px;backdrop-filter:blur(6px)}
 .hb:hover,.hb[aria-pressed=true]{background:var(--cyan);color:#14082e}
 @media(max-width:560px){.hb{padding:5px 7px}}
 .train{position:absolute;left:0;bottom:180px;width:460px;height:16px;z-index:1;pointer-events:none;background:#1a0b3a;border-radius:8px 18px 3px 3px;box-shadow:0 0 14px #7ff0ff55;transform:translateX(-500px);animation:train 18s linear infinite}
@@ -410,7 +435,7 @@ body.rain #peak{background:linear-gradient(#03050f 0%,#0a1633 40%,#123a5a 78%,#1
 <div id="nightveil" aria-hidden="true"></div>
 <div id="stars" aria-hidden="true"></div>
 <div id="wipe" aria-hidden="true"></div>
-<div class="ticker" aria-hidden="true">武林 · 突破 · 夜 · 開発 · 夢 · 道</div>
+<div class="ticker" lang="sa" aria-hidden="true">तत् त्वम् असि · साधना · सिद्धि · रात्रि · मार्ग · स्वप्न</div>
 <div class="boot" id="boot" aria-hidden="true"><div id="bootTxt"></div></div>
 
 <script is:inline>
@@ -504,12 +529,12 @@ spark(); setInterval(spark, 900);
 
 /* ---------- CULTIVATION ---------- */
 const R = [
-  {g:"練氣", n:"Qi Gathering", e:"first steps", t:"Learned to code, broke things, learned why they broke.", q:100},
-  {g:"築基", n:"Foundation", e:"backend", t:"APIs, Postgres, queues. The plumbing every product stands on.", q:100},
-  {g:"金丹", n:"Golden Core", e:"systems", t:"Proxies over raw TCP, caches, rate limiters, metrics. Load-testing to 1M requests.", q:100},
-  {g:"元嬰", n:"Nascent Soul", e:"AI infra · current realm", t:"Inference gateways and agents. Going deeper.", q:62, now:1}
+  {g:"अभ्यास", n:"Qi Gathering", e:"first steps", t:"Learned to code, broke things, learned why they broke.", q:100},
+  {g:"आधार", n:"Foundation", e:"backend", t:"APIs, Postgres, queues. The plumbing every product stands on.", q:100},
+  {g:"तेज", n:"Golden Core", e:"systems", t:"Proxies over raw TCP, caches, rate limiters, metrics. Load-testing to 1M requests.", q:100},
+  {g:"चैतन्य", n:"Nascent Soul", e:"AI infra · current realm", t:"Inference gateways and agents. Going deeper.", q:62, now:1}
 ];
-document.getElementById("ladder").innerHTML = R.map(r => `<li class="st${r.now ? " now" : ""}" data-q="${r.q}"><div class="g">${r.g}</div><div><h3>${r.n}<em>${r.e}</em></h3><p>${r.t}</p><div class="qi"><b></b></div></div></li>`).join("");
+document.getElementById("ladder").innerHTML = R.map(r => `<li class="st${r.now ? " now" : ""}" data-q="${r.q}"><div class="g" lang="sa">${r.g}</div><div><h3>${r.n}<em>${r.e}</em></h3><p>${r.t}</p><div class="qi"><b></b></div></div></li>`).join("");
 const stObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("lit"); e.target.querySelector(".qi b").style.width = e.target.dataset.q + "%"; } }), {threshold:.6});
 document.querySelectorAll(".st").forEach(s => stObs.observe(s));
 const sumObs = new IntersectionObserver(es => { if (es[0].isIntersecting) document.getElementById("summit").classList.add("go"); }, {threshold:.4});
@@ -639,7 +664,7 @@ const boot = $("boot"), bt = $("bootTxt");
 let bootDone = true;
 try { bootDone = reduce || sessionStorage.getItem("pf-boot") === "1"; } catch (e) {}
 if (!bootDone) {
-  const L = ["<b>PRASAD-OS</b> 起動中 …", "[ ok ] loading backend.ko ai.ko murim.ko", "[ ok ] warming up the sunset", "[ ok ] 夜モード · night mode ready", "", "<em>ようこそ · welcome</em>"];
+  const L = ["<b>प्रसाद-ओएस</b> आरभ्यते …", "[ ok ] backend.ko ai.ko साधना.ko आरोपितम्", "[ ok ] सूर्यास्तः सज्जः", "[ ok ] रात्रिः सज्जा", "", "<em>स्वागतम् · नमस्ते</em>"];
   boot.classList.add("on"); boot.setAttribute("aria-hidden", "false");
   let i = 0, stop = 0;
   const end = () => { clearInterval(stop); try { sessionStorage.setItem("pf-boot", "1"); } catch (e) {} boot.classList.add("out"); setTimeout(() => boot.remove(), 700); };

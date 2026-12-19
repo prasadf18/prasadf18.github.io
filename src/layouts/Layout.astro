@@ -55,6 +55,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
   </head>
 
   <body>
+    <a class="ace-logo" href="/" aria-label="Ace, home">ACE</a>
     <div class="page">
       <main class="container">
         <slot />
@@ -131,6 +132,29 @@ a:hover,
 a:focus-visible {
   color: var(--accent);
   text-decoration-color: var(--accent);
+}
+
+.ace-logo,
+.ace-logo:link,
+.ace-logo:visited {
+  position: absolute;
+  top: 1rem;
+  left: 1.25rem;
+  z-index: 5;
+  padding: 2px 10px;
+  border: 1.5px solid var(--text);
+  color: var(--text);
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.14em;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+.ace-logo:hover,
+.ace-logo:focus-visible {
+  background: var(--text);
+  color: var(--bg);
 }
 
 .container {
