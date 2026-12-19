@@ -208,17 +208,16 @@ section{position:relative;min-height:100vh;padding:96px clamp(16px,4vw,56px) 80p
   <!-- ===== inner sect (discord) ===== -->
   <style is:global>
 .sect{position:relative;z-index:2;max-width:1000px;margin:100px auto 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0;overflow:hidden;border:2px solid var(--cyan);box-shadow:10px 10px 0 var(--pink)}
-.gate{position:relative;min-height:340px;background:linear-gradient(#2a1250,#14082e);padding:28px;display:flex;flex-direction:column;gap:14px;color:#fff}
-.mh{display:flex;align-items:baseline;gap:12px;font:700 13px "Zen Kaku Gothic New";letter-spacing:.2em;text-transform:uppercase;color:var(--cyan)}
-.mk{font:44px/1 "Yuji Syuku","Zen Kaku Gothic New";color:var(--pink);text-shadow:2px 2px 0 var(--cyan);letter-spacing:0}
-.mp{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.mp li{display:grid;grid-template-columns:72px 1fr auto;align-items:center;gap:10px;padding:8px 12px;border:2px solid #ff4f9a55;background:#ffffff0a}
-.mp li.now{border-color:var(--y);box-shadow:4px 4px 0 var(--y)}
-.mp b{font:22px/1 "Yuji Syuku","Zen Kaku Gothic New";color:var(--y)}
-.mp span{font-weight:700}
-.mp em{font:12px "Share Tech Mono",monospace;font-style:normal;color:var(--cyan)}
-.mq{margin:4px 0 0;color:#e6d6ff;font-style:italic;font-size:14px}
-.mgo{margin-top:auto;align-self:flex-start;font-weight:700;color:var(--cyan);border-bottom:2px dashed var(--pink);text-decoration:none}
+.gate{position:relative;min-height:380px;background:radial-gradient(circle at 80% 18%,#ff4f9a44,transparent 45%),linear-gradient(#2a1250,#14082e);display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.gate svg{width:100%;max-width:400px;height:auto;display:block}
+.dl,.dr{transform-box:fill-box;transition:transform 1.2s cubic-bezier(.6,0,.2,1)}
+.dl{transform-origin:left center}.dr{transform-origin:right center}
+.sect.open .dl,.sect.open .dr{transform:scaleX(.1)}
+.lan{transform-box:fill-box;transform-origin:50% 0;animation:sway 3s ease-in-out infinite}
+.lan.l2{animation-delay:1.2s}
+@keyframes sway{50%{transform:rotate(6deg)}}
+.mist{animation:mist 9s ease-in-out infinite}.mist.m2{animation-delay:3s}
+@keyframes mist{50%{transform:translateX(24px)}}
 .sform{background:#fff1fa;color:#1d0a3a;padding:clamp(22px,4vw,38px)}
 .sform h2{font:clamp(20px,2.6vw,30px)/1.15 "Bungee","Zen Kaku Gothic New";margin:0 0 8px;color:#1d0a3a}
 .sform h2 span{color:#ff2f86}
@@ -235,20 +234,42 @@ section{position:relative;min-height:100vh;padding:96px clamp(16px,4vw,56px) 80p
 .knock:focus-visible{outline:3px solid #7ff0ff;outline-offset:3px}
 .smsg{min-height:22px;margin-top:10px;font:14px "Zen Kaku Gothic New";color:#b3150a}
 .smsg.ok{color:#1e7a52;font-weight:700}
-@media(max-width:760px){.sect{grid-template-columns:1fr}.gate{min-height:0}}
+@media(max-width:760px){.sect{grid-template-columns:1fr}.gate{min-height:320px}}
 </style>
   <div class="sect" id="sect">
-        <div class="gate">
-      <div class="mh"><span class="mk" lang="zh">武林</span><span>my path, so far</span></div>
-      <ol class="mp">
-        <li><b lang="zh">三流</b><span>Third-rate</span><em>2023</em></li>
-        <li><b lang="zh">二流</b><span>Second-rate</span><em>2024</em></li>
-        <li><b lang="zh">一流</b><span>First-rate</span><em>2025</em></li>
-        <li class="now"><b lang="zh">絕頂</b><span>Peak</span><em>2026 · here</em></li>
-        <li><b lang="zh">超絕頂</b><span>Transcendent</span><em>2027</em></li>
-      </ol>
-      <p class="mq">Shadows die twice. So does every old version of me.</p>
-      <a class="mgo" href="https://prasadf18.github.io/murim/">Read the full path →</a>
+        <div class="gate" aria-hidden="true">
+      <svg viewBox="0 0 400 420" role="presentation" preserveAspectRatio="xMidYMax meet">
+        <defs>
+          <radialGradient id="gl" cx="50%" cy="60%" r="70%"><stop offset="0" stop-color="#fff3d6"/><stop offset=".5" stop-color="#ff9fd0"/><stop offset="1" stop-color="#ff4f9a"/></radialGradient>
+        </defs>
+        <circle cx="318" cy="68" r="40" fill="none" stroke="#7ff0ff" stroke-opacity=".35" stroke-width="2"/>
+        <circle cx="318" cy="68" r="32" fill="#ffe9a8"/>
+        <path d="M0 300L50 220 90 260 150 170 210 250 260 190 320 255 370 210 400 270V420H0Z" fill="#3a1560" opacity=".85"/>
+        <path d="M0 330L70 270 130 310 200 250 280 315 340 275 400 320V420H0Z" fill="#1d0a3a"/>
+        <ellipse class="mist" cx="120" cy="338" rx="150" ry="14" fill="#fff" opacity=".07"/>
+        <ellipse class="mist m2" cx="290" cy="352" rx="150" ry="12" fill="#fff" opacity=".07"/>
+        <g stroke="#ffd84a" stroke-width="1.5">
+          <rect x="8" y="316" width="84" height="46" fill="#22103f"/><rect x="4" y="306" width="92" height="10" fill="#5a1740"/>
+          <rect x="308" y="316" width="84" height="46" fill="#22103f"/><rect x="304" y="306" width="92" height="10" fill="#5a1740"/>
+        </g>
+        <rect x="126" y="218" width="148" height="134" fill="url(#gl)"/>
+        <g class="dl"><rect x="126" y="218" width="74" height="134" fill="#a21c58" stroke="#ffd84a" stroke-width="2"/><g fill="#ffd84a"><circle cx="140" cy="240" r="2.6"/><circle cx="140" cy="270" r="2.6"/><circle cx="140" cy="300" r="2.6"/><circle cx="140" cy="330" r="2.6"/><circle cx="160" cy="240" r="2.6"/><circle cx="160" cy="270" r="2.6"/><circle cx="160" cy="300" r="2.6"/><circle cx="160" cy="330" r="2.6"/><circle cx="180" cy="240" r="2.6"/><circle cx="180" cy="270" r="2.6"/><circle cx="180" cy="300" r="2.6"/><circle cx="180" cy="330" r="2.6"/></g><circle cx="192" cy="292" r="5" fill="none" stroke="#ffd84a" stroke-width="2"/></g>
+        <g class="dr"><rect x="200" y="218" width="74" height="134" fill="#a21c58" stroke="#ffd84a" stroke-width="2"/><g fill="#ffd84a"><circle cx="220" cy="240" r="2.6"/><circle cx="220" cy="270" r="2.6"/><circle cx="220" cy="300" r="2.6"/><circle cx="220" cy="330" r="2.6"/><circle cx="240" cy="240" r="2.6"/><circle cx="240" cy="270" r="2.6"/><circle cx="240" cy="300" r="2.6"/><circle cx="240" cy="330" r="2.6"/><circle cx="260" cy="240" r="2.6"/><circle cx="260" cy="270" r="2.6"/><circle cx="260" cy="300" r="2.6"/><circle cx="260" cy="330" r="2.6"/></g><circle cx="208" cy="292" r="5" fill="none" stroke="#ffd84a" stroke-width="2"/></g>
+        <rect x="104" y="170" width="22" height="192" fill="#c2185b"/><rect x="274" y="170" width="22" height="192" fill="#c2185b"/>
+        <rect x="98" y="352" width="34" height="12" fill="#3a2358"/><rect x="268" y="352" width="34" height="12" fill="#3a2358"/>
+        <rect x="104" y="208" width="192" height="10" fill="#8a1f4e"/>
+        <rect x="100" y="156" width="200" height="14" fill="#5a1740"/>
+        <g fill="#ffd84a"><rect x="108" y="160" width="10" height="6"/><rect x="132" y="160" width="10" height="6"/><rect x="156" y="160" width="10" height="6"/><rect x="180" y="160" width="10" height="6"/><rect x="204" y="160" width="10" height="6"/><rect x="228" y="160" width="10" height="6"/><rect x="252" y="160" width="10" height="6"/><rect x="276" y="160" width="10" height="6"/></g>
+        <path d="M40 132Q70 140 90 118H310Q330 140 360 132Q335 162 300 157H100Q65 162 40 132Z" fill="#2a0f3a" stroke="#ff4f9a" stroke-width="2.5"/>
+        <g stroke="#ff4f9a" stroke-opacity=".4" stroke-width="1.2"><path d="M104 122V154"/><path d="M118 122V154"/><path d="M132 122V154"/><path d="M146 122V154"/><path d="M160 122V154"/><path d="M174 122V154"/><path d="M188 122V154"/><path d="M202 122V154"/><path d="M216 122V154"/><path d="M230 122V154"/><path d="M244 122V154"/><path d="M258 122V154"/><path d="M272 122V154"/><path d="M286 122V154"/></g>
+        <rect x="88" y="108" width="224" height="10" fill="#ff4f9a"/><circle cx="88" cy="108" r="8" fill="#ffd84a"/><circle cx="312" cy="108" r="8" fill="#ffd84a"/>
+        <rect x="150" y="172" width="100" height="34" fill="#14082e" stroke="#ffd84a" stroke-width="2"/>
+        <text x="200" y="197" text-anchor="middle" font-family="Yuji Syuku, Zen Kaku Gothic New, serif" font-size="24" fill="#ffd84a">內門</text>
+        <rect x="90" y="364" width="220" height="10" fill="#3a2358"/><rect x="78" y="374" width="244" height="10" fill="#2e1a48"/><rect x="66" y="384" width="268" height="10" fill="#241238"/>
+        <rect x="0" y="394" width="400" height="26" fill="#14082e"/>
+        <g class="lan"><path d="M90 208V224" stroke="#ffd84a" stroke-width="2"/><ellipse cx="90" cy="236" rx="10" ry="13" fill="#ff4f9a"/><rect x="85" y="222" width="10" height="3" fill="#ffd84a"/></g>
+        <g class="lan l2"><path d="M310 208V224" stroke="#ffd84a" stroke-width="2"/><ellipse cx="310" cy="236" rx="10" ry="13" fill="#ff4f9a"/><rect x="305" y="222" width="10" height="3" fill="#ffd84a"/></g>
+      </svg>
     </div>
     <form class="sform" id="sectForm" novalidate>
       <h2>Ping me to join my <span>Discord</span></h2>
