@@ -7,7 +7,7 @@
 <meta name="claude:search" content="A personal portfolio site for a backend and AI engineer, styled as a Japanese city pop night: a neon sunset title page, an interactive terminal dojo, and a cultivation mountain of skill realms. Visitors type commands, click map camps, climb to a breakthrough at the summit, request an invite to a private Discord community, and leave an anonymous message on a sealed scroll. Styled like manga panels, a retro console, a topographic trekking map and an ink-wash mountain.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Share+Tech+Mono&family=Yuji+Syuku&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Share+Tech+Mono&family=Yuji+Syuku&family=Yatra+One&display=swap" rel="stylesheet">
 <style is:global>
 :root{color-scheme:dark;--y:#ffd84a;--red:#ff4f9a;--pink:#ff4f9a;--cyan:#7ff0ff;--deep:#1a0b3a;--plum:#2a1250;--ink:#14082e}
 *{box-sizing:border-box;min-width:0}
@@ -69,6 +69,15 @@ section{position:relative;min-height:100vh;padding:96px clamp(16px,4vw,56px) 80p
 .hero h1{font:clamp(34px,5.6vw,78px)/1.02 "Bungee","Zen Kaku Gothic New";margin:0;position:relative;color:#fff;text-shadow:3px 3px 0 var(--pink),6px 6px 0 var(--cyan)}
 .hero h1 span{display:block;font:700 13px/1 "Zen Kaku Gothic New";letter-spacing:.25em;color:#14082e;background:var(--cyan);width:max-content;padding:6px 12px;margin-bottom:16px;text-shadow:none}
 .hero p{font:700 clamp(15px,1.8vw,19px) "Zen Kaku Gothic New";margin:20px 0 0;background:var(--y);color:#14082e;padding:8px 14px;width:max-content;max-width:100%;box-shadow:4px 4px 0 var(--pink)}
+.mantra{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,34px);max-width:1180px;margin:0 auto 18px;padding:0 4px}
+.mantra .mline{flex:1;height:2px;background:linear-gradient(90deg,transparent,var(--pink),var(--cyan),transparent);opacity:.8;box-shadow:0 0 14px var(--pink)}
+.mantra .mtext{text-align:center;flex:none}
+.mantra h2{margin:2px 0 0;font:400 clamp(34px,6.4vw,76px)/1.15 "Yatra One","Zen Kaku Gothic New",serif;color:#fff;text-shadow:3px 3px 0 var(--pink),6px 6px 0 var(--cyan),0 0 28px rgba(255,79,154,.55);animation:mglow 4.5s ease-in-out infinite}
+.mantra small{display:block;font:500 12px "Share Tech Mono",monospace;letter-spacing:.3em;color:var(--cyan);text-transform:none}
+.mantra em{display:block;font:500 13px "Share Tech Mono",monospace;letter-spacing:.22em;font-style:normal;color:var(--y);margin-top:2px;text-transform:uppercase}
+@keyframes mglow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.25) drop-shadow(0 0 10px rgba(127,240,255,.6))}}
+@media(prefers-reduced-motion:reduce){.mantra h2{animation:none}}
+@media(max-width:560px){.mantra .mline{display:none}.mantra small{letter-spacing:.18em;font-size:11px}.mantra em{letter-spacing:.12em;font-size:11px}}
 .sfx{position:absolute;font:900 clamp(30px,4.4vw,56px) "Bungee","Zen Kaku Gothic New";color:var(--cyan);text-shadow:3px 3px 0 var(--pink);transform:rotate(-8deg);left:6%;top:8%;animation:pop 2.4s ease-in-out infinite}
 @keyframes pop{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(-5deg) scale(1.1)}}
 .bubble{position:relative;background:#14082e;color:#fff;border:2px solid var(--cyan);box-shadow:4px 4px 0 var(--y);padding:20px 24px;font-weight:700;font-size:17px;text-align:center}
@@ -86,6 +95,15 @@ section{position:relative;min-height:100vh;padding:96px clamp(16px,4vw,56px) 80p
 @media(max-width:760px){.pages{grid-template-columns:1fr}.hero{grid-row:auto;min-height:480px}}
 </style>
 <section id="manga" data-realm="Realm 1 · <b>Title page</b>">
+  <div class="mantra" aria-label="Tat tvam asi. Thou art that.">
+    <span class="mline" aria-hidden="true"></span>
+    <div class="mtext">
+      <small lang="sa">छान्दोग्य उपनिषद् · ६.८.७</small>
+      <h2 lang="sa">तत् त्वम् असि</h2>
+      <em>Tat tvam asi · Thou art that</em>
+    </div>
+    <span class="mline" aria-hidden="true"></span>
+  </div>
   <div class="pages">
     <div class="pn hero">
       <div class="kata" aria-hidden="true">プラサド</div>
