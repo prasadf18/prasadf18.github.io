@@ -26,7 +26,7 @@ I really respect those people. I knew what I was writing, and it carries a deepe
 I was the only junior dev in the room, sitting in a corner, soaking in insights from people way ahead in the game.
 </blockquote>
 
-You can find that post on [my LinkedIn](https://www.linkedin.com/in/prasad-firame-636a9a227).
+If you can find my LinkedIn, you will find that post there.
 
 It was a great evening. I was 22 then, and I am about to turn 24. A lot of this post is a reflection on how much my thinking has changed since.
 
