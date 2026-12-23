@@ -93,7 +93,7 @@ The way I read it, the self within you is the same as the whole. You do not have
 - Win my first hackathon, if things go well.
 - Publish my first research paper.
 
-I am going to work a lot harder in 2027. More wins are coming from my side.
+I am going to work a lot harder in 2027. More wins are coming from my side. I also plan to take more risks and get out of my comfort zone.
 
 One more thing. Careers are not linear, and your career is a marathon. You can become what you want, whatever you set your vision on. Trust me on this.
 
