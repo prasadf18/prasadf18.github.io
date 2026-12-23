@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="sky" cx="62%" cy="18%" r="75%">
+      <stop offset="0" stop-color="#4a3a08"/>
+      <stop offset="0.45" stop-color="#17140a"/>
+      <stop offset="1" stop-color="#07080b"/>
+    </radialGradient>
+    <radialGradient id="core" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fff3b0" stop-opacity="0.95"/>
+      <stop offset="0.35" stop-color="#ffd23a" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#ffb300" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+  <circle cx="1190" cy="200" r="330" fill="url(#core)"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M1200 -20 L1130 190 L1235 215 L1085 470 L1190 495 L1010 820 L1075 835 L930 1100" stroke="#ffb300" stroke-width="30" opacity="0.55" filter="url(#soft)"/>
+    <path d="M1200 -20 L1130 190 L1235 215 L1085 470 L1190 495 L1010 820 L1075 835 L930 1100" stroke="#ffd23a" stroke-width="13" opacity="0.8" filter="url(#glow)"/>
+    <path d="M1200 -20 L1130 190 L1235 215 L1085 470 L1190 495 L1010 820 L1075 835 L930 1100" stroke="#fff6c8" stroke-width="4.5"/>
+    <path d="M1235 215 L1360 330 L1325 345 L1455 520" stroke="#ffd23a" stroke-width="9" opacity="0.75" filter="url(#glow)"/>
+    <path d="M1235 215 L1360 330 L1325 345 L1455 520" stroke="#fff6c8" stroke-width="3"/>
+    <path d="M1085 470 L960 560 L990 575 L850 700" stroke="#ffd23a" stroke-width="8" opacity="0.7" filter="url(#glow)"/>
+    <path d="M1085 470 L960 560 L990 575 L850 700" stroke="#fff6c8" stroke-width="2.5"/>
+    <path d="M1190 495 L1330 640 L1300 652 L1410 800" stroke="#ffd23a" stroke-width="7" opacity="0.6" filter="url(#glow)"/>
+    <path d="M1190 495 L1330 640 L1300 652 L1410 800" stroke="#fff6c8" stroke-width="2"/>
+  </g>
+  <g fill="#ffe27a">
+    <circle cx="1290" cy="140" r="3"/><circle cx="1010" cy="260" r="2.5"/><circle cx="1420" cy="430" r="3"/>
+    <circle cx="880" cy="420" r="2"/><circle cx="1500" cy="250" r="2"/><circle cx="760" cy="640" r="2.5"/>
+    <circle cx="1560" cy="620" r="2"/><circle cx="1130" cy="700" r="2.5"/><circle cx="1650" cy="150" r="2"/>
+  </g>
+  <path d="M0 1080 L0 930 L180 960 L330 915 L520 975 L700 930 L930 1000 L1150 940 L1370 990 L1560 935 L1740 975 L1920 925 L1920 1080 Z" fill="#050507" opacity="0.92"/>
+</svg>

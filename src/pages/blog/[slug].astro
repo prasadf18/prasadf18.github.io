@@ -22,6 +22,7 @@ const { Content } = await render(post);
 ---
 
 <Layout title={post.data.title} description={excerptOf(post, 200)} keywords={post.data.tags} type="article">
+  {post.data.backdrop && <div class="backdrop" style={`background-image: url('${post.data.backdrop}')`} aria-hidden="true"></div>}
   <h1>{post.data.title}</h1>
 
   <p class="post-meta">
@@ -39,6 +40,21 @@ const { Content } = await render(post);
 </Layout>
 
 <style>
+:global(body:has(.backdrop)) {
+  background: transparent;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
 .post-meta {
   display: flex;
   flex-wrap: wrap;

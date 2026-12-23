@@ -9,6 +9,7 @@ const blog = defineCollection({
     category: z.enum(["technical", "personal"]).default("technical"),
     description: z.string().optional(),
     tags: z.array(z.string()).default([]),
+    backdrop: z.string().optional(),
   }),
 });
 
