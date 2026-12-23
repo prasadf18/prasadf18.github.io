@@ -3,12 +3,10 @@ import Layout from "../layouts/Layout.astro";
 import { getCollection } from "astro:content";
 import { slugOf } from "../lib/posts";
 
-// New writing shows up here. Everything written before this date lives in the archive.
-const NEW_FROM = new Date("2026-12-23");
+// The four latest posts. The full list is on the archive page.
 const recent = (await getCollection("blog"))
-  .filter((p) => p.data.date.valueOf() >= NEW_FROM.valueOf())
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, 5);
+  .slice(0, 4);
 const dmy = (d: Date) => d.toISOString().slice(0, 10).split("-").reverse().join("-");
 
 // Add more Spotify embeds here. Use the track, album or playlist link from Spotify
@@ -82,8 +80,6 @@ const listening = [
       <li><a href="/vault/">The vault</a></li>
     </ul>
   </section>
-
-  <p class="older"><a href="/archive">Where I lived on the internet</a>, the older writing</p>
 
   <section>
     <h2 class="vichar">
@@ -343,12 +339,6 @@ const listening = [
     margin: 0.2rem 0 0;
     color: var(--muted);
     font-size: 0.95rem;
-  }
-  .older {
-    margin: 1.4rem 0 0;
-    font-size: 0.95rem;
-    padding-top: 0.6rem;
-    border-top: 1px solid var(--line);
   }
   .anon {
     display: flex;
