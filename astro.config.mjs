@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://prasadf18.github.io',
+  site: 'https://starvoy.in',
   base: '/',
   integrations: [
     // the vault is private, so keep it out of the sitemap
