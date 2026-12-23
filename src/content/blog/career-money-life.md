@@ -38,6 +38,8 @@ SVS had told me to write. I said I would, and I did try, but I did not like what
 
 I want to travel the world. I want to create something with a lasting impact, for the benefit of all sentient beings. I do not want to spend my life chasing money. Money will come in time, and what I want is to enjoy the work along the way.
 
+We are living in interesting times. The value of code is decreasing because of AI, but who cares. I love engineering. I would learn physics and become a physicist in the future. I love it.
+
 I never liked travelling much. I was a fairly introverted person. I spent a lot of time on the internet talking to strangers, and over time many of them became friends. I now know many interesting people, including very, very senior architects and VCs.
 
 ## Ikigai
@@ -94,6 +96,8 @@ The way I read it, the self within you is the same as the whole. You do not have
 One more thing. Careers are not linear, and your career is a marathon. You can become what you want, whatever you set your vision on. Trust me on this.
 
 And I would say this too: be kind to yourself and to others. Respect other people's time, and your own. Life is too short to burn bridges. If you have known me and I came across as rude, I apologise, and I wish you the best. I am still learning and growing.
+
+My goal through all of this is to become the best version of myself, and to help as many people as I can while doing it.
 
 I will write about how it goes. I am grateful for every opportunity I have had so far. Thank you for reading. LFG!
 
