@@ -10,7 +10,7 @@ I am writing this with a sense of uncertainty I have not felt before. That feeli
 
 ## What I thought I wanted
 
-When I graduated, I had big plans. I was going to win hackathons and move to SF. I might start my own startup, or work for an international company that pays in crores. I also wanted to build rockets and hardware, and become the next Elon Musk. I took it all seriously.
+When I graduated, I had big plans. I was going to win hackathons and move to SF. I might start my own startup, or work for an international company that pays in crores. I also wanted to build rockets and hardware, and become the next Elon Musk. I took it all seriously. 🙂
 
 I also wanted to FIRE: financially independent, retire early. It was a very clean plan, at least in my head.
 
@@ -18,7 +18,7 @@ I also wanted to FIRE: financially independent, retire early. It was a very clea
 
 I worked hard and won an award. It proved I was disciplined enough, but I knew it was not enough. I was happy, a little sad, and I loved what I do, which is engineering.
 
-Around then I went to a meetup and met SVS in person. I had only known him online. I wrote about it right afterwards, and it still captures how I felt. It felt like a Fight Club moment.
+Around then I went to a meetup and met SVS in person. I had only known him online. I wrote about it right afterwards, and it still captures how I felt. It felt like a Fight Club moment. I am quite inspired by him.
 
 I really respect those people. I knew what I was writing, and it carries a deeper meaning for those who know.
 
