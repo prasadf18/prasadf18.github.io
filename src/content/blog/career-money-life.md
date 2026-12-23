@@ -26,10 +26,7 @@ I really respect those people. I knew what I was writing, and it carries a deepe
 I was the only junior dev in the room, sitting in a corner, soaking in insights from people way ahead in the game.
 </blockquote>
 
-<figure class="li-embed">
-<iframe src="https://www.linkedin.com/embed/feed/update/urn:li:activity:7380230650215251968" title="My original meetup post on LinkedIn" height="640" width="100%" frameborder="0" loading="lazy" allowfullscreen style="border:0;border-radius:10px;background:#fff;"></iframe>
-<figcaption><a href="https://www.linkedin.com/feed/update/urn:li:activity:7380230650215251968/">Read the original post on LinkedIn</a></figcaption>
-</figure>
+You can find that post on [my LinkedIn](https://www.linkedin.com/in/prasad-firame-636a9a227).
 
 It was a great evening. I was 22 then, and I am about to turn 24. A lot of this post is a reflection on how much my thinking has changed since.
 
