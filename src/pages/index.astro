@@ -58,12 +58,17 @@ const listening = [
       of business.
     </p>
     <p class="vibe">I talk a lot sometimes, <b>when the vibe matches</b> & write <b>when the mood strikes</b></p>
-    <p class="social">
-      <a href="https://x.com/ace_f18" rel="me" aria-label="Ace on X, @ace_f18">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-        <span>@ace_f18</span>
-      </a>
-    </p>
+    <div class="socialrow">
+      <p class="social">
+        <a href="https://x.com/ace_f18" rel="me" aria-label="Ace on X, @ace_f18">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          <span>@ace_f18</span>
+        </a>
+      </p>
+      <button class="cat cat-a" type="button" aria-label="A cat is sleeping. Shh.">
+        <img src="/cat/cat1.svg" alt="" width="84" height="69" />
+      </button>
+    </div>
   </header>
 
   <section>
@@ -127,16 +132,11 @@ const listening = [
     ))}
   </section>
 
-  <div class="catwrap">
-    <div class="cats">
-      <button class="cat cat-a" type="button" aria-label="A cat is sleeping. Shh.">
-        <img src="/cat/cat1.svg" alt="" width="140" height="114" />
-      </button>
-      <button class="cat cat-b" type="button" aria-label="A cat. Press it to watch it dance.">
-        <span class="bubble" aria-hidden="true">mrrp</span>
-        <img src="/cat/cat2.svg" alt="" width="112" height="114" />
-      </button>
-    </div>
+  <div class="catfoot">
+    <button class="cat cat-b" type="button" aria-label="A cat. Press it to watch it dance.">
+      <span class="bubble" aria-hidden="true">mrrp</span>
+      <img src="/cat/cat2.svg" alt="" width="104" height="106" />
+    </button>
     <p class="catcredit">Cats by <a href="https://himanshusangshetti.com" rel="noopener">Himanshu Sangshetti</a></p>
   </div>
 
@@ -407,16 +407,20 @@ const listening = [
     color: var(--muted);
     min-height: 1em;
   }
-  .catwrap {
+  .socialrow {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .socialrow .social {
+    margin-bottom: 0.2rem;
+  }
+  .catfoot {
     display: flex;
     flex-direction: column;
-    align-items: flex-end;
+    align-items: flex-start;
     margin-top: 1rem;
-  }
-  .cats {
-    display: flex;
-    align-items: flex-end;
-    gap: 0.6rem;
   }
   .cat {
     position: relative;
