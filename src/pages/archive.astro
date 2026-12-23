@@ -15,23 +15,20 @@ const tags = [...counts.entries()]
   .map(([name, count]) => ({ name, slug: tagSlug(name), count }));
 
 const description =
-  "Notes on Postgres, backend systems and the things I build. Personal posts are in the vault.";
+  "Older writing, kept as it was: notes on Postgres, backend systems and the things I built. Personal posts are in the vault.";
 ---
 
-<Layout title="Blogs" description={description} keywords={tags.map((t) => t.name)}>
+<Layout title="Archive" description={description} keywords={tags.map((t) => t.name)}>
   <header class="blog-head">
-    <p class="eyebrow">blog</p>
-    <div class="name-wrap" tabindex="0">
-      <h1 class="name" lang="mr">विचार</h1>
-      <p class="name-meaning">vichār · thoughts</p>
-    </div>
+    <p class="eyebrow">archive</p>
+    <h1 class="arch-title">Where I lived on the internet</h1>
     <p class="note">{description}</p>
   </header>
 
   <nav class="tags" aria-label="Filter posts by tag">
-    <a href="/blogs" class="tag" data-tag="all" aria-current="true">all <span>{posts.length}</span></a>
+    <a href="/archive" class="tag" data-tag="all" aria-current="true">all <span>{posts.length}</span></a>
     {tags.map((t) => (
-      <a href={`/blogs?tags=${t.slug}`} class="tag" data-tag={t.slug}>
+      <a href={`/archive?tags=${t.slug}`} class="tag" data-tag={t.slug}>
         {t.name} <span>{t.count}</span>
       </a>
     ))}
@@ -50,7 +47,7 @@ const description =
           {readingMinutes(post)} min read
           {post.data.tags.length > 0 && <span aria-hidden="true">·</span>}
           {post.data.tags.map((t) => (
-            <a href={`/blogs?tags=${tagSlug(t)}`} class="mini-tag">#{t}</a>
+            <a href={`/archive?tags=${tagSlug(t)}`} class="mini-tag">#{t}</a>
           ))}
         </p>
       </li>
@@ -111,6 +108,8 @@ const description =
   text-transform: lowercase;
   color: var(--muted);
 }
+
+.arch-title { font-size: 1.8rem; margin: 0.2rem 0 0.6rem; }
 
 .name-wrap {
   display: inline-block;

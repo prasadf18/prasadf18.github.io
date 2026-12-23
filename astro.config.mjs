@@ -13,6 +13,7 @@ export default defineConfig({
     '/origin-story': '/vault/#origin-story',
     '/collection': '/vault/#collection',
     // technical notes are part of the blog now
-    '/technical': '/blogs',
+    '/technical': '/archive',
+    '/blogs': '/archive',
   },
 });

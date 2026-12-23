@@ -1,756 +1,176 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prasad Firame</title>
-<meta name="claude:search" content="A personal portfolio site for a backend and AI engineer, styled as a Japanese city pop night: a neon sunset title page, an interactive terminal dojo, and a cultivation mountain of skill realms. Visitors type commands, click map camps, climb to a breakthrough at the summit, request an invite to a private Discord community, and leave an anonymous message on a sealed scroll. Styled like manga panels, a retro console, a topographic trekking map and an ink-wash mountain.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Share+Tech+Mono&family=Yuji+Syuku&family=Yatra+One&display=swap" rel="stylesheet">
-<style is:global>
-:root{color-scheme:dark;--y:#ffd84a;--red:#ff4f9a;--pink:#ff4f9a;--cyan:#7ff0ff;--deep:#1a0b3a;--plum:#2a1250;--ink:#14082e}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;font:16px/1.6 "Zen Kaku Gothic New",system-ui,sans-serif;color:#fff;background:#14082e;overflow-x:clip}
-a{color:inherit}
-section{position:relative;min-height:100vh;padding:96px clamp(16px,4vw,56px) 80px}
-.wrap{max-width:1240px;margin:0 auto}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-</style>
-</head>
-<body>
+---
+import Layout from "../layouts/Layout.astro";
 
-<!-- ============ HUD ============ -->
-<style is:global>
-.hud{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px clamp(12px,3vw,28px);pointer-events:none}
-.hud>*{pointer-events:auto}
-.logo{font:20px "Bungee","Zen Kaku Gothic New";text-decoration:none;color:#fff;background:#14082e;border:2px solid var(--cyan);padding:4px 12px;box-shadow:3px 3px 0 var(--pink);text-shadow:2px 2px 0 var(--pink)}
-.realm{font:700 13px "Zen Kaku Gothic New";background:rgba(20,8,46,.85);color:#fff;border:2px solid var(--cyan);padding:6px 14px;transition:.3s;backdrop-filter:blur(6px);box-shadow:0 0 18px #7ff0ff44}
-.realm b{color:var(--y)}
-.dots{display:flex;gap:8px}
-.dots a{width:14px;height:14px;border-radius:50%;border:2px solid var(--cyan);background:transparent;transition:.25s}
-.dots a.on{background:var(--pink);border-color:var(--pink);transform:scale(1.35);box-shadow:0 0 12px var(--pink)}
-@media(max-width:560px){.realm{display:none}}
-</style>
-<nav class="hud" id="hud">
-  <a class="logo" href="#manga" aria-label="Ace, back to top">ACE</a>
-  <div class="right"><button class="hb" id="sndBtn" type="button" aria-pressed="false" aria-label="Toggle city pop sound">♪ Off</button><button class="hb" id="modeBtn" type="button" aria-pressed="false" aria-label="Switch between sunset and night rain">☀ Sunset</button><div class="dots"><a href="#manga" aria-label="Manga"></a><a href="#dojo" aria-label="Terminal"></a><a href="#peak" aria-label="Cultivation"></a></div></div>
-</nav>
+// Add more Spotify embeds here. Use the track, album or playlist link from Spotify
+// (Share > Copy link) and turn "open.spotify.com/track/ID" into "open.spotify.com/embed/track/ID".
+const listening = [
+  { title: "Starboy", src: "https://open.spotify.com/embed/track/7MXVkk9YMctZqd1Srtv4MB" },
+];
+---
 
-<!-- ============ 1. MANGA ============ -->
-<style is:global>
-#manga{background:linear-gradient(#14082e 0%,#2a1250 38%,#8a2a82 72%,#ff4f9a 100%);padding:80px clamp(16px,4vw,56px) 500px;overflow:hidden}
-#manga:before{content:"";position:absolute;left:50%;bottom:calc(180px - var(--sd,0px));width:min(400px,74vw);aspect-ratio:1;border-radius:50%;background:linear-gradient(#ffd84a,#ff4f9a 75%);
- -webkit-mask:linear-gradient(#000 0 50%,transparent 50% 55%,#000 55% 62%,transparent 62% 68%,#000 68% 76%,transparent 76% 83%,#000 83% 92%,transparent 92%);
- mask:linear-gradient(#000 0 50%,transparent 50% 55%,#000 55% 62%,transparent 62% 68%,#000 68% 76%,transparent 76% 83%,#000 83% 92%,transparent 92%);
- animation:sunbob 6s ease-in-out infinite;pointer-events:none}
-@keyframes sunbob{0%,100%{transform:translateX(-50%)}50%{transform:translate(-50%,10px)}}
-#manga:after{content:"";position:absolute;left:-50%;right:-50%;bottom:-220px;height:400px;background:linear-gradient(#ff4f9acc 2px,transparent 2px) 0 0/100% 44px,linear-gradient(90deg,#ff4f9acc 2px,transparent 2px) 0 0/80px 100%,#14082e;transform:perspective(280px) rotateX(62deg);transform-origin:50% 0;animation:grid var(--gs,1.6s) linear infinite;pointer-events:none}
-@keyframes grid{to{background-position:0 44px,0 0}}
-.loc{display:flex;align-items:center;gap:14px;margin-top:14px;background:rgba(20,8,46,.8);color:#fff;border:2px solid var(--cyan);box-shadow:4px 4px 0 var(--pink);padding:10px 16px 10px 12px;width:max-content;max-width:100%}
-.radar{position:relative;width:40px;height:40px;flex:none;border-radius:50%;background:radial-gradient(circle,#7ff0ff22 0 40%,transparent 41%),conic-gradient(from 0deg,#7ff0ff88,transparent 25%);animation:sweep 2.4s linear infinite;border:1.5px solid #7ff0ff88}
-.radar b{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
-.radar i{position:absolute;inset:50%;border:2px solid var(--cyan);border-radius:50%;animation:ping 2s ease-out infinite}
-.radar i+i{animation-delay:1s}
-@keyframes sweep{to{transform:rotate(360deg)}}
-@keyframes ping{0%{inset:50%;opacity:1}100%{inset:-14px;opacity:0}}
-.lt small{display:block;font:700 11px "Zen Kaku Gothic New";color:var(--cyan);letter-spacing:.15em}
-.lt strong{font:19px/1.1 "Bungee","Zen Kaku Gothic New"}
-.lm{font:14px/1.4 "Share Tech Mono",monospace;color:#b7a8e0;border-left:1px solid #ffffff44;padding-left:12px}
-.lm #locTime{color:#fff;font-size:18px}
-.co{color:#8e7fb8}
-.pages{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);grid-template-rows:auto auto;gap:16px;max-width:1240px;margin:0 auto;position:relative;z-index:2}
-.pn{position:relative;border:2px solid var(--cyan);background:rgba(20,8,46,.62);backdrop-filter:blur(8px);overflow:hidden;box-shadow:8px 8px 0 var(--pink);opacity:0;transform:translateY(30px);animation:slam .7s cubic-bezier(.2,1,.3,1) forwards}
-.pn:nth-child(2){animation-delay:.25s}.pn:nth-child(3){animation-delay:.45s}.pn:nth-child(4){animation-delay:.65s}
-@keyframes slam{to{opacity:1;transform:none}}
-.hero{grid-row:span 2;min-height:560px;display:flex;flex-direction:column;justify-content:flex-end;padding:28px}
-.hero .kata{position:absolute;right:4%;top:4%;font:clamp(60px,11vw,160px)/.95 "Yuji Syuku","Zen Kaku Gothic New";color:var(--pink);writing-mode:vertical-rl;text-shadow:5px 5px 0 var(--cyan)}
-.hero h1{font:clamp(34px,5.6vw,78px)/1.02 "Bungee","Zen Kaku Gothic New";margin:0;position:relative;color:#fff;text-shadow:3px 3px 0 var(--pink),6px 6px 0 var(--cyan)}
-.hero h1 span{display:block;font:700 13px/1 "Zen Kaku Gothic New";letter-spacing:.25em;color:#14082e;background:var(--cyan);width:max-content;padding:6px 12px;margin-bottom:16px;text-shadow:none}
-.hero p{font:700 clamp(15px,1.8vw,19px) "Zen Kaku Gothic New";margin:20px 0 0;background:var(--y);color:#14082e;padding:8px 14px;width:max-content;max-width:100%;box-shadow:4px 4px 0 var(--pink)}
-.mantra{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,34px);max-width:1180px;margin:0 auto 18px;padding:0 4px}
-.mantra .mline{flex:1;height:2px;background:linear-gradient(90deg,transparent,var(--pink),var(--cyan),transparent);opacity:.8;box-shadow:0 0 14px var(--pink)}
-.mantra .mtext{text-align:center;flex:none}
-.mantra h2{margin:2px 0 0;font:400 clamp(34px,6.4vw,76px)/1.15 "Yatra One","Zen Kaku Gothic New",serif;color:#fff;text-shadow:3px 3px 0 var(--pink),6px 6px 0 var(--cyan),0 0 28px rgba(255,79,154,.55);animation:mglow 4.5s ease-in-out infinite}
-.mantra small{display:block;font:500 12px "Share Tech Mono",monospace;letter-spacing:.3em;color:var(--cyan);text-transform:none}
-.mantra em{display:block;font:500 13px "Share Tech Mono",monospace;letter-spacing:.22em;font-style:normal;color:var(--y);margin-top:2px;text-transform:uppercase}
-@keyframes mglow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.25) drop-shadow(0 0 10px rgba(127,240,255,.6))}}
-@media(prefers-reduced-motion:reduce){.mantra h2{animation:none}}
-@media(max-width:560px){.mantra .mline{display:none}.mantra small{letter-spacing:.18em;font-size:11px}.mantra em{letter-spacing:.12em;font-size:11px}}
-.sfx{position:absolute;font:900 clamp(30px,4.4vw,56px) "Bungee","Zen Kaku Gothic New";color:var(--cyan);text-shadow:3px 3px 0 var(--pink);transform:rotate(-8deg);left:6%;top:8%;animation:pop 2.4s ease-in-out infinite}
-@keyframes pop{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(-5deg) scale(1.1)}}
-.bubble{position:relative;background:#14082e;color:#fff;border:2px solid var(--cyan);box-shadow:4px 4px 0 var(--y);padding:20px 24px;font-weight:700;font-size:17px;text-align:center}
-.pn.b{display:grid;place-items:center;padding:26px;background:linear-gradient(135deg,#ff4f9a,#8a2a82);min-height:220px}
-.pn.c{padding:22px;background:rgba(20,8,46,.75);color:#fff;min-height:220px;display:flex;flex-direction:column;justify-content:space-between}
-.pn.c small{color:var(--cyan);font:700 12px "Zen Kaku Gothic New";letter-spacing:.2em;text-transform:uppercase}
-.pn.c strong{font:clamp(17px,2vw,24px)/1.25 "Bungee","Zen Kaku Gothic New";text-shadow:2px 2px 0 var(--pink)}
-.speed{position:absolute;inset:0;background:repeating-linear-gradient(100deg,transparent 0 22px,#7ff0ff12 22px 24px);animation:zoom 1s linear infinite}
-@keyframes zoom{to{background-position:60px 0}}
-.links-m{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.links-m a{font-weight:700;text-decoration:none;border:2px solid var(--cyan);color:var(--cyan);padding:6px 14px;background:rgba(20,8,46,.6);transition:.15s}
-.links-m a:hover{background:var(--cyan);color:#14082e;transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--pink)}
-.next{position:relative;z-index:2;display:block;margin:60px auto 0;width:max-content;font:14px "Bungee","Zen Kaku Gothic New";color:#fff;text-shadow:2px 2px 0 var(--pink);text-decoration:none;border-bottom:3px solid var(--cyan);animation:bob 1.6s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(6px)}}
-@media(max-width:760px){.pages{grid-template-columns:1fr}.hero{grid-row:auto;min-height:480px}}
-</style>
-<section id="manga" data-realm="Realm 1 · <b>Title page</b>">
+<Layout
+  title="Home"
+  description="Prasad Firame, a backend and AI engineer in Pune. Starvoy: writing, projects and the music I keep on repeat."
+>
+  <link
+    slot="head"
+    href="https://fonts.googleapis.com/css2?family=Yatra+One&display=swap"
+    rel="stylesheet"
+  />
+  <script
+    type="application/ld+json"
+    set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Person",
+      name: "Prasad Firame",
+      url: "https://starvoy.in",
+      jobTitle: "Backend and AI Engineer",
+      address: { "@type": "PostalAddress", addressLocality: "Pune", addressCountry: "IN" },
+      sameAs: [
+        "https://github.com/prasadf18",
+        "https://www.linkedin.com/in/prasad-firame-636a9a227",
+        "https://x.com/ace_f18",
+      ],
+    })}
+  />
+
   <div class="mantra" aria-label="Tat tvam asi. Thou art that.">
-    <span class="mline" aria-hidden="true"></span>
-    <div class="mtext">
-      <small lang="sa">छान्दोग्य उपनिषद् · ६.८.७</small>
-      <h2 lang="sa">तत् त्वम् असि</h2>
-      <em>Tat tvam asi · Thou art that</em>
-    </div>
-    <span class="mline" aria-hidden="true"></span>
-  </div>
-  <div class="pages">
-    <div class="pn hero">
-      <div class="kata" aria-hidden="true">プラサド</div>
-      <div class="sfx" aria-hidden="true">ドン!</div>
-      <h1><span>シティポップ · EPISODE 01</span>Prasad<br>Firame</h1>
-      <p>Backend &amp; AI engineer</p>
-      <div class="loc" id="loc" title="Current location">
-        <span class="radar" aria-hidden="true"><i></i><i></i><b></b></span>
-        <span class="lt"><small>Currently in</small><strong>Pune, India</strong></span>
-        <span class="lm"><span id="locTime">--:--</span> IST<br><span class="co">18.52°N 73.86°E</span></span>
-      </div>
-      <div class="links-m">
-        <a href="https://github.com/prasadf18">GitHub</a>
-        <a href="https://www.linkedin.com/in/prasad-firame-636a9a227">LinkedIn</a>
-        <a href="https://x.com/ace_f18" rel="me">X</a>
-        <a href="https://prasadf18.github.io/resume">Resume</a>
-        <a href="https://prasadf18.github.io/blogs">Writing</a>
-      </div>
-    </div>
-    <div class="pn b"><div class="bubble">"<b>Prasad</b>, formerly known as Ace.<br>Still training. Watch this space."</div></div>
-    <div class="pn c"><div class="speed"></div>
-      <small>Previously on…</small>
-      <strong style="position:relative">A gateway load-tested with 1M requests on a laptop.</strong>
-      <span style="position:relative;opacity:.75">Outdoor enthusiast · anime &amp; manga fan · murim most of all</span>
-    </div>
-  </div>
-  <div class="train" aria-hidden="true"></div>
-  <a class="next" href="#dojo">Turn the page → enter the dojo</a>
-</section>
-
-<!-- ============ 2. TERMINAL DOJO ============ -->
-<style is:global>
-#dojo{background:linear-gradient(#14082e,#1a0b3a);color:#e8f8ff;font-family:"Share Tech Mono",monospace}
-#dojo:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(#0000 0 2px,#7ff0ff06 2px 4px)}
-.dj{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;max-width:1240px;margin:0 auto}
-.dj h2{grid-column:1/-1;font:clamp(30px,4.4vw,52px)/1.05 "Bungee","Zen Kaku Gothic New";color:#fff;margin:0;text-shadow:3px 3px 0 var(--pink),6px 6px 0 var(--cyan)}
-.dj h2 small{display:block;font:16px "Share Tech Mono";color:var(--y);text-shadow:none;margin-bottom:8px}
-.term{border:2px solid var(--cyan);background:#0c041c;box-shadow:8px 8px 0 var(--pink);display:flex;flex-direction:column;height:min(560px,70vh)}
-.bar{display:flex;gap:6px;padding:8px 12px;border-bottom:1px solid #7ff0ff44;font-size:14px;color:#b7a8e0;align-items:center}
-.bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.bar i+i{background:#febc2e}.bar i+i+i{background:#28c840;margin-right:8px}
-.out{flex:1;overflow:auto;padding:12px 14px;font-size:15px;line-height:1.5;white-space:pre-wrap}
-.out .c{color:var(--cyan)}.out .a{color:var(--y)}.out .d{color:#8e7fb8}.out a{color:#ff9fd0}
-.in{display:flex;gap:8px;padding:10px 14px;border-top:1px solid #7ff0ff44;font-size:15px}
-.in span{color:var(--y)}
-.in input{flex:1;background:none;border:0;outline:0;color:#fff;font:15px "Share Tech Mono",monospace;caret-color:var(--pink)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 12px}
-.chips button{font:14px "Share Tech Mono",monospace;background:transparent;color:var(--cyan);border:1px solid var(--cyan);padding:4px 10px;cursor:pointer;min-height:36px}
-.chips button:hover,.chips button:focus-visible{background:var(--cyan);color:#14082e;outline:0}
-.svc{border:2px solid var(--pink);padding:16px;background:#1d0a3a;color:#ffd8ea;box-shadow:8px 8px 0 var(--cyan)}
-.svc h3{margin:0 0 4px;font:18px "Bungee","Zen Kaku Gothic New";color:var(--pink)}
-.svc p{margin:0 0 14px;color:#b48ac8;font-size:14px}
-.row{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px dashed #6a3a8a;font-size:15px}
-.row i{width:10px;height:10px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);animation:pulse 1.4s infinite}
-@keyframes pulse{50%{opacity:.35}}
-.row a{text-decoration:none;color:#fff}.row a:hover{color:var(--y)}
-.row em{font-style:normal;color:var(--cyan)}
-.spark{grid-column:2/-1;height:26px;width:100%}
-@media(max-width:860px){.dj{grid-template-columns:1fr}}
-</style>
-<section id="dojo" data-realm="Realm 2 · <b>Terminal dojo</b>" data-dark>
-  <div class="dj">
-    <h2><small>~/prasad $ ./enter --realm=dojo</small>Terminal Dojo</h2>
-    <div class="term">
-      <div class="bar"><i></i><i></i><i></i>prasad@pune: ~</div>
-      <div class="out" id="out" aria-live="polite"></div>
-      <div class="chips" id="chips"></div>
-      <label class="in"><span>prasad@pune:~$</span><input id="cmd" autocomplete="off" spellcheck="false" aria-label="Type a command" placeholder="type help"></label>
-    </div>
-    <aside class="svc">
-      <h3>Running services</h3>
-      <p>Live-looking readout · simulated</p>
-      <div id="svcs"></div>
-    </aside>
-  </div>
-</section>
-
-<!-- ============ 4. CULTIVATION PEAK ============ -->
-<style is:global>
-#peak{background:linear-gradient(#14082e 0%,#2a1250 40%,#7a2a7c 78%,#ff7a6a 100%);color:#fff;overflow:hidden;padding-bottom:0}
-.mtn{position:absolute;left:0;right:0;bottom:0;width:100%;pointer-events:none;will-change:transform}
-.pk{position:relative;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:120px minmax(0,1fr);gap:28px;z-index:2}
-.brush{font:clamp(90px,12vw,160px)/.95 "Yuji Syuku","Zen Kaku Gothic New";color:var(--pink);writing-mode:vertical-rl;text-shadow:4px 4px 0 var(--cyan);position:sticky;top:90px;align-self:start}
-.pk h2{font:clamp(28px,4.2vw,50px)/1.05 "Bungee","Zen Kaku Gothic New";margin:0 0 10px;color:#fff;text-shadow:3px 3px 0 var(--pink)}
-.pk>div>p{max-width:60ch;color:#e6d6ff;margin:0 0 30px}
-.ladder{list-style:none;margin:0;padding:0;display:flex;flex-direction:column-reverse;gap:16px}
-.st{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center;background:rgba(20,8,46,.6);border:2px solid #ff4f9a55;padding:16px 18px;backdrop-filter:blur(4px);opacity:.35;transform:translateX(-20px);transition:.6s}
-.st.lit{opacity:1;transform:none;border-color:var(--pink);box-shadow:5px 5px 0 #ff4f9a55}
-.st.now{border-color:var(--y);box-shadow:5px 5px 0 var(--y)}
-.st .g{font:44px/1 "Yuji Syuku","Zen Kaku Gothic New";color:var(--y);text-align:center;text-shadow:2px 2px 0 var(--pink)}
-.st h3{margin:0;font:700 19px "Zen Kaku Gothic New";color:#fff}
-.st h3 em{font-style:normal;font-weight:400;color:var(--cyan);font-size:14px;margin-left:8px}
-.st p{margin:4px 0 8px;color:#d8c8f5;font-size:15px}
-.qi{height:8px;background:#ffffff1f;overflow:hidden}
-.qi b{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff4f9a,#ffd84a);transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
-.now .qi b{background:linear-gradient(90deg,#ff4f9a,#ffd84a,#fff,#ffd84a);background-size:300% 100%;animation:flow 2s linear infinite}
-@keyframes flow{to{background-position:-300% 0}}
-.summit{position:relative;z-index:2;text-align:center;padding:120px 16px 200px}
-.ring{position:absolute;left:50%;top:44%;width:20px;height:20px;margin:-10px;border-radius:50%;border:3px solid var(--pink);opacity:0}
-.summit.go .ring{animation:burst 1.6s ease-out forwards}.summit.go .ring+.ring{animation-delay:.25s}.summit.go .ring+.ring+.ring{animation-delay:.5s}
-@keyframes burst{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(40)}}
-.summit h2{font:clamp(70px,13vw,170px)/1 "Yuji Syuku","Zen Kaku Gothic New";color:var(--y);margin:0;opacity:0;transform:scale(.6);transition:1s cubic-bezier(.2,1.4,.4,1);text-shadow:4px 4px 0 var(--pink),8px 8px 0 var(--cyan)}
-.summit.go h2{opacity:1;transform:none}
-.summit p{font:700 18px "Zen Kaku Gothic New";color:#fff;margin:10px 0 26px}
-.foot{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:760px;margin:0 auto}
-.foot a{text-decoration:none;color:#fff;border:2px solid var(--cyan);background:rgba(20,8,46,.6);padding:10px 18px;font-weight:700;transition:.2s}
-.foot a:hover{background:var(--pink);border-color:var(--pink);color:#fff;transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--cyan)}
-.mail{margin-top:18px;color:#ffe9f4;font-size:15px}
-@media(max-width:700px){.pk{grid-template-columns:1fr}.brush{position:static;writing-mode:horizontal-tb;font-size:72px}}
-</style>
-<section id="peak" data-realm="Realm 3 · <b>Cultivation</b>" data-dark>
-  <svg class="mtn" id="m1" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true"><path fill="#4a1a6e" d="M0 420V250L120 170 230 230 380 90 520 210 640 140 800 260 950 120 1080 200 1230 80 1440 220V420Z"/></svg>
-  <svg class="mtn" id="m2" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><path fill="#1a0b3a" d="M0 300V200L160 120 300 190 470 60 610 170 760 110 930 200 1090 90 1260 170 1440 110V300Z"/></svg>
-  <div class="pk">
-    <div class="brush" aria-hidden="true">武林</div>
-    <div>
-      <h2>The cultivation path</h2>
-      <p>Every engineer climbs the same mountain one realm at a time. Scroll up the peak: each realm lights up as you pass it.</p>
-      <ol class="ladder" id="ladder"></ol>
-    </div>
-  </div>
-  <!-- ===== inner sect (discord) ===== -->
-  <style is:global>
-.sect{position:relative;z-index:2;max-width:1000px;margin:100px auto 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0;overflow:hidden;border:2px solid var(--cyan);box-shadow:10px 10px 0 var(--pink)}
-.gate{position:relative;min-height:380px;background:radial-gradient(circle at 80% 18%,#ff4f9a44,transparent 45%),linear-gradient(#2a1250,#14082e);display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
-.gate svg{width:100%;max-width:400px;height:auto;display:block}
-.dl,.dr{transform-box:fill-box;transition:transform 1.2s cubic-bezier(.6,0,.2,1)}
-.dl{transform-origin:left center}.dr{transform-origin:right center}
-.sect.open .dl,.sect.open .dr{transform:scaleX(.1)}
-.lan{transform-box:fill-box;transform-origin:50% 0;animation:sway 3s ease-in-out infinite}
-.lan.l2{animation-delay:1.2s}
-.lan ellipse{animation:lglow 2.4s ease-in-out infinite;filter:drop-shadow(0 0 5px #ff4f9a)}
-@keyframes lglow{50%{filter:drop-shadow(0 0 14px #ffb3d9)}}
-.gate:after{content:"";position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;animation:bolt 11s infinite}
-@keyframes bolt{0%,92%,100%{opacity:0}93%{opacity:.55}94%{opacity:0}95.5%{opacity:.35}97%{opacity:0}}
-.ff{position:absolute;width:4px;height:4px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 8px #ffd84a;opacity:0;animation:ff 7s ease-in-out infinite}
-@keyframes ff{0%,100%{opacity:0;transform:translate(0,0)}30%{opacity:1}60%{opacity:.9;transform:translate(24px,-30px)}85%{opacity:0;transform:translate(-14px,-52px)}}
-@keyframes sway{50%{transform:rotate(6deg)}}
-.mist{animation:mist 9s ease-in-out infinite}.mist.m2{animation-delay:3s}
-@keyframes mist{50%{transform:translateX(24px)}}
-.sform{background:#fff1fa;color:#1d0a3a;padding:clamp(22px,4vw,38px)}
-.sform h2{font:clamp(20px,2.6vw,30px)/1.15 "Bungee","Zen Kaku Gothic New";margin:0 0 8px;color:#1d0a3a}
-.sform h2 span{color:#ff2f86}
-.sform>p{margin:0 0 14px;color:#4a3466}
-.perks{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none}
-.perks li{font:500 14px "Zen Kaku Gothic New";background:#1d0a3a0d;border:1px solid #1d0a3a33;border-radius:99px;padding:5px 12px}
-.sform label{display:block;font:700 13px "Zen Kaku Gothic New";margin:12px 0 4px}
-.sform input,.sform textarea{width:100%;font:16px "Zen Kaku Gothic New";color:#1d0a3a;background:#fff;border:2px solid #1d0a3a33;border-radius:8px;padding:11px 12px;outline:0}
-.sform textarea{min-height:84px;resize:vertical}
-.sform input:focus,.sform textarea:focus{border-color:#ff2f86}
-.knock{margin-top:16px;display:inline-flex;align-items:center;gap:10px;font:700 16px "Zen Kaku Gothic New";background:#ff4f9a;color:#fff;border:2px solid #14082e;padding:13px 22px;min-height:48px;cursor:pointer;box-shadow:4px 4px 0 #14082e;transition:.15s}
-.knock:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #14082e}.knock:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #14082e}
-.knock:disabled{opacity:.6;cursor:wait}
-.knock:focus-visible{outline:3px solid #7ff0ff;outline-offset:3px}
-.smsg{min-height:22px;margin-top:10px;font:14px "Zen Kaku Gothic New";color:#b3150a}
-.smsg.ok{color:#1e7a52;font-weight:700}
-@media(max-width:760px){.sect{grid-template-columns:1fr}.gate{min-height:320px}}
-</style>
-  <div class="sect" id="sect">
-        <div class="gate" aria-hidden="true">
-      <svg viewBox="0 0 400 420" role="presentation" preserveAspectRatio="xMidYMax meet">
-        <defs>
-          <radialGradient id="gl" cx="50%" cy="60%" r="70%"><stop offset="0" stop-color="#fff3d6"/><stop offset=".5" stop-color="#ff9fd0"/><stop offset="1" stop-color="#ff4f9a"/></radialGradient>
-        </defs>
-        <circle cx="318" cy="68" r="40" fill="none" stroke="#7ff0ff" stroke-opacity=".35" stroke-width="2"/>
-        <circle cx="318" cy="68" r="32" fill="#ffe9a8"/>
-        <path d="M0 300L50 220 90 260 150 170 210 250 260 190 320 255 370 210 400 270V420H0Z" fill="#3a1560" opacity=".85"/>
-        <path d="M0 330L70 270 130 310 200 250 280 315 340 275 400 320V420H0Z" fill="#1d0a3a"/>
-        <ellipse class="mist" cx="120" cy="338" rx="150" ry="14" fill="#fff" opacity=".07"/>
-        <ellipse class="mist m2" cx="290" cy="352" rx="150" ry="12" fill="#fff" opacity=".07"/>
-        <g stroke="#ffd84a" stroke-width="1.5">
-          <rect x="8" y="316" width="84" height="46" fill="#22103f"/><rect x="4" y="306" width="92" height="10" fill="#5a1740"/>
-          <rect x="308" y="316" width="84" height="46" fill="#22103f"/><rect x="304" y="306" width="92" height="10" fill="#5a1740"/>
-        </g>
-        <rect x="126" y="218" width="148" height="134" fill="url(#gl)"/>
-        <g class="dl"><rect x="126" y="218" width="74" height="134" fill="#a21c58" stroke="#ffd84a" stroke-width="2"/><g fill="#ffd84a"><circle cx="140" cy="240" r="2.6"/><circle cx="140" cy="270" r="2.6"/><circle cx="140" cy="300" r="2.6"/><circle cx="140" cy="330" r="2.6"/><circle cx="160" cy="240" r="2.6"/><circle cx="160" cy="270" r="2.6"/><circle cx="160" cy="300" r="2.6"/><circle cx="160" cy="330" r="2.6"/><circle cx="180" cy="240" r="2.6"/><circle cx="180" cy="270" r="2.6"/><circle cx="180" cy="300" r="2.6"/><circle cx="180" cy="330" r="2.6"/></g><circle cx="192" cy="292" r="5" fill="none" stroke="#ffd84a" stroke-width="2"/></g>
-        <g class="dr"><rect x="200" y="218" width="74" height="134" fill="#a21c58" stroke="#ffd84a" stroke-width="2"/><g fill="#ffd84a"><circle cx="220" cy="240" r="2.6"/><circle cx="220" cy="270" r="2.6"/><circle cx="220" cy="300" r="2.6"/><circle cx="220" cy="330" r="2.6"/><circle cx="240" cy="240" r="2.6"/><circle cx="240" cy="270" r="2.6"/><circle cx="240" cy="300" r="2.6"/><circle cx="240" cy="330" r="2.6"/><circle cx="260" cy="240" r="2.6"/><circle cx="260" cy="270" r="2.6"/><circle cx="260" cy="300" r="2.6"/><circle cx="260" cy="330" r="2.6"/></g><circle cx="208" cy="292" r="5" fill="none" stroke="#ffd84a" stroke-width="2"/></g>
-        <rect x="104" y="170" width="22" height="192" fill="#c2185b"/><rect x="274" y="170" width="22" height="192" fill="#c2185b"/>
-        <rect x="98" y="352" width="34" height="12" fill="#3a2358"/><rect x="268" y="352" width="34" height="12" fill="#3a2358"/>
-        <rect x="104" y="208" width="192" height="10" fill="#8a1f4e"/>
-        <rect x="100" y="156" width="200" height="14" fill="#5a1740"/>
-        <g fill="#ffd84a"><rect x="108" y="160" width="10" height="6"/><rect x="132" y="160" width="10" height="6"/><rect x="156" y="160" width="10" height="6"/><rect x="180" y="160" width="10" height="6"/><rect x="204" y="160" width="10" height="6"/><rect x="228" y="160" width="10" height="6"/><rect x="252" y="160" width="10" height="6"/><rect x="276" y="160" width="10" height="6"/></g>
-        <path d="M40 132Q70 140 90 118H310Q330 140 360 132Q335 162 300 157H100Q65 162 40 132Z" fill="#2a0f3a" stroke="#ff4f9a" stroke-width="2.5"/>
-        <g stroke="#ff4f9a" stroke-opacity=".4" stroke-width="1.2"><path d="M104 122V154"/><path d="M118 122V154"/><path d="M132 122V154"/><path d="M146 122V154"/><path d="M160 122V154"/><path d="M174 122V154"/><path d="M188 122V154"/><path d="M202 122V154"/><path d="M216 122V154"/><path d="M230 122V154"/><path d="M244 122V154"/><path d="M258 122V154"/><path d="M272 122V154"/><path d="M286 122V154"/></g>
-        <rect x="88" y="108" width="224" height="10" fill="#ff4f9a"/><circle cx="88" cy="108" r="8" fill="#ffd84a"/><circle cx="312" cy="108" r="8" fill="#ffd84a"/>
-        <rect x="150" y="172" width="100" height="34" fill="#14082e" stroke="#ffd84a" stroke-width="2"/>
-        <text x="200" y="197" text-anchor="middle" font-family="Yuji Syuku, Zen Kaku Gothic New, serif" font-size="24" fill="#ffd84a">內門</text>
-        <rect x="90" y="364" width="220" height="10" fill="#3a2358"/><rect x="78" y="374" width="244" height="10" fill="#2e1a48"/><rect x="66" y="384" width="268" height="10" fill="#241238"/>
-        <rect x="0" y="394" width="400" height="26" fill="#14082e"/>
-        <g class="lan"><path d="M90 208V224" stroke="#ffd84a" stroke-width="2"/><ellipse cx="90" cy="236" rx="10" ry="13" fill="#ff4f9a"/><rect x="85" y="222" width="10" height="3" fill="#ffd84a"/></g>
-        <g class="lan l2"><path d="M310 208V224" stroke="#ffd84a" stroke-width="2"/><ellipse cx="310" cy="236" rx="10" ry="13" fill="#ff4f9a"/><rect x="305" y="222" width="10" height="3" fill="#ffd84a"/></g>
-      </svg>
-    </div>
-    <form class="sform" id="sectForm" novalidate>
-      <h2>Ping me to join my <span>Discord</span></h2>
-      <p>I run a small, niche community of trusted friends. Invite only. Fair warning: I talk a lot sometimes.</p>
-      <ul class="perks"><li>Backend &amp; AI talk</li><li>Murim &amp; manga</li><li>Treks &amp; travel</li><li>Late-night rambles</li></ul>
-      <label for="dcUser">Your Discord username</label>
-      <input id="dcUser" type="text" maxlength="40" autocomplete="off" placeholder="e.g. wandering.swordsman" required>
-      <label for="dcWhy">How do we know each other? <span style="font-weight:400">(optional)</span></label>
-      <textarea id="dcWhy" maxlength="300" placeholder="Met at a meetup, read your blog, friend of a friend…"></textarea>
-      <input type="text" id="dcWeb" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="knock" id="knockBtn" type="submit">Knock on the gate →</button>
-      <div class="smsg" id="sectMsg" role="status"></div>
-    </form>
+    <small lang="sa">छान्दोग्य उपनिषद् · ६.८.७</small>
+    <p class="sa" lang="sa">तत् त्वम् असि</p>
+    <em>Tat tvam asi · Thou art that</em>
   </div>
 
-  <!-- ===== anonymous scroll ===== -->
-  <style is:global>
-.anon{position:relative;z-index:2;max-width:760px;margin:90px auto 0;padding:0 4px}
-.anon h2{font:clamp(26px,4vw,42px)/1.05 "Bungee","Zen Kaku Gothic New";color:#fff;margin:0 0 8px;text-align:center;text-shadow:3px 3px 0 var(--pink)}
-.anon>p{color:#f3e0ff;text-align:center;margin:0 0 22px}
-.scroll-p{position:relative;background:#fff3e4;color:#2a1c3a;padding:30px clamp(18px,4vw,40px) 26px;box-shadow:10px 10px 0 #14082e;transition:transform .7s cubic-bezier(.6,-0.2,.4,1),opacity .7s}
-.scroll-p:before,.scroll-p:after{content:"";position:absolute;left:-14px;right:-14px;height:22px;border-radius:11px;background:linear-gradient(#ff4f9a,#8a1f60);box-shadow:0 3px 6px #0006}
-.scroll-p:before{top:-11px}.scroll-p:after{bottom:-11px}
-.scroll-p.rolled{transform:scaleY(.06) translateY(-200px);opacity:0}
-.moods{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-.moods button{font:500 15px "Zen Kaku Gothic New";background:transparent;color:#2a1c3a;border:1.5px solid #2a1c3a;border-radius:99px;padding:8px 14px;min-height:44px;cursor:pointer}
-.moods button[aria-pressed=true]{background:#2a1c3a;color:#fff3e4}
-.anon textarea{width:100%;min-height:150px;resize:vertical;background:transparent;border:0;border-bottom:2px dashed #2a1c3a66;font:20px/1.6 "Zen Kaku Gothic New",sans-serif;color:#2a1c3a;outline:0;padding:4px 0}
-.anon textarea:focus{border-bottom-color:#ff2f86}
-.anon input[type=text]{width:100%;background:transparent;border:0;border-bottom:1.5px solid #2a1c3a44;font:16px "Zen Kaku Gothic New";color:#2a1c3a;padding:10px 0;outline:0}
-.anon input[type=text]:focus{border-bottom-color:#ff2f86}
-.hp{position:absolute;left:-9999px}
-.sendrow{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:18px;flex-wrap:wrap}
-.cnt{font:14px "Zen Kaku Gothic New";color:#7a5a8a}
-.seal{position:relative;width:74px;height:74px;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,#ff7ab8,#c2185b 70%);color:#fff;font:30px/1 "Yuji Syuku","Zen Kaku Gothic New";box-shadow:0 4px 0 #6d0c3a,0 8px 18px #0006;transition:.15s}
-.seal:hover{transform:translateY(-2px) rotate(-6deg)}.seal:active{transform:translateY(3px);box-shadow:0 1px 0 #6d0c3a}
-.seal:disabled{filter:grayscale(.6);cursor:wait}
-.seal:focus-visible{outline:3px solid #7ff0ff;outline-offset:4px}
-.stamp{position:absolute;right:28px;bottom:28px;width:90px;height:90px;border:4px solid #c2185b;border-radius:50%;color:#c2185b;display:grid;place-items:center;font:34px "Yuji Syuku","Zen Kaku Gothic New";transform:scale(3) rotate(-20deg);opacity:0;pointer-events:none}
-.stamp.on{animation:stampin .35s cubic-bezier(.3,1.6,.5,1) forwards}
-@keyframes stampin{to{transform:scale(1) rotate(-12deg);opacity:.9}}
-.bird{position:absolute;left:50%;top:40%;width:70px;opacity:0;pointer-events:none}
-.bird.fly{animation:fly 1.8s ease-in forwards}
-.bird .w{transform-origin:50% 100%;animation:flap .18s ease-in-out infinite alternate}
-@keyframes flap{to{transform:scaleY(-.6)}}
-@keyframes fly{0%{opacity:1;transform:translate(-50%,0) scale(.6)}100%{opacity:0;transform:translate(320px,-420px) scale(1.2)}}
-.done{display:none;text-align:center;padding:40px 10px}
-.done.on{display:block;animation:slam .5s cubic-bezier(.2,1.6,.4,1)}
-.done b{display:block;font:clamp(40px,7vw,64px) "Yuji Syuku","Zen Kaku Gothic New";color:var(--y);text-shadow:3px 3px 0 var(--pink)}
-.done button{margin-top:16px;font:500 15px "Zen Kaku Gothic New";background:transparent;color:#fff;border:2px solid var(--cyan);padding:10px 18px;min-height:44px;cursor:pointer}
-.msg{min-height:22px;margin-top:10px;font:14px "Zen Kaku Gothic New";color:#b3150a}
-</style>
-  <div class="anon" id="anon">
-    <h2>Leave a secret scroll</h2>
-    <p>Fully anonymous. No name, no email, no tracking. Say hi, ask anything, roast my code.</p>
-    <form class="scroll-p" id="scrollForm" novalidate>
-      <div class="moods" id="moods" role="group" aria-label="Kind of message">
-        <button type="button" data-m="Hello" aria-pressed="true">Just saying hi</button>
-        <button type="button" data-m="Question" aria-pressed="false">A question</button>
-        <button type="button" data-m="Collab" aria-pressed="false">Let's build something</button>
-        <button type="button" data-m="Feedback" aria-pressed="false">Honest feedback</button>
-        <button type="button" data-m="Murim" aria-pressed="false">Murim recs</button>
-      </div>
-      <label for="anonMsg" class="hp">Your message</label>
-      <textarea id="anonMsg" maxlength="600" placeholder="Write on the scroll…" required></textarea>
-      <input type="text" id="anonAlias" maxlength="40" placeholder="Sign as (optional alias, e.g. wandering swordsman)" aria-label="Optional alias">
-      <input type="text" id="anonWeb" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <div class="sendrow">
-        <span class="cnt" id="anonCnt">0 / 600</span>
-        <button class="seal" id="sealBtn" type="submit" aria-label="Seal and send">封</button>
-      </div>
-      <div class="msg" id="anonErr" role="status"></div>
-      <div class="stamp" id="stamp">送</div>
-    </form>
-    <svg class="bird" id="bird" viewBox="0 0 70 40" aria-hidden="true"><path class="w" d="M30 20Q20 0 4 6Q18 12 26 22Z" fill="#f3e6c4"/><ellipse cx="38" cy="24" rx="16" ry="8" fill="#f3e6c4"/><circle cx="52" cy="20" r="6" fill="#f3e6c4"/><path d="M57 19l7 2-7 2z" fill="#ffb000"/><rect x="32" y="22" width="9" height="5" rx="2" fill="#c0392b"/><path class="w" d="M40 20Q52 2 64 8Q50 12 44 22Z" fill="#fff"/></svg>
-    <div class="done" id="anonDone"><b>送達</b><p>Your scroll is on its way. I read every one.</p><button type="button" id="anonAgain">Write another</button></div>
-  </div>
-
-  <div class="summit" id="summit">
-    <div class="ring"></div><div class="ring"></div><div class="ring"></div>
-    <h2>突破</h2>
-    <p>Breakthrough. You reached the summit. Let's talk.</p>
-    <div class="foot">
+  <header class="intro">
+    <h1>Prasad Firame</h1>
+    <p class="kana" lang="ja">プラサド</p>
+    <p class="role">Backend and AI engineer in Pune, India.</p>
+    <p>
+      I build backend systems and AI agents, and write notes on Postgres and the things I learn along
+      the way. I also work on <a href="https://acelabs-hq.github.io/acelabs/">ACE Labs</a> on the side.
+      Formerly known as Ace.
+    </p>
+    <p class="links">
       <a href="https://github.com/prasadf18">GitHub</a>
       <a href="https://www.linkedin.com/in/prasad-firame-636a9a227">LinkedIn</a>
       <a href="https://x.com/ace_f18" rel="me">X</a>
-      <a href="https://prasadf18.github.io/resume">Resume</a>
-      <a href="https://prasadf18.github.io/blogs">विचार blog</a>
-      <a href="https://prasadf18.github.io/murim/">武林 murim</a>
-      <a href="https://prasadf18.github.io/tools">Tools</a>
-      <a href="https://prasadf18.github.io/domains">Domains</a>
-      <a href="https://prasadf18.github.io/vault/">The vault</a>
-    </div>
-    <div class="mail">pfirame18@gmail.com · <a href="mailto:pfirame18@gmail.com" style="color:#ffd84a">send a scroll</a></div>
-  </div>
-</section>
+      <a href="/resume">Resume</a>
+      <a href="/archive">Archive</a>
+    </p>
+  </header>
 
-<style is:global>
-#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45}
-#nightveil{position:fixed;inset:0;background:#0a1030;mix-blend-mode:multiply;opacity:0;pointer-events:none;z-index:40}
-#stars{position:fixed;inset:0;pointer-events:none;z-index:41}
-#stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 4px #fff;opacity:0;transition:opacity 1.2s}
-#stars i.on{opacity:.9;animation:tw 3s ease-in-out infinite}
-@keyframes tw{50%{opacity:.3}}
-#wipe{position:fixed;inset:0;z-index:60;pointer-events:none;background:linear-gradient(90deg,#ff4f9a 0 60%,#7ff0ff 60% 100%);transform:scaleX(0);transform-origin:left}
-#wipe.go{animation:wipe .7s cubic-bezier(.7,0,.3,1)}
-@keyframes wipe{0%{transform:scaleX(0);transform-origin:left}45%{transform:scaleX(1);transform-origin:left}55%{transform:scaleX(1);transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
-.glitch{animation:glitch .6s steps(2)}
-@keyframes glitch{0%{transform:none}20%{transform:translate(-5px,2px);text-shadow:4px 0 #7ff0ff,-4px 0 #ff4f9a}40%{transform:translate(5px,-2px)}60%{transform:translate(-3px,0);text-shadow:-4px 0 #7ff0ff,4px 0 #ff4f9a}100%{transform:none}}
-.ticker{position:fixed;right:8px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font:14px/1 "Yuji Syuku","Zen Kaku Gothic New";letter-spacing:.5em;color:#ffffff66;pointer-events:none;z-index:30;white-space:nowrap}
-@media(max-width:760px){.ticker{display:none}}
-.boot{display:none;position:fixed;inset:0;z-index:100;background:#0a0418;color:#7ff0ff;font:15px/1.8 "Share Tech Mono",monospace;padding:14vh 8vw;transition:opacity .6s;cursor:pointer}
-.boot.on{display:block}.boot.out{opacity:0}
-.boot:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(#0000 0 2px,#7ff0ff0a 2px 4px)}
-.boot b{color:#ff4f9a}.boot em{color:#ffd84a;font-style:normal}
-.right{display:flex;align-items:center;gap:10px}
-.hb{font:700 12px "Zen Kaku Gothic New";background:rgba(20,8,46,.85);color:#fff;border:2px solid var(--cyan);padding:5px 10px;cursor:pointer;min-height:32px;backdrop-filter:blur(6px)}
-.hb:hover,.hb[aria-pressed=true]{background:var(--cyan);color:#14082e}
-@media(max-width:560px){.hb{padding:5px 7px}}
-.train{position:absolute;left:0;bottom:180px;width:460px;height:16px;z-index:1;pointer-events:none;background:#1a0b3a;border-radius:8px 18px 3px 3px;box-shadow:0 0 14px #7ff0ff55;transform:translateX(-500px);animation:train 18s linear infinite}
-.train:before{content:"";position:absolute;left:14px;right:36px;top:4px;height:5px;background:repeating-linear-gradient(90deg,#ffd84a 0 14px,transparent 14px 22px)}
-.train:after{content:"";position:absolute;right:0;bottom:3px;width:28px;height:6px;background:var(--pink);border-radius:0 8px 0 0}
-@keyframes train{to{transform:translateX(110vw)}}
-body.rain{--pink:#4aa3ff;--red:#4aa3ff;--y:#7ff0ff}
-body.rain #manga{background:linear-gradient(#03050f 0%,#0a1633 45%,#123a5a 80%,#1c6a8a 100%)}
-body.rain #manga:before{background:linear-gradient(#9fe8ff,#3a7bff 75%)}
-body.rain #manga:after{background:linear-gradient(#4aa3ffcc 2px,transparent 2px) 0 0/100% 44px,linear-gradient(90deg,#4aa3ffcc 2px,transparent 2px) 0 0/80px 100%,#04081a}
-body.rain .pn.b{background:linear-gradient(135deg,#1c6a8a,#0a1633)}
-body.rain #dojo{background:linear-gradient(#03050f,#0a1633)}
-body.rain #peak{background:linear-gradient(#03050f 0%,#0a1633 40%,#123a5a 78%,#1c6a8a 100%)}
-</style>
-<canvas id="fx" aria-hidden="true"></canvas>
-<div id="nightveil" aria-hidden="true"></div>
-<div id="stars" aria-hidden="true"></div>
-<div id="wipe" aria-hidden="true"></div>
-<div class="ticker" aria-hidden="true">武林 · 突破 · 夜 · 開発 · 夢 · 道</div>
-<div class="boot" id="boot" aria-hidden="true"><div id="bootTxt"></div></div>
+  <section>
+    <h2>Starvoy</h2>
+    <p class="crawl">A long time ago, in a galaxy far, far away… okay, in Pune.</p>
+    <p>
+      Starvoy is the name of this corner of the internet. The rest of it is a few places to wander:
+    </p>
+    <ul class="plain">
+      <li><a href="/space/">Known Worlds</a>, a space explorer</li>
+      <li><a href="/murim/"><span lang="ja">武林</span> murim</a>, for the martial arts stories I love</li>
+      <li><a href="/tools">Tools</a></li>
+      <li><a href="/vault/">The vault</a></li>
+      <li><a href="/archive">Where I lived on the internet</a>, my older writing</li>
+    </ul>
+  </section>
 
-<script is:inline>
-{
-const P = [
-  {id:"igl", name:"inference-gateway-lab", url:"https://github.com/prasadf18/inference-gateway-lab",
-   text:"FastAPI and gRPC gateway with per-key rate limiting and Prometheus metrics, load-tested with 1M requests on a laptop against a simulated model.",
-   tags:["Python","FastAPI","gRPC","Prometheus"], x:300, y:400, ms:38},
-  {id:"pgo", name:"proxygo", url:"https://github.com/prasadf18/proxygo",
-   text:"HTTP reverse proxy with a TTL cache in Go, written over raw TCP without net/http/httputil.",
-   tags:["Go","TCP","Caching"], x:520, y:250, ms:4},
-  {id:"kw", name:"Known Worlds", url:"https://prasadf18.github.io/space/",
-   text:"An interactive space explorer I build on in my spare time.",
-   tags:["Web","3D","Space"], x:740, y:390, ms:16},
-  {id:"ace", name:"ACE Labs", url:"https://acelabs-hq.github.io/acelabs/",
-   text:"A side project I'm building in my free time, on its own footing.",
-   tags:["Side quest","In progress"], x:880, y:150, ms:22}
-];
-const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  <section>
+    <h2>Listening</h2>
+    <p>On repeat lately.</p>
+    {listening.map((l) => (
+      <iframe
+        class="spotify"
+        title={`Spotify: ${l.title}`}
+        src={`${l.src}?utm_source=generator`}
+        width="100%"
+        height="152"
+        frameborder="0"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy"
+      ></iframe>
+    ))}
+  </section>
 
-/* ---------- live location clock ---------- */
-const locTime = document.getElementById("locTime");
-const tickLoc = () => locTime.textContent = new Date().toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false});
-tickLoc(); setInterval(tickLoc, 1000);
+  <p class="sign" lang="ja">また会いましょう</p>
+</Layout>
 
-/* ---------- HUD: realm indicator ---------- */
-const hud = document.getElementById("hud");
-const secs = [...document.querySelectorAll("section")], dots = [...document.querySelectorAll(".dots a")];
-const secObs = new IntersectionObserver(es => es.forEach(e => {
-  if (!e.isIntersecting) return;
-  const i = secs.indexOf(e.target);
-  hud.classList.toggle("dark", "dark" in e.target.dataset);
-  dots.forEach((d, j) => d.classList.toggle("on", j === i));
-}), {rootMargin:"-45% 0px -50% 0px"});
-secs.forEach(s => secObs.observe(s));
-
-/* ---------- TERMINAL ---------- */
-const out = document.getElementById("out"), cmd = document.getElementById("cmd");
-const line = (h, cls) => { const d = document.createElement("div"); if (cls) d.className = cls; d.innerHTML = h; out.appendChild(d); out.scrollTop = out.scrollHeight; };
-const C = {
-  help: () => `<span class="a">commands</span>\n  whoami      who is prasad\n  ls          list projects\n  where       current location\n  cat &lt;name&gt;  open a project (try: cat proxygo)\n  stack       tools I fight with\n  links       where to find me\n  realm       current cultivation stage\n  ping        test the connection\n  clear       wipe the screen\n  discord     join the inner sect
-  hire        …you know what this does`,
-  whoami: () => `<span class="c">Prasad Firame</span> <span class="d">(formerly known as Ace)</span>\nBackend and AI engineer\ncurrently in: <span class="a">Pune, India</span>  (type <span class="c">where</span>)\nOutdoor enthusiast. Anime and manga fan (murim most of all). Trekking and travel.\nWriting notes on Postgres and agents.`,
-  ls: () => P.map(p => `<span class="c">drwxr-x</span>  ${esc(p.id.padEnd(5))} <a href="${p.url}">${esc(p.name)}/</a>`).join("\n"),
-  stack: () => `Python · FastAPI · gRPC · Go · Postgres · Prometheus · raw TCP · agents`,
-  links: () => `<a href="https://github.com/prasadf18">github.com/prasadf18</a>\n<a href="https://www.linkedin.com/in/prasad-firame-636a9a227">linkedin/prasad-firame</a>\n<a href="https://x.com/ace_f18">x.com/ace_f18</a>\n<a href="https://prasadf18.github.io/resume">resume</a>  <a href="https://prasadf18.github.io/blogs">writing</a>\nmail: pfirame18@gmail.com`,
-  where: () => `<span class="c">● live</span> location\n  city   <span class="a">Pune, Maharashtra, India</span>\n  coords 18.5204°N, 73.8567°E\n  local  ${new Date().toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit"})} IST`,
-  realm: () => `realm: <span class="a">backend &amp; AI</span>\nstage: <span class="c">going deeper</span>`,
-  ping: () => `PING prasad (127.0.0.1): 56 bytes\n64 bytes: seq=0 ttl=64 time=0.04 ms\n64 bytes: seq=1 ttl=64 time=0.03 ms\n<span class="c">--- prasad is awake ---</span>`,
-  hire: () => `<span class="a">[ok]</span> opening channel…\nmail <span class="c">pfirame18@gmail.com</span> or <a href="https://www.linkedin.com/in/prasad-firame-636a9a227">LinkedIn</a>. I reply fast.`,
-  discord: () => `<span class="a">inner sect</span>: a small Discord of trusted friends, invite only.
-warning: I talk a lot sometimes.
-→ <a href="#sect">knock on the gate</a> with your Discord username and I'll ping you.`,
-  sudo: () => `<span class="a">nice try.</span> this incident will be reported to the sect elders.`,
-  clear: () => { out.innerHTML = ""; return null; }
-};
-function run(raw) {
-  const v = raw.trim(); if (!v) return;
-  line(`<span class="a">prasad@pune:~$</span> ${esc(v)}`);
-  const [c, ...a] = v.toLowerCase().split(/\s+/);
-  let r;
-  if (c === "cat") {
-    const p = P.find(p => p.id === a[0] || p.name.toLowerCase().replace(/\s+/g,"-") === a.join("-") || p.name.toLowerCase() === a.join(" "));
-    r = p ? `<span class="c"># ${esc(p.name)}</span>\n${esc(p.text)}\ntags: ${p.tags.map(esc).join(", ")}\n→ <a href="${p.url}">${esc(p.url)}</a>` : `cat: ${esc(a.join(" ") || "?")}: no such scroll. try <span class="c">ls</span>`;
-  } else r = C[c] ? C[c]() : `${esc(c)}: command not found. type <span class="c">help</span>`;
-  if (r !== null && r !== undefined) line(r);
-}
-cmd.addEventListener("keydown", e => { if (e.key === "Enter") { run(cmd.value); cmd.value = ""; } });
-document.getElementById("chips").innerHTML = ["help","whoami","where","ls","cat proxygo","discord","hire","clear"].map(c => `<button type="button" data-c="${c}">${c}</button>`).join("");
-document.getElementById("chips").addEventListener("click", e => { const b = e.target.closest("button"); if (b) run(b.dataset.c); });
-
-const boot = ["[ 0.001] booting prasad-os v23.7 …","[ 0.112] loading kernel: backend.ko ai.ko murim.ko","[ 0.240] mounting /projects … 4 found","[ 0.388] starting services … <span class='c'>ok</span>","",`welcome, traveller. type <span class="c">help</span> or tap a command below.`];
-let booted = false;
-new IntersectionObserver((es, o) => { if (es[0].isIntersecting && !booted) { booted = true; o.disconnect(); boot.forEach((b, i) => setTimeout(() => line(b, i < 4 ? "d" : ""), i * 260)); } }, {threshold:.3}).observe(document.getElementById("dojo"));
-
-/* services panel with sparklines */
-const svcs = document.getElementById("svcs");
-svcs.innerHTML = P.map(p => `<div class="row"><i></i><a href="${p.url}">${esc(p.name)}</a><em id="ms-${p.id}">${p.ms}ms</em><canvas class="spark" id="sp-${p.id}"></canvas></div>`).join("");
-const series = Object.fromEntries(P.map(p => [p.id, Array.from({length:40}, () => p.ms)]));
-function spark() {
-  P.forEach(p => {
-    const s = series[p.id]; s.shift(); s.push(Math.max(1, p.ms + (Math.random() - .5) * p.ms * .6));
-    const cv = document.getElementById("sp-" + p.id), w = cv.clientWidth, h = cv.clientHeight; if (!w) return;
-    cv.width = w * 2; cv.height = h * 2; const x = cv.getContext("2d"); x.scale(2, 2);
-    const mx = Math.max(...s) * 1.2; x.strokeStyle = "#7ff0ff"; x.lineWidth = 1.5; x.beginPath();
-    s.forEach((v, i) => { const px = i / (s.length - 1) * w, py = h - v / mx * h; i ? x.lineTo(px, py) : x.moveTo(px, py); }); x.stroke();
-    document.getElementById("ms-" + p.id).textContent = Math.round(s[s.length - 1]) + "ms";
-  });
-}
-spark(); setInterval(spark, 900);
-
-/* ---------- CULTIVATION ---------- */
-const R = [
-  {g:"練氣", n:"Qi Gathering", e:"first steps", t:"Learned to code, broke things, learned why they broke.", q:100},
-  {g:"築基", n:"Foundation", e:"backend", t:"APIs, Postgres, queues. The plumbing every product stands on.", q:100},
-  {g:"金丹", n:"Golden Core", e:"systems", t:"Proxies over raw TCP, caches, rate limiters, metrics. Load-testing to 1M requests.", q:100},
-  {g:"元嬰", n:"Nascent Soul", e:"AI infra · current realm", t:"Inference gateways and agents. Going deeper.", q:62, now:1}
-];
-document.getElementById("ladder").innerHTML = R.map(r => `<li class="st${r.now ? " now" : ""}" data-q="${r.q}"><div class="g">${r.g}</div><div><h3>${r.n}<em>${r.e}</em></h3><p>${r.t}</p><div class="qi"><b></b></div></div></li>`).join("");
-const stObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("lit"); e.target.querySelector(".qi b").style.width = e.target.dataset.q + "%"; } }), {threshold:.6});
-document.querySelectorAll(".st").forEach(s => stObs.observe(s));
-const sumObs = new IntersectionObserver(es => { if (es[0].isIntersecting) document.getElementById("summit").classList.add("go"); }, {threshold:.4});
-sumObs.observe(document.getElementById("summit"));
-
-/* scroll-driven: mountains parallax */
-const peak = document.getElementById("peak"), m1 = document.getElementById("m1"), m2 = document.getElementById("m2");
-let ticking = false;
-function onScroll() {
-  ticking = false;
-  const pr = peak.getBoundingClientRect(), f = Math.max(0, -pr.top);
-  m1.style.transform = `translateY(${-f * .08}px)`; m2.style.transform = `translateY(${-f * .02}px)`;
-}
-addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
-onScroll();
-
-/* ---------- ANONYMOUS SCROLL ----------
-   Paste your Formspree form URL here (free at formspree.io → New form → copy the endpoint).
-   Messages then arrive in your email. Until it's set, the form says it isn't connected. */
-const INBOX = "https://formspree.io/f/mwlbnjoy";
-const form = document.getElementById("scrollForm"), ta = document.getElementById("anonMsg"), alias = document.getElementById("anonAlias");
-const cnt = document.getElementById("anonCnt"), err = document.getElementById("anonErr"), seal = document.getElementById("sealBtn");
-const moods = document.getElementById("moods"), done = document.getElementById("anonDone"), stamp = document.getElementById("stamp"), bird = document.getElementById("bird");
-let mood = "Hello";
-moods.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; mood = b.dataset.m; moods.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); });
-ta.addEventListener("input", () => { cnt.textContent = ta.value.length + " / 600"; err.textContent = ""; });
-form.addEventListener("submit", async e => {
-  e.preventDefault();
-  const text = ta.value.trim();
-  if (text.length < 2) { err.textContent = "The scroll is empty. Write something first."; ta.focus(); return; }
-  if (document.getElementById("anonWeb").value) return;
-  if (!INBOX) { err.textContent = "This inbox isn't connected yet, so nothing was sent."; return; }
-  seal.disabled = true; err.textContent = "Sealing…";
-  try {
-    const r = await fetch(INBOX, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ kind: mood, message: text, alias: alias.value.trim() || "anonymous", _subject: "New secret scroll (" + mood + ")" }) });
-    if (!r.ok) throw new Error(r.status);
-    const j = await r.json().catch(() => ({}));
-    if (j.ok === false || j.errors) throw new Error("rejected");
-    err.textContent = "";
-    stamp.classList.add("on");
-    setTimeout(() => { form.classList.add("rolled"); bird.classList.remove("fly"); void bird.offsetWidth; bird.classList.add("fly"); }, 450);
-    setTimeout(() => { form.style.display = "none"; done.classList.add("on"); }, 1200);
-  } catch (x) {
-    err.textContent = "The messenger bird couldn't get through. Please try again in a moment.";
-  } finally { seal.disabled = false; }
-});
-const sect = document.getElementById("sect"), sForm = document.getElementById("sectForm"), dcUser = document.getElementById("dcUser"),
-  dcWhy = document.getElementById("dcWhy"), sMsg = document.getElementById("sectMsg"), knock = document.getElementById("knockBtn");
-sForm.addEventListener("submit", async e => {
-  e.preventDefault();
-  const u = dcUser.value.trim();
-  sMsg.className = "smsg";
-  if (u.length < 2) { sMsg.textContent = "Add your Discord username so I can find you."; dcUser.focus(); return; }
-  if (document.getElementById("dcWeb").value) return;
-  if (!INBOX) { sMsg.textContent = "This inbox isn't connected yet, so nothing was sent."; return; }
-  knock.disabled = true; sMsg.textContent = "Knocking…";
-  try {
-    const r = await fetch(INBOX, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ kind: "Discord invite request", discord: u, note: dcWhy.value.trim() || "-", _subject: "Discord invite request from " + u }) });
-    if (!r.ok) throw new Error(r.status);
-    const j = await r.json().catch(() => ({}));
-    if (j.ok === false || j.errors) throw new Error("rejected");
-    sect.classList.add("open"); sMsg.classList.add("ok");
-    sMsg.textContent = "The gate heard you. I'll send you an invite on Discord if it's a fit.";
-    sForm.reset();
-  } catch (x) {
-    sMsg.textContent = "The gatekeeper didn't hear that. Please try again in a moment.";
-  } finally { knock.disabled = false; }
-});
-document.getElementById("anonAgain").addEventListener("click", () => {
-  form.reset(); cnt.textContent = "0 / 600"; stamp.classList.remove("on"); form.classList.remove("rolled");
-  form.style.display = ""; done.classList.remove("on"); ta.focus();
-});
-}
-</script>
-
-
-<script is:inline>
-{
-const $ = id => document.getElementById(id);
-const body = document.body, reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
-
-/* ---------- mode: sunset / night rain ---------- */
-const modeBtn = $("modeBtn");
-function setMode(m) {
-  const rain = m === "rain";
-  body.classList.toggle("rain", rain);
-  modeBtn.textContent = rain ? "☔ Night rain" : "☀ Sunset";
-  modeBtn.setAttribute("aria-pressed", rain);
-  try { localStorage.setItem("pf-mode", m); } catch (e) {}
-}
-modeBtn.addEventListener("click", () => setMode(body.classList.contains("rain") ? "sun" : "rain"));
-try { if (localStorage.getItem("pf-mode") === "rain") setMode("rain"); } catch (e) {}
-
-/* ---------- sound: tiny city pop synth, off by default ---------- */
-const sndBtn = $("sndBtn");
-let ac = null, master = null, timer = 0, beat = 0, on = false;
-const CH = [[174.61,220,261.63,329.63],[164.81,196,246.94,293.66],[146.83,174.61,220,261.63],[196,246.94,293.66,349.23]];
-function tone(f, t, d, type, g) {
-  const o = ac.createOscillator(), v = ac.createGain();
-  o.type = type; o.frequency.value = f;
-  v.gain.setValueAtTime(0.0001, t); v.gain.exponentialRampToValueAtTime(g, t + .04); v.gain.exponentialRampToValueAtTime(0.0001, t + d);
-  o.connect(v); v.connect(master); o.start(t); o.stop(t + d + .05);
-}
-function tick() {
-  const t = ac.currentTime + .05, ch = CH[(beat >> 3) % 4];
-  if (beat % 8 === 0) ch.forEach(f => tone(f, t, 4.2, "triangle", .05));
-  tone(ch[(beat * 3) % 4] * 2, t, .45, "sine", .07);
-  if (beat % 4 === 0) tone(ch[0] / 2, t, .6, "sine", .11);
-  beat++;
-}
-sndBtn.addEventListener("click", async () => {
-  if (!ac) {
-    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-    ac = new AC(); master = ac.createGain(); master.gain.value = .9;
-    const lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1400;
-    master.connect(lp); lp.connect(ac.destination);
+<style>
+  .mantra {
+    text-align: center;
+    margin: 0 0 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--line);
   }
-  on = !on;
-  if (on) { await ac.resume(); timer = setInterval(tick, 500); tick(); } else { clearInterval(timer); ac.suspend(); }
-  sndBtn.textContent = on ? "♪ On" : "♪ Off"; sndBtn.setAttribute("aria-pressed", on);
-});
+  .mantra small {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+  .mantra .sa {
+    font-family: "Yatra One", "Noto Serif Devanagari", "Nirmala UI", serif;
+    font-size: clamp(2.4rem, 9vw, 3.6rem);
+    line-height: 1.3;
+    margin: 0.4rem 0 0.2rem;
+  }
+  .mantra em {
+    font-size: 0.9rem;
+    color: var(--muted);
+    font-style: normal;
+    letter-spacing: 0.06em;
+  }
 
-/* ---------- boot-up intro (once per session) ---------- */
-const boot = $("boot"), bt = $("bootTxt");
-let bootDone = true;
-try { bootDone = reduce || sessionStorage.getItem("pf-boot") === "1"; } catch (e) {}
-if (!bootDone) {
-  const L = ["<b>PRASAD-OS</b> 起動中 …", "[ ok ] loading backend.ko ai.ko murim.ko", "[ ok ] warming up the sunset", "[ ok ] 夜モード · night mode ready", "", "<em>ようこそ · welcome</em>"];
-  boot.classList.add("on"); boot.setAttribute("aria-hidden", "false");
-  let i = 0, stop = 0;
-  const end = () => { clearInterval(stop); try { sessionStorage.setItem("pf-boot", "1"); } catch (e) {} boot.classList.add("out"); setTimeout(() => boot.remove(), 700); };
-  stop = setInterval(() => { if (i < L.length) { bt.innerHTML += L[i++] + "<br>"; } else { clearInterval(stop); setTimeout(end, 500); } }, 280);
-  boot.addEventListener("click", end); addEventListener("keydown", end, {once:true});
-}
+  .intro h1 {
+    font-size: 2rem;
+    margin-bottom: 0.2rem;
+  }
+  .kana {
+    margin: 0 0 0.6rem;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+  }
+  .role {
+    color: var(--muted);
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.1rem;
+    margin-top: 1.2rem;
+  }
 
-/* ---------- gate fireflies ---------- */
-const gate = document.querySelector(".gate");
-for (let i = 0; i < 14; i++) {
-  const f = document.createElement("i"); f.className = "ff";
-  f.style.cssText = `left:${Math.random() * 96}%;top:${35 + Math.random() * 60}%;animation-delay:${(Math.random() * 7).toFixed(2)}s;animation-duration:${(5 + Math.random() * 4).toFixed(1)}s`;
-  gate.appendChild(f);
-}
-
-/* ---------- stars, night veil, sinking sun, grid speed ---------- */
-const stars = [], starBox = $("stars");
-for (let i = 0; i < 70; i++) {
-  const s = document.createElement("i"); s.style.left = Math.random() * 100 + "%"; s.style.top = Math.random() * 100 + "%";
-  s.style.animationDelay = (Math.random() * 3).toFixed(2) + "s"; starBox.appendChild(s); stars.push(s);
-}
-const veil = $("nightveil"), manga = $("manga");
-let lastY = scrollY, lastT = performance.now(), gsT = 0;
-function onS() {
-  const max = document.documentElement.scrollHeight - innerHeight, p = max > 0 ? scrollY / max : 0;
-  veil.style.opacity = (p * .55).toFixed(3);
-  const n = Math.floor(p * stars.length * 1.3);
-  stars.forEach((s, i) => s.classList.toggle("on", i < n));
-  manga.style.setProperty("--sd", Math.min(160, scrollY * .28).toFixed(1) + "px");
-  const now = performance.now(), v = Math.abs(scrollY - lastY) / Math.max(16, now - lastT) * 16;
-  lastY = scrollY; lastT = now;
-  manga.style.setProperty("--gs", Math.max(.3, 1.6 - v * .06).toFixed(2) + "s");
-  clearTimeout(gsT); gsT = setTimeout(() => manga.style.setProperty("--gs", "1.6s"), 180);
-}
-addEventListener("scroll", onS, {passive:true}); onS();
-
-/* ---------- section change: ink wipe + glitch ---------- */
-const wipe = $("wipe"); let seen = false, cur = null;
-const so = new IntersectionObserver(es => es.forEach(e => {
-  if (!e.isIntersecting || cur === e.target) return;
-  const first = cur === null; cur = e.target;
-  if (first || reduce) return;
-  wipe.classList.remove("go"); void wipe.offsetWidth; wipe.classList.add("go");
-  const h = e.target.querySelector("h2"); if (h) { h.classList.remove("glitch"); void h.offsetWidth; h.classList.add("glitch"); }
-}), {rootMargin:"-45% 0px -50% 0px"});
-document.querySelectorAll("section").forEach(x => so.observe(x));
-
-/* ---------- canvas: cursor trail, click sparks, sakura, rain ---------- */
-const cv = $("fx"), cx = cv.getContext("2d");
-if (reduce) { cv.style.display = "none"; } else {
-  let W, H;
-  const size = () => { const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); };
-  size(); addEventListener("resize", size);
-  const trail = [], petals = [], drops = [];
-  const np = init => ({x:Math.random() * W, y:init ? Math.random() * H : -20, r:4 + Math.random() * 5, vy:.6 + Math.random() * .9, sw:Math.random() * 6, a:Math.random() * 6.28, va:(Math.random() - .5) * .05});
-  for (let i = 0; i < 22; i++) petals.push(np(true));
-  for (let i = 0; i < 140; i++) drops.push({x:Math.random() * W, y:Math.random() * H, l:10 + Math.random() * 14, v:16 + Math.random() * 12});
-  const col = () => Math.random() < .5 ? "#ff4f9a" : "#7ff0ff";
-  addEventListener("pointermove", e => {
-    if (e.pointerType !== "mouse") return;
-    for (let i = 0; i < 2; i++) trail.push({x:e.clientX, y:e.clientY, vx:(Math.random() - .5) * 1.4, vy:(Math.random() - .5) * 1.4, l:1, c:col(), s:3 + Math.random() * 3});
-  }, {passive:true});
-  addEventListener("pointerdown", e => {
-    for (let i = 0; i < 18; i++) { const a = Math.random() * 6.28, v = 2 + Math.random() * 4; trail.push({x:e.clientX, y:e.clientY, vx:Math.cos(a) * v, vy:Math.sin(a) * v, l:1, c:col(), s:3 + Math.random() * 3}); }
-  });
-  (function frame() {
-    requestAnimationFrame(frame);
-    if (document.hidden) return;
-    cx.clearRect(0, 0, W, H);
-    if (body.classList.contains("rain")) {
-      cx.strokeStyle = "rgba(127,240,255,.45)"; cx.lineWidth = 1; cx.beginPath();
-      drops.forEach(d => { cx.moveTo(d.x, d.y); cx.lineTo(d.x - d.l * .2, d.y + d.l); d.y += d.v; d.x -= d.v * .2; if (d.y > H || d.x < -10) { d.y = -20; d.x = Math.random() * (W + 100); } });
-      cx.stroke();
-    } else if (scrollY < manga.offsetHeight - 100) {
-      cx.fillStyle = "rgba(255,179,209,.85)";
-      petals.forEach(p => {
-        p.y += p.vy; p.a += p.va; p.x += Math.sin(p.a + p.sw) * .8;
-        if (p.y > H + 20) Object.assign(p, np(false));
-        cx.save(); cx.translate(p.x, p.y); cx.rotate(p.a); cx.beginPath(); cx.ellipse(0, 0, p.r, p.r * .55, 0, 0, 6.28); cx.fill(); cx.restore();
-      });
-    }
-    for (let i = trail.length - 1; i >= 0; i--) {
-      const t = trail[i]; t.x += t.vx; t.y += t.vy; t.l -= .03;
-      if (t.l <= 0) { trail.splice(i, 1); continue; }
-      cx.globalAlpha = t.l; cx.fillStyle = t.c; cx.fillRect(t.x, t.y, t.s, t.s);
-    }
-    cx.globalAlpha = 1;
-  })();
-}
-}
-</script>
-
-</body>
-</html>
+  section {
+    margin-top: 2.6rem;
+  }
+  section h2 {
+    margin-top: 0;
+  }
+  .crawl {
+    font-style: italic;
+    color: var(--muted);
+    letter-spacing: 0.03em;
+  }
+  .plain {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .plain li {
+    padding: 0.35rem 0;
+    border-top: 1px solid var(--line);
+  }
+  .plain li:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  .spotify {
+    border: 0;
+    border-radius: 12px;
+    margin-top: 0.4rem;
+  }
+  .sign {
+    margin-top: 3.5rem;
+    text-align: center;
+    color: var(--muted);
+    letter-spacing: 0.2em;
+    font-size: 0.9rem;
+  }
+</style>

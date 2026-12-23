@@ -29,13 +29,13 @@ const { Content } = await render(post);
     <span aria-hidden="true">·</span>
     {readingMinutes(post)} min read
     {post.data.tags.map((t) => (
-      <a href={`/blogs?tags=${tagSlug(t)}`}>#{t}</a>
+      <a href={`/archive?tags=${tagSlug(t)}`}>#{t}</a>
     ))}
   </p>
 
   <Content />
 
-  <p class="back"><a href="/blogs">all blogs</a></p>
+  <p class="back"><a href="/archive">all of the archive</a></p>
 </Layout>
 
 <style>
