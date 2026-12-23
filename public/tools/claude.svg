@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Orange spark">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="70%">
+      <stop offset="0" stop-color="#4a2a1e"/>
+      <stop offset="1" stop-color="#140c09"/>
+    </radialGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="14" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <g stroke="#d97757" stroke-width="22" stroke-linecap="round" filter="url(#glow)">
+    <line x1="400.0" y1="266.0" x2="400.0" y2="150.0"/>
+    <line x1="417.0" y1="270.6" x2="456.0" y2="203.0"/>
+    <line x1="429.4" y1="283.0" x2="529.9" y2="225.0"/>
+    <line x1="434.0" y1="300.0" x2="512.0" y2="300.0"/>
+    <line x1="429.4" y1="317.0" x2="529.9" y2="375.0"/>
+    <line x1="417.0" y1="329.4" x2="456.0" y2="397.0"/>
+    <line x1="400.0" y1="334.0" x2="400.0" y2="450.0"/>
+    <line x1="383.0" y1="329.4" x2="344.0" y2="397.0"/>
+    <line x1="370.6" y1="317.0" x2="270.1" y2="375.0"/>
+    <line x1="366.0" y1="300.0" x2="288.0" y2="300.0"/>
+    <line x1="370.6" y1="283.0" x2="270.1" y2="225.0"/>
+    <line x1="383.0" y1="270.6" x2="344.0" y2="203.0"/>
+  </g>
+  <circle cx="400" cy="300" r="18" fill="#f0a98c"/>
+  <text x="400" y="520" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="26" letter-spacing="6" fill="#d97757" opacity=".8">&gt;_ CLAUDE CODE</text>
+</svg>

@@ -19,7 +19,7 @@ const gear = [
     img: null,
     alt: "",
     phText: "on the wishlist",
-    text: "The goal: buying my own Mac, a machine that is mine and not the company's.",
+    text: "The goal: buying my own Mac, a machine that is mine & not the company's.",
     specs: ["goal", "own machine", "macOS"],
     glow: "#a1a1aa",
   },
@@ -28,7 +28,7 @@ const gear = [
     name: "Razer Mouse",
     img: "/tools/mouse.jpg",
     alt: "Black Razer mouse glowing green in the dark",
-    text: "Wired and ergonomic, with the green glow. Precise, and it never lags behind my thoughts.",
+    text: "Wired & ergonomic, with the green glow. Precise, & it never lags behind my thoughts.",
     specs: ["wired", "RGB", "ergonomic"],
     glow: "#22c55e",
   },
@@ -36,10 +36,19 @@ const gear = [
     tag: "Input",
     name: "Redragon K617 Fizz",
     img: "/tools/keyboard.jpg",
-    alt: "Redragon K617 Fizz 60 percent keyboard with two-tone keycaps and magenta backlight",
-    text: "A compact 60% board with two-tone keycaps and a magenta backlight. Everything within reach, nothing wasted.",
+    alt: "Redragon K617 Fizz 60 percent keyboard with two-tone keycaps & magenta backlight",
+    text: "A compact 60% board with two-tone keycaps & a magenta backlight. Everything within reach, nothing wasted.",
     specs: ["60% · 61 keys", "hot-swap", "red linear switches", "USB-C wired", "RGB"],
     glow: "#d946ef",
+  },
+  {
+    tag: "Claude Code · Pro",
+    name: "The Second Brain",
+    img: "/tools/claude.svg",
+    alt: "An orange spark glowing on a dark background",
+    text: "Claude Code on the Pro plan. My pair programmer, & the tool I reach for first these days. I use it a lot for building, debugging & thinking things through.",
+    specs: ["Pro plan", "daily", "terminal-first", "heavy use"],
+    glow: "#d97757",
   },
 ];
 
@@ -49,10 +58,10 @@ const stack = [
     group: "Languages",
     han: "言",
     items: [
-      { name: "Python", note: "AI pipelines, voice agents and most of my backend work." },
+      { name: "Python", note: "AI pipelines, voice agents & most of my backend work." },
       { name: "Go", note: "Where I go for speed. proxygo is written in it." },
-      { name: "TypeScript", note: "Typed JavaScript for both the frontend and Node backends." },
-      { name: "SQL", note: "Daily driver, and the thing I am going deepest on." },
+      { name: "TypeScript", note: "Typed JavaScript for both the frontend & Node backends." },
+      { name: "SQL", note: "Daily driver, & the thing I am going deepest on." },
     ],
   },
   {
@@ -62,7 +71,7 @@ const stack = [
       { name: "Node.js", note: "JavaScript on the server, from my full-stack days." },
       { name: "FastAPI", note: "Async APIs, like the inference gateway." },
       { name: "gRPC", note: "Low-latency service-to-service calls." },
-      { name: "Postgres", note: "My favourite database, and the subject of most of my writing." },
+      { name: "Postgres", note: "My favourite database, & the subject of most of my writing." },
       { name: "Prometheus", note: "If I cannot measure it, I cannot trust it." },
     ],
   },
@@ -71,23 +80,23 @@ const stack = [
     han: "面",
     items: [
       { name: "React", note: "Component-driven UIs." },
-      { name: "Next.js", note: "React with routing, SSR and API routes built in." },
+      { name: "Next.js", note: "React with routing, SSR & API routes built in." },
       { name: "Tailwind CSS", note: "Fast, consistent styling without leaving the markup." },
-      { name: "HTML & CSS", note: "The foundation, and still the part I enjoy most." },
+      { name: "HTML & CSS", note: "The foundation, & still the part I enjoy most." },
     ],
   },
   {
     group: "AI",
     han: "智",
     items: [
-      { name: "Claude Code", note: "My pair programmer for building agents and side projects." },
-      { name: "LLM pipelines", note: "Prompting, routing and model serving." },
-      { name: "RAG", note: "Chunking, embeddings, retrieval and reranking to ground answers in real data." },
-      { name: "Evals", note: "Test sets and LLM-as-judge checks, so I can tell if a change actually helped." },
-      { name: "Harness engineering", note: "The loop around the model: tools, context, memory, guardrails and retries." },
-      { name: "Agents & tool use", note: "Multi-step agents that call tools and APIs, including voice agents." },
+      { name: "Claude Code", note: "My pair programmer for building agents & side projects." },
+      { name: "LLM pipelines", note: "Prompting, routing & model serving." },
+      { name: "RAG", note: "Chunking, embeddings, retrieval & reranking to ground answers in real data." },
+      { name: "Evals", note: "Test sets & LLM-as-judge checks, so I can tell if a change actually helped." },
+      { name: "Harness engineering", note: "The loop around the model: tools, context, memory, guardrails & retries." },
+      { name: "Agents & tool use", note: "Multi-step agents that call tools & APIs, including voice agents." },
       { name: "Prompt & context engineering", note: "Shaping what the model sees so it behaves predictably." },
-      { name: "Agent skills & MCP", note: "Reusable skills and MCP servers that extend what an agent can do." },
+      { name: "Agent skills & MCP", note: "Reusable skills & MCP servers that extend what an agent can do." },
     ],
   },
   {
@@ -95,13 +104,13 @@ const stack = [
     han: "道",
     items: [
       { name: "Astro", note: "This site." },
-      { name: "GitHub", note: "Code, Pages hosting and CI." },
+      { name: "GitHub", note: "Code, Pages hosting & CI." },
     ],
   },
 ];
 ---
 
-<Layout title="Tools" description="The gear and software I carry with me.">
+<Layout title="Tools" description="The gear & software I carry with me.">
   <link slot="head" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Ma+Shan+Zheng&display=swap" />
   <div class="ink-bg" aria-hidden="true"></div>
   <div id="main-content">

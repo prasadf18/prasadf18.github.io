@@ -1,20 +1,32 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { getCollection } from "astro:content";
+import { slugOf } from "../lib/posts";
+
+// New writing shows up here. Everything written before this date lives in the archive.
+const NEW_FROM = new Date("2026-12-23");
+const recent = (await getCollection("blog"))
+  .filter((p) => p.data.date.valueOf() >= NEW_FROM.valueOf())
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 5);
+const dmy = (d: Date) => d.toISOString().slice(0, 10).split("-").reverse().join("-");
 
 // Add more Spotify embeds here. Use the track, album or playlist link from Spotify
 // (Share > Copy link) and turn "open.spotify.com/track/ID" into "open.spotify.com/embed/track/ID".
 const listening = [
-  { title: "Starboy", src: "https://open.spotify.com/embed/track/7MXVkk9YMctZqd1Srtv4MB" },
+  { title: "Atlantis", src: "https://open.spotify.com/embed/track/1Fid2jjqsHViMX6xNH70hE" },
+  { title: "Nothing Lasts", src: "https://open.spotify.com/embed/track/7tYAKbutuUrdxAhdOvqF01" },
 ];
 ---
 
 <Layout
   title="Home"
-  description="Prasad Firame, a backend and AI engineer in Pune. Starvoy: writing, projects and the music I keep on repeat."
+  glow
+  description="Prasad Firame, an engineer. Starvoy: writing, projects and the music I keep on repeat."
 >
   <link
     slot="head"
-    href="https://fonts.googleapis.com/css2?family=Yatra+One&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Orbitron:wght@500;700&display=swap"
     rel="stylesheet"
   />
   <script
@@ -25,7 +37,6 @@ const listening = [
       name: "Prasad Firame",
       url: "https://starvoy.in",
       jobTitle: "Backend and AI Engineer",
-      address: { "@type": "PostalAddress", addressLocality: "Pune", addressCountry: "IN" },
       sameAs: [
         "https://github.com/prasadf18",
         "https://www.linkedin.com/in/prasad-firame-636a9a227",
@@ -37,41 +48,67 @@ const listening = [
   <div class="mantra" aria-label="Tat tvam asi. Thou art that.">
     <small lang="sa">छान्दोग्य उपनिषद् · ६.८.७</small>
     <p class="sa" lang="sa">तत् त्वम् असि</p>
-    <em>Tat tvam asi · Thou art that</em>
+    <em>Thou art that</em>
   </div>
 
   <header class="intro">
-    <h1>Prasad Firame</h1>
+    <h1 class="sr">Prasad Firame</h1>
     <p class="kana" lang="ja">プラサド</p>
-    <p class="role">Backend and AI engineer in Pune, India.</p>
     <p>
-      I build backend systems and AI agents, and write notes on Postgres and the things I learn along
-      the way. I also work on <a href="https://acelabs-hq.github.io/acelabs/">ACE Labs</a> on the side.
-      Formerly known as Ace.
+      <span class="tip" tabindex="0">Engineer<span class="tipt" role="tooltip">backend <i>×</i> AI</span></span>, still exploring. I follow my curiosity, I get things done, & I love the people side
+      of business.
     </p>
-    <p class="links">
-      <a href="https://github.com/prasadf18">GitHub</a>
-      <a href="https://www.linkedin.com/in/prasad-firame-636a9a227">LinkedIn</a>
-      <a href="https://x.com/ace_f18" rel="me">X</a>
-      <a href="/resume">Resume</a>
-      <a href="/archive">Archive</a>
+    <p class="vibe">I talk a lot sometimes, <b>when the vibe matches</b></p>
+    <p class="social">
+      <a href="https://x.com/ace_f18" rel="me" aria-label="Ace on X, @ace_f18">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        <span>@ace_f18</span>
+      </a>
     </p>
   </header>
 
   <section>
-    <h2>Starvoy</h2>
-    <p class="crawl">A long time ago, in a galaxy far, far away… okay, in Pune.</p>
-    <p>
-      Starvoy is the name of this corner of the internet. The rest of it is a few places to wander:
-    </p>
+    <div class="star" tabindex="0">
+      <h2>Starvoy</h2>
+      <p class="meaning" role="tooltip">Prasad Mahesh Firame · a wanderer blessed by Shiva</p>
+    </div>
+    <p class="crawl">A long time ago, in a galaxy far, far away…</p>
     <ul class="plain">
       <li><a href="/space/">Known Worlds</a>, a space explorer</li>
       <li><a href="/murim/"><span lang="ja">武林</span> murim</a>, for the martial arts stories I love</li>
       <li><a href="/tools">Tools</a></li>
       <li><a href="/vault/">The vault</a></li>
-      <li><a href="/archive">Where I lived on the internet</a>, my older writing</li>
     </ul>
   </section>
+
+  <p class="older"><a href="/archive">Where I lived on the internet</a>, the older writing</p>
+
+  <section>
+    <h2 class="vichar">
+      Blog
+      <a class="rss" href="/rss.xml">RSS</a>
+    </h2>
+    {recent.length > 0 ? (
+      <ul class="plain posts">
+        {recent.map((post) => (
+          <li>
+            <time datetime={post.data.date.toISOString().slice(0, 10)}>{dmy(post.data.date)}</time>
+            <a href={`/blog/${slugOf(post)}/`}>{post.data.title}</a>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="soon">The first post is on its way.</p>
+    )}
+  </section>
+
+  <form class="anon" id="anon" autocomplete="off">
+    <label for="anon-msg">Say something anonymously</label>
+    <input id="anon-msg" name="message" type="text" maxlength="500" placeholder="Your message" required />
+    <input class="hp" name="_honey" type="text" tabindex="-1" aria-hidden="true" />
+    <button type="submit">Send</button>
+    <span class="anon-status" role="status" aria-live="polite"></span>
+  </form>
 
   <section>
     <h2>Listening</h2>
@@ -96,8 +133,8 @@ const listening = [
 <style>
   .mantra {
     text-align: center;
-    margin: 0 0 3rem;
-    padding-bottom: 2rem;
+    margin: 0 0 2.4rem;
+    padding-bottom: 1.6rem;
     border-bottom: 1px solid var(--line);
   }
   .mantra small {
@@ -110,7 +147,7 @@ const listening = [
     font-family: "Yatra One", "Noto Serif Devanagari", "Nirmala UI", serif;
     font-size: clamp(2.4rem, 9vw, 3.6rem);
     line-height: 1.3;
-    margin: 0.4rem 0 0.2rem;
+    margin: 0.3rem 0 0;
   }
   .mantra em {
     font-size: 0.9rem;
@@ -119,30 +156,114 @@ const listening = [
     letter-spacing: 0.06em;
   }
 
-  .intro h1 {
-    font-size: 2rem;
-    margin-bottom: 0.2rem;
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
   }
   .kana {
     margin: 0 0 0.6rem;
     color: var(--muted);
     letter-spacing: 0.15em;
   }
-  .role {
-    color: var(--muted);
+  .tip {
+    outline: none;
+    cursor: default;
+    border-bottom: 1px dotted var(--muted);
   }
-  .links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem 1.1rem;
-    margin-top: 1.2rem;
+  .tipt {
+    display: inline-block;
+    vertical-align: bottom;
+    max-width: 0;
+    margin-left: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    opacity: 0;
+    font-family: "Orbitron", ui-monospace, Consolas, monospace;
+    font-weight: 700;
+    font-size: 0.72em;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    line-height: 2.1;
+    transition: max-width 0.45s ease, opacity 0.3s ease, margin 0.45s ease;
+  }
+  .tipt i {
+    font-style: normal;
+    opacity: 0.5;
+    margin: 0 0.2em;
+  }
+  .tip:hover .tipt,
+  .tip:focus .tipt {
+    max-width: 14em;
+    margin-left: 0.55em;
+    opacity: 1;
   }
 
-  section {
-    margin-top: 2.6rem;
+  .star {
+    display: inline-block;
+    outline: none;
+    margin-bottom: 0.6rem;
   }
-  section h2 {
-    margin-top: 0;
+  .star h2 {
+    margin: 0;
+    cursor: default;
+  }
+  .meaning {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--muted);
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: opacity 0.25s ease, max-height 0.25s ease;
+  }
+  .star:hover .meaning,
+  .star:focus .meaning,
+  .star:focus-within .meaning {
+    max-height: 3rem;
+    opacity: 1;
+  }
+  .vibe {
+    margin: 0.7rem 0 0;
+    font-family: "Orbitron", ui-monospace, Consolas, monospace;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .vibe b {
+    font-weight: 700;
+    color: var(--text);
+    background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+    padding-bottom: 2px;
+    animation: vibe 3.2s ease-in-out infinite;
+  }
+  @keyframes vibe {
+    0%, 100% { background-size: 100% 1px; opacity: 1; }
+    50% { background-size: 30% 1px; opacity: 0.75; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .vibe b { animation: none; }
+  }
+  .social {
+    margin: 0.7rem 0 0;
+  }
+  .social a,
+  .social a:link,
+  .social a:visited {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.9rem;
+    text-decoration: none;
+    color: var(--muted);
+  }
+  .social a:hover {
+    color: var(--text);
   }
   .crawl {
     font-style: italic;
@@ -155,7 +276,7 @@ const listening = [
     margin: 0;
   }
   .plain li {
-    padding: 0.35rem 0;
+    padding: 0.25rem 0;
     border-top: 1px solid var(--line);
   }
   .plain li:last-child {
@@ -166,11 +287,154 @@ const listening = [
     border-radius: 12px;
     margin-top: 0.4rem;
   }
+  section {
+    margin-top: 1.4rem;
+  }
+  section h2 {
+    margin: 0 0 0.4rem;
+  }
+  .vichar small {
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    margin-left: 0.4rem;
+  }
+  .posts li {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    font-size: 0.95rem;
+  }
+  .posts time {
+    flex: none;
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .rss,
+  .rss:link,
+  .rss:visited {
+    float: right;
+    margin-top: 0.35rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 0 0.45rem;
+  }
+  .rss:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  .soon {
+    margin: 0.2rem 0 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .older {
+    margin: 1.4rem 0 0;
+    font-size: 0.95rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--line);
+  }
+  .anon {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.6rem;
+    margin-top: 1.4rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.9rem;
+  }
+  .anon label {
+    color: var(--muted);
+    flex: none;
+  }
+  .anon input[type="text"] {
+    flex: 1 1 12rem;
+    min-width: 0;
+    font: inherit;
+    padding: 0.3rem 0.6rem;
+    color: var(--text);
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+  }
+  .anon input[type="text"]:focus {
+    outline: none;
+    border-color: var(--text);
+  }
+  .anon .hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+  .anon button {
+    font: inherit;
+    padding: 0.3rem 0.9rem;
+    cursor: pointer;
+    color: var(--bg);
+    background: var(--text);
+    border: 1px solid var(--text);
+    border-radius: 6px;
+  }
+  .anon button:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+  .anon-status {
+    flex-basis: 100%;
+    font-size: 0.8rem;
+    color: var(--muted);
+    min-height: 1em;
+  }
   .sign {
-    margin-top: 3.5rem;
+    margin-top: 2rem;
     text-align: center;
     color: var(--muted);
     letter-spacing: 0.2em;
     font-size: 0.9rem;
   }
 </style>
+
+<script>
+  // Anonymous messages go straight to my inbox through FormSubmit. No name or contact is collected.
+  const form = document.getElementById("anon") as HTMLFormElement | null;
+  if (form) {
+    const status = form.querySelector(".anon-status") as HTMLElement;
+    const button = form.querySelector("button") as HTMLButtonElement;
+    const to = ["pfirame18", "gmail.com"].join("@");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      if (data.get("_honey")) return;
+      button.disabled = true;
+      status.textContent = "Sending...";
+      try {
+        const res = await fetch(`https://formsubmit.co/ajax/${to}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            message: data.get("message"),
+            _subject: "Anonymous message from starvoy.in",
+            _template: "table",
+          }),
+        });
+        if (!res.ok) throw new Error("bad response");
+        form.reset();
+        status.textContent = "Sent. Thank you.";
+      } catch {
+        status.textContent = "Could not send right now. Please try again later.";
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+</script>
