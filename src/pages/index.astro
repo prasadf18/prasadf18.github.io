@@ -14,6 +14,7 @@ const dmy = (d: Date) => d.toISOString().slice(0, 10).split("-").reverse().join(
 // Add more Spotify embeds here. Use the track, album or playlist link from Spotify
 // (Share > Copy link) and turn "open.spotify.com/track/ID" into "open.spotify.com/embed/track/ID".
 const listening = [
+  { title: "Soul Food", src: "https://open.spotify.com/embed/track/3lWCa9e0KhDghboM5L9C6d" },
   { title: "Atlantis", src: "https://open.spotify.com/embed/track/1Fid2jjqsHViMX6xNH70hE" },
   { title: "Nothing Lasts", src: "https://open.spotify.com/embed/track/7tYAKbutuUrdxAhdOvqF01" },
 ];
@@ -114,6 +115,7 @@ const listening = [
     <h2>Listening</h2>
     <p>On repeat lately.</p>
     {listening.map((l) => (
+      <>
       <iframe
         class="spotify"
         title={`Spotify: ${l.title}`}
@@ -124,6 +126,7 @@ const listening = [
         allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
         loading="lazy"
       ></iframe>
+      </>
     ))}
   </section>
 
