@@ -65,9 +65,6 @@ const listening = [
           <span>@ace_f18</span>
         </a>
       </p>
-      <button class="cat cat-a" type="button" aria-label="A cat is sleeping. Shh.">
-        <img src="/cat/cat1.svg" alt="" width="84" height="69" />
-      </button>
     </div>
   </header>
 
@@ -131,14 +128,6 @@ const listening = [
       </>
     ))}
   </section>
-
-  <div class="catfoot">
-    <button class="cat cat-b" type="button" aria-label="A cat. Press it to watch it dance.">
-      <span class="bubble" aria-hidden="true">mrrp</span>
-      <img src="/cat/cat2.svg" alt="" width="104" height="106" />
-    </button>
-    <p class="catcredit">Cats by <a href="https://himanshusangshetti.com" rel="noopener">Himanshu Sangshetti</a></p>
-  </div>
 
   <p class="sign" lang="ja">また会いましょう</p>
 </Layout>
@@ -416,59 +405,6 @@ const listening = [
   .socialrow .social {
     margin-bottom: 0.2rem;
   }
-  .catfoot {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    margin-top: 1rem;
-  }
-  .cat {
-    position: relative;
-    display: block;
-    padding: 0;
-    background: none;
-    border: 0;
-    cursor: pointer;
-  }
-  .cat img {
-    display: block;
-    transform-origin: 50% 100%;
-  }
-  .cat-a img { animation: breathe 4.2s ease-in-out infinite; }
-  .cat-a.awake img { animation: wiggle 0.5s ease-in-out 3; }
-  .cat-b.awake img { animation: dance 0.7s ease-in-out 4; }
-  .bubble {
-    position: absolute;
-    top: -6px;
-    left: 8px;
-    font-size: 0.75rem;
-    color: var(--text);
-    opacity: 0;
-    transition: opacity 0.2s;
-  }
-  .cat.awake .bubble { opacity: 1; }
-  .catcredit {
-    margin: 0.3rem 0 0;
-    font-size: 0.68rem;
-    color: var(--muted);
-  }
-  @keyframes breathe {
-    0%, 100% { transform: scale(1, 1); }
-    50% { transform: scale(1.01, 1.04); }
-  }
-  @keyframes wiggle {
-    0%, 100% { transform: rotate(0); }
-    25% { transform: rotate(-3deg); }
-    75% { transform: rotate(3deg); }
-  }
-  @keyframes dance {
-    0%, 100% { transform: translateY(0) rotate(0); }
-    25% { transform: translateY(-8px) rotate(-6deg); }
-    75% { transform: translateY(-8px) rotate(6deg); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .cat img, .cat.awake img { animation: none; }
-  }
   .sign {
     margin-top: 2rem;
     text-align: center;
@@ -511,16 +447,4 @@ const listening = [
       }
     });
   }
-</script>
-
-<script>
-  // Poke a cat and it reacts for a moment.
-  document.querySelectorAll<HTMLButtonElement>(".cat").forEach((cat) => {
-    let timer: number | undefined;
-    cat.addEventListener("click", () => {
-      cat.classList.add("awake");
-      clearTimeout(timer);
-      timer = window.setTimeout(() => cat.classList.remove("awake"), 2800);
-    });
-  });
 </script>
