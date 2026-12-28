@@ -36,7 +36,7 @@ Those are my mistakes, and I hope to make something better out of them. I did wo
 
 ## What's next
 
-I'm going to build a harness and write about harness engineering. I want to become a maintainer of some open source repo, write more, learn guitar and get jacked.
+I'm going to build a harness and write about harness engineering. I want to become a maintainer of some open source repo, write more, learn guitar and get jacked. I also want to get good at indie hacking.
 
 Someday I'm also going to start a consulting firm or a product-based company and build something great, hopefully. Long way to go.
 
