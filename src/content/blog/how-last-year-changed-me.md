@@ -29,5 +29,6 @@ That was 2026.
 - Make money online.
 - Get into indie hacking.
 - Create more content.
+- Become a committer on an open source project.
 
 Let's see where this year takes me.
