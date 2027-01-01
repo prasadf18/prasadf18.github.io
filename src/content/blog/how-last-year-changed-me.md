@@ -28,6 +28,6 @@ That was 2026.
 - Stay disciplined, Bruce Wayne style.
 - Make money online.
 - Get into indie hacking.
-- Grow my brand and create content.
+- Grow my brand and create more content.
 
 Let's see where this year takes me.
