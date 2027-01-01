@@ -10,6 +10,12 @@ I spent last year in solitude.
 
 I travelled. I listened to a lot of music. I spent time healing myself.
 
+I did my first Himalayan trip. If you follow me on Insta, you already know.
+
+I got into my first bike accident and had my first fracture, on my right arm.
+
+I applied for a passport.
+
 That was 2026.
 
 ## 2027
