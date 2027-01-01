@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="A person doing pull-ups at night above a city">
+<rect width="800" height="450" fill="#0f172a"/>
+<circle cx="610" cy="110" r="58" fill="#f8fafc"/>
+<g fill="#fff"><circle cx="90" cy="70" r="2"/><circle cx="190" cy="130" r="1.5"/><circle cx="290" cy="50" r="2"/><circle cx="480" cy="80" r="1.5"/><circle cx="730" cy="210" r="2"/></g>
+<path fill="#1e293b" d="M0 450V330h60v-50h50v80h55v-120h45v90h70v-60h40v130h190v-100h55v-55h40v95h60v-70h55v50h80v120z"/>
+<g stroke="#020617" stroke-linecap="round" fill="none">
+<path stroke="#94a3b8" stroke-width="10" d="M265 120H535M280 120V400M520 120V400"/>
+<path stroke-width="20" d="M352 122l8 60 25 28M448 122l-8 60-25 28"/>
+<path stroke-width="22" d="M388 292l-6 50 12 44M412 292l6 50-12 44"/>
+</g>
+<g fill="#020617"><circle cx="400" cy="170" r="25"/><path d="M362 198q38-14 76 0l-20 100h-36z"/></g>
+<rect y="400" width="800" height="50" fill="#020617"/>
+</svg>
