@@ -16,6 +16,8 @@ I got into my first bike accident and had my first fracture, on my right arm.
 
 I applied for a passport.
 
+I went to a couple of local tech meetups in Pune, where I'm currently based.
+
 That was 2026.
 
 ## 2027
