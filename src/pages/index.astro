@@ -10,7 +10,17 @@ import Layout from "../layouts/Layout.astro";
   <div class="story">
     <h1>hi, i'm prasad.</h1>
 
-    <p>been here 23 years.</p>
+    <p>been here since <span id="age">23</span> years.</p>
+    <script is:inline>
+      (() => {
+        const born = new Date("2003-03-18T00:00:00+05:30").getTime();
+        const year = 365.2425 * 24 * 60 * 60 * 1000;
+        const el = document.getElementById("age");
+        const tick = () => { el.textContent = ((Date.now() - born) / year).toFixed(9); };
+        tick();
+        setInterval(tick, 50);
+      })();
+    </script>
 
     <p>i'm a developer at a small startup, and i'm building on the side.</p>
 
@@ -41,5 +51,6 @@ import Layout from "../layouts/Layout.astro";
 <style>
   .story { font-size: 1.05rem; }
   .story h1 { margin-bottom: 1.4rem; }
+  #age { color: #16a34a; font-variant-numeric: tabular-nums; }
   .story hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
 </style>
