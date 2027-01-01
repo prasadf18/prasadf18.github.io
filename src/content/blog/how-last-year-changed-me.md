@@ -14,6 +14,8 @@ I did my first Himalayan trip. If you follow me on Insta, you already know.
 
 I got into my first bike accident and had my first fracture, on my right arm.
 
+I did my first domestic trip. It was my first time on a plane.
+
 I applied for a passport.
 
 I went to a couple of local tech meetups in Pune, where I'm currently based.
